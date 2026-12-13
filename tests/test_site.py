@@ -16,11 +16,11 @@ class SiteTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.out = Path(temp.name) / "staging"
 
-    def test_site_includes_only_three_reproducible_pages(self):
+    def test_site_includes_only_four_reproducible_pages(self):
         build(self.out)
         build(self.out)
         self.assertEqual({p.name for p in self.out.iterdir()},
-                         {"index.html", "report.html", "comparison.html"})
+                         {"index.html", "report.html", "comparison.html", "pilot.html"})
         for p in self.out.iterdir():
             self.assertEqual(p.read_bytes(), (EXAMPLES / p.name).read_bytes())
             self.assertNotRegex(p.read_text(encoding="utf-8"), r'(?:src|href)="https?://')
@@ -36,6 +36,14 @@ class SiteTests(unittest.TestCase):
         report = payload("report.html", "data")["runs"][0]
         self.assertEqual((page["accurate"], page["wrong"], page["questions"]), (19, 9, 26))
         self.assertEqual(page["summary"], report["summary"])
+        pilot = payload("pilot.html", "data")
+        self.assertEqual(pilot["excluded_questions"], 1)
+        self.assertEqual(len(page["pilot"]), 4)
+        for mini, run in zip(page["pilot"], pilot["runs"], strict=True):
+            self.assertEqual(mini["model"], run["model"])
+            self.assertEqual((mini["valid"], mini["planned"]), (run["valid"], 18))
+            for version, values in run["summary"].items():
+                self.assertEqual(mini["versions"][version], [values["clarified"], values["unclear"]])
         self.assertEqual([(s["original"]["hits"], s["revised"]["hits"],
                            s["original"]["false_hits"], s["revised"]["false_hits"],
                            s["revised"]["fit"], s["revised"]["conflict"], s["revised"]["total"])

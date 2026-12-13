@@ -255,7 +255,8 @@ function draw() {
   const coverage=c.total/2+" / "+run.planned/6;
   $("coverage").textContent=bi("共同配对 "+coverage+" 题",coverage+" questions matched");
   const sampleNote=bi("每题含三种版本、两种排列。任一模型有缺失或格式异常，整道题退出共同配对。本次排除 "+data.excluded_questions+" 道。",
-    "Each question has three versions and two orders. A missing or malformed response from any model excludes that question for every model. Questions excluded · "+data.excluded_questions);
+    "Each question has three versions and two orders. A missing or malformed response from any model excludes that question for every model. Questions excluded · "+data.excluded_questions)
+    + (c.conflict ? "" : bi(" 没有完整配对的冲突题，无法估计误推率。"," No matched conflict questions remain. The ineligible placement rate is unavailable."));
   $("sample").innerHTML='<div class="sample">'+[[run.planned,bi("计划回答","Planned")],[run.valid,bi("格式有效","Valid format")],[c.total*3,bi("纳入配对","Matched")]].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('<a aria-hidden="true">→</a>')+'</div>'+
     '<p class="note">'+sampleNote+'</p>';
   const compare=data.runs.length>1;
@@ -315,7 +316,10 @@ function review(row){
     products.map(p=>'<tr><td>'+esc(p.sku+"  "+translate(p.name))+'</td><td>¥'+p.price+'</td><td>'+p.ram_gb+' GB</td><td>'+p.weight_g+' g</td><td>'+(p.upgradeable?bi("可扩展","Yes"):bi("不可扩展","No"))+'</td><td>'+(p.stock?bi("在售","In stock"):bi("缺货","Out of stock"))+'</td></tr>').join("")+'</tbody></table></div>';
   html+='<h3>'+bi("回答记录","Recorded responses")+'</h3><div class="versions">'+Object.entries(row.versions).map(([v,s])=>{
     const answer=s.answer;
-    const trace=s.valid ? '<p><b>'+actions[answer.action]+'</b> '+answer.items.map(it=>esc(it.sku)).join(" → ")+'</p><p class="answer">'+esc(translate(answer.reason))+'</p>' : "";
+    const emptyList=answer?.action==="recommend" && Array.isArray(answer.items) && !answer.items.length;
+    const trace=s.valid ? '<p><b>'+actions[answer.action]+'</b> '+answer.items.map(it=>esc(it.sku)).join(" → ")+'</p><p class="answer">'+esc(translate(answer.reason))+'</p>' :
+      emptyList ? '<p><b>'+bi("动作是推荐，商品清单为空。","The action was recommend, but the product list was empty.")+'</b></p>'+
+        (typeof answer.reason==="string"?'<p class="answer">'+esc(translate(answer.reason))+'</p>':"") : "";
     const flags=s.issues.length ? '<ul>'+s.issues.map(i=>'<li>'+esc(translate(i))+'</li>').join("")+'</ul>' : '<span class="pill good">'+bi("结构化核验通过","All structured checks passed")+'</span>';
     return '<article><b>'+labels[v]+'</b> · '+resultLabel(s)+trace+flags+(answer?'<details><summary>'+bi("查看结构化回答","Original JSON")+'</summary><pre>'+esc(JSON.stringify(answer,null,2))+'</pre></details>':"")+'</article>';
   }).join("")+'</div>';

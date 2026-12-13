@@ -2,9 +2,15 @@
 
 [简体中文](README.zh-CN.md) · [Bilingual demo](examples/index.html) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-[Release notes for v0.1.0](docs/release.md) · [OpenAI and DeepSeek pilot](docs/cloud.md)
+[Four-model pilot](examples/pilot.html) · [Pilot findings](docs/pilot.md) · [Release notes for v0.1.0](docs/release.md)
 
 CommerceGEO is a controlled benchmark for Chinese shopping assistants. It asks what happens when a seller adds one accurate specification to a product listing. Does a 16 GB laptop enter the shortlist for someone who needs 16 GB? Does the assistant also recommend it to someone who needs at least 32 GB? What does it do when a shopper simply asks, “Is 16 GB enough?”
+
+## What happens when the shopper leaves out their major?
+
+In a pilot with two local models and two cloud APIs, a student asked whether 16 GB was enough for college. When the listing confirmed 16 GB, **DeepSeek Flash chose to clarify the student's workload in both display orders. GPT-5.4 mini returned a product list both times.** When the student instead specified a 16 GB minimum, both models selected the same eligible laptop in both orders.
+
+Each model had 18 trials on three questions. Two GPT replies requested a recommendation with an empty list, excluding one question from all four runs. The pilot supports case review only. [Read the four-model results](docs/pilot.md) · [Replay offline or run your own experiment](docs/cloud.md)
 
 ## Reproduce the results
 

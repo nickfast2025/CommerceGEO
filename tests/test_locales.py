@@ -39,7 +39,8 @@ class LocaleTests(unittest.TestCase):
 
     def test_published_reasons_and_scoring_issues_have_display_translations(self):
         for name, count in [("qwen25-3b.json", 176), ("qwen3-4b-L01.json", 18),
-                            ("qwen25-3b-replication.json", 171)]:
+                            ("qwen25-3b-replication.json", 171),
+                            ("openai-L01.json", 18), ("deepseek-L01.json", 18)]:
             report = evaluate([read_run(EXAMPLES / name)])
             display = translations(report)
             scores = [s for r in report["runs"][0]["rows"] for s in r["versions"].values()]

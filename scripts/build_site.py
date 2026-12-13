@@ -83,7 +83,14 @@ def assemble():
     other = EXAMPLES / "qwen3-4b-L01.json"
     main = evaluate([read_run(first)])
     comparison = evaluate([read_run(path, ["L01"]) for path in (first, other)])
+    pilot = evaluate([read_run(p, ["L01"]) for p in (
+        EXAMPLES / "openai-L01.json", EXAMPLES / "deepseek-L01.json", first, other
+    )])
     data = demo_data(main)
+    data["pilot"] = [{
+        "model": r["model"], "valid": r["valid"], "planned": r["planned"],
+        "versions": {v: [s["clarified"], s["unclear"]] for v, s in r["summary"].items()},
+    } for r in pilot["runs"]]
     joint = evaluate([read_run(first), read_run(EXAMPLES / "qwen25-3b-replication.json")])
     data["replication"] = [
         {key: {name: s[name] for name in ("hits", "fit", "false_hits", "conflict", "total")}
@@ -97,6 +104,7 @@ def assemble():
         "index.html": render_page(template, data),
         "report.html": render(main),
         "comparison.html": render(comparison),
+        "pilot.html": render(pilot),
     }
     return pages, results_svg(data["summary"])
 

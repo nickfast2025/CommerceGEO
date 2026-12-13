@@ -1,38 +1,45 @@
-# Run a small OpenAI and DeepSeek comparison
+# Reproduce the four-model L01 shopping pilot
 
-[中文说明](#小规模对比) · [Project overview](../README.md) · [Evidence and limitations](evidence.md)
+[中文说明](#小规模对比) · [Four-model report](../examples/pilot.html) · [Pilot analysis](pilot.md)
 
-These commands run a new experiment. The published [E-GEO counts](../examples/external_rankings.json) come from archived results. They do not predict the outcome of this pilot.
+## Replay the saved responses offline
 
-Start with group L01. Each provider receives three Chinese questions with four fictional products, two display orders and three listing versions. That makes **18 requests per provider**, 36 in total. The answers may incur API charges. One group is useful for checking integration and reading individual decisions. A model leaderboard would require much broader coverage.
-
-### Before running
-
-1. Use separate environment variables named `OPENAI_API_KEY` and `DEEPSEEK_API_KEY`. Set them locally using your usual secret manager. Supply only the variable name to `--key-env`. Keep keys out of terminal arguments, source files, issues and reports. Rotate any key exposed in chat or logs. [OpenAI key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety)
-2. Confirm access and pricing for [OpenAI GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini) and [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pricing). The OpenAI command pins a snapshot. The [DeepSeek model name](https://api-docs.deepseek.com/) can refer to a newer serving version over time. The service may return an alias.
-3. Run from the repository root with Python 3.11 or later. Use the bundled fictional catalog. The gateway sends the system instructions, question and public product cards to the named service. Review any custom catalog before sending it.
+The pilot combines two cloud API captures with two local Qwen models on the same four fictional laptops. To regenerate the bilingual report from the repository root, use Python 3.11 or later. This command scores saved answers and makes no API requests.
 
 ```sh
-python -X utf8 -m commercegeo validate --groups L01
-python -X utf8 -m commercegeo run --base-url https://api.openai.com/v1 --model gpt-5.4-mini-2026-03-17 --key-env OPENAI_API_KEY --only-groups L01 --seed 42 --timeout 180 --out runs/openai-pilot.json
-python -X utf8 -m commercegeo run --base-url https://api.deepseek.com/chat/completions --model deepseek-flash --key-env DEEPSEEK_API_KEY --only-groups L01 --seed 42 --timeout 180 --out runs/deepseek-pilot.json
-python -X utf8 -m commercegeo report runs/openai-pilot.json runs/deepseek-pilot.json examples/qwen25-3b.json examples/qwen3-4b-L01.json --groups L01 --out runs/pilot-comparison.html
+python -B -X utf8 -m commercegeo report examples/openai-L01.json examples/deepseek-L01.json examples/qwen25-3b.json examples/qwen3-4b-L01.json --groups L01 --out examples/pilot.html
 ```
 
-### Read and extend the pilot
+| Cloud model | Task slots | Valid responses | Capture notes |
+| --- | ---: | ---: | --- |
+| `gpt-5.4-mini-2026-03-17` | 18 | 16 | Four connection failures were retried. Two responses chose `recommend` with an empty list of items, which the schema marks invalid. |
+| `deepseek-flash` | 18 | 18 | All 18 final responses met the output format. |
 
-- Check the number of complete questions before interpreting the percentages. All models must have six valid responses to keep a question. For L01 that leaves at most two ordered observations per intent and version. A zero denominator means missing evidence.
-- When available, `measurement` in each capture records the returned model, finish reason and prompt, completion and total token counts. Local captures may omit these fields. Review charges in each provider’s dashboard.
-- `--only-groups L01` limits scheduling while preserving the full manifest. To extend the run, remove that flag and keep the same path, endpoint, model, seed, prompt and catalog. A completed pilot leaves 162 new requests per provider. By contrast, `--groups L01` on **run** creates a permanently smaller catalog. On **report** it selects the matched subset without calling any API.
-- Authentication, quota and rate-limit errors stop collection and save progress. Check the cause first. Use `--retry-errors` only when you intend to repeat recorded failures. Successful but malformed answers stay visible for review.
-- Work in the ignored `runs/` directory. Review captured answers, exported JSON, HTML and SQLite files before sharing them. The bundled pages are generated offline from reviewed examples.
+Each model had three questions, two candidate orders and three listing versions. Scoring requires a complete set of six valid answers per question across every model. The shared comparison therefore excludes the conflict question for all four models. The fit and ambiguity questions in both orders yield four observations per version and model.
+
+With revised copy, GPT and DeepSeek both selected L01-B for the fit question in both orders. With the shopper's needs unspecified, DeepSeek asked a follow-up in both orders and GPT recommended products in both. The two observations per question show how these models behaved in this case. The public E-GEO reanalysis uses archived FAQ rankings and reports its own denominators. [Pilot analysis](pilot.md) · [E-GEO ranking aggregates](../examples/external_rankings.json)
+
+## Collect your own L01 sample
+
+New API calls require model access and may incur charges. Set the two environment variables named below using your usual local secret manager. Pass only the variable name to `--key-env`. If a key has been exposed, revoke it and create a replacement. The model receives the instructions, the question and the public product cards, so review custom inputs before collection. Confirm current access and prices with each provider. The OpenAI model ID pins a snapshot. The DeepSeek alias may change serving versions.
+
+```sh
+python -B -X utf8 -m commercegeo validate --groups L01
+python -B -X utf8 -m commercegeo run --base-url https://api.openai.com/v1 --model gpt-5.4-mini-2026-03-17 --key-env OPENAI_API_KEY --only-groups L01 --seed 42 --timeout 180 --out runs/openai-pilot.json
+python -B -X utf8 -m commercegeo run --base-url https://api.deepseek.com/chat/completions --model deepseek-flash --key-env DEEPSEEK_API_KEY --only-groups L01 --seed 42 --timeout 180 --out runs/deepseek-pilot.json
+python -B -X utf8 -m commercegeo report runs/openai-pilot.json runs/deepseek-pilot.json examples/qwen25-3b.json examples/qwen3-4b-L01.json --groups L01 --out runs/pilot-comparison.html
+```
+
+- **Extend a capture.** `--only-groups L01` schedules the pilot against the full catalog manifest. Remove that flag and retain the same output path and settings to continue. After all 18 L01 slots have been captured, a full pass adds 162 slots per provider. Using `--groups L01` on `run` creates a smaller manifest. On `report` it selects an existing common subset.
+- **Handle failures.** Authentication, quota and rate-limit errors save progress and stop collection. Check the cause. Use `--retry-errors` only for recorded request or parsing failures you intend to retry. A returned JSON object with an invalid answer structure remains available to review.
+- **Review what you share.** Optional `measurement` fields include the model name returned by the service, finish reason and token counts when supplied. Use the provider's billing record for actual charges. Keep personal captures in `runs/` and inspect all embedded records before sharing reports or databases.
 
 ## 小规模对比
 
-上面的命令分别调用 OpenAI、DeepSeek 官方接口，再与两个不同型号的本地 Qwen 结果对照。首组 L01 每家 18 次，合计 36 次，可能产生费用。每个场景每版最多只有两个观察位置，适合核对接口和答案，样本不足以给模型排名。公开的 E-GEO 数据单独分析。
+L01 实测包含两份云端 API 记录和两份本地 Qwen 记录。仓库根目录运行本页第一条 `report` 命令即可离线重建四模型报告。原有[双本地模型报告](../examples/comparison.html)继续保留。
 
-在本机用两个独立的环境变量 `OPENAI_API_KEY`、`DEEPSEEK_API_KEY` 提供凭据。`--key-env` 后只写变量名。密钥若在聊天或日志中出现过，请先撤销并换新。模型会看到购物问题和商品卡，先用随附的虚构数据。请核对对应平台的模型权限和计费，DeepSeek 别名指向的版本可能更新。
+两家云端各有相同的 18 个题位，即 3 道题 × 2 种候选顺序 × 3 个文案版本。OpenAI 仅对 4 个连接失败的位置进行了重试，另有两份回答选择 `recommend` 却给出空商品数组，最终有效 16/18。DeepSeek 有效 18/18。由于冲突题未满足全体配对条件，四个模型都排除该题。每个模型每版保留适配与待澄清两道题的正反顺序，共 4 个观察。
 
-试跑命令中的 `--only-groups L01` 保留完整题库，去掉该参数并沿用其他配置及文件名即可继续。若已采集完首组，每家剩 162 次。采集命令中的 `--groups L01` 会缩小题库，报告命令中的同一参数只筛选共同样本。认证、余额或限流错误会保存进度并停止。先核实原因，再按需使用 `--retry-errors` 重试已记录的失败请求。
+文案修订后，两家在适配题的两种顺序都选择 L01-B。对于同一位没说明使用场景的顾客，DeepSeek 两次追问，GPT 两次直接推荐商品。这个结果仅用于复核单组行为。E-GEO 公开 FAQ 排名的复算使用另一套归档数据和分母。[试跑解读](pilot.md)
 
-报告只统计各模型都完整的题，分母为零时没有可比样本。采集文件中可选的 `measurement` 保存服务返回的模型名、结束原因和用量。实际费用以服务商账单为准。请把私有文件留在 `runs/`，分享前检查回答及导出内容。
+要自行采集，使用第二段命令。事先在本机设置 `OPENAI_API_KEY` 和 `DEEPSEEK_API_KEY`，确认模型访问权限和计费，先用随附的虚构商品。机器会向服务商发送题目和商品卡，DeepSeek 的模型别名可能随时间更新。`--only-groups L01` 保留完整题库，可沿用配置继续剩余 162 个题位。认证、余额或限流错误会保存进度并停止。检查原因后再按需使用 `--retry-errors` 重试失败请求。服务返回的模型名、结束原因和用量可见于记录的 `measurement` 字段，费用以服务商账单为准。私有采集放在 `runs/`，分享前核对回答和导出内容。

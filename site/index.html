@@ -77,6 +77,18 @@ h3{font-size:17px}
 .checks td:not(:first-child),.checks th:not(:first-child){text-align:right}
 .checks .tabset{margin:12px 0 0}.checks .tabset button{font-size:13px;padding:3px}
 .checks .down{color:var(--red)}
+.pilot{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:5%;padding:40px 0}
+.pilot h2{margin-top:8px}.pilot .section-sub{line-height:1.6}
+.pilot .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px}
+.pilot .tabset{margin:0 0 10px}
+.pilot table{width:100%;border-collapse:collapse;font-size:15px}
+.pilot th,.pilot td{text-align:right;padding:8px 0}
+.pilot th{color:var(--sub);font-size:13px;font-weight:500}
+.pilot td{border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pilot td:first-child,.pilot th:first-child{text-align:left}
+.pilot td:last-child{color:var(--teal);font-weight:700}
+.pilot .small{margin-top:10px}
+@media(max-width:850px){.pilot{grid-template-columns:1fr;gap:24px;padding:26px 0}.pilot .card{padding:16px}.pilot table{font-size:14px}}
 @media(max-width:850px){.checks{grid-template-columns:1fr}.checks article{padding:16px}}
 .method{padding:36px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
 .method h3{margin-bottom:6px}
@@ -120,7 +132,7 @@ html:lang(en) .chart h3{min-height:3.2em}
   <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>CommerceGEO</div>
   <nav aria-label="主导航" data-aria-en="Main navigation">
     <a href="#method" data-en="Method">实验方法</a>
-    <a href="comparison.html" data-en="Compare models">双模型对比</a>
+    <a href="#pilot" data-en="Four models">四模型实测</a>
     <a href="report.html" data-en="Full report ↗">完整报告 ↗</a>
     __LANG_CONTROL__
   </nav>
@@ -131,7 +143,7 @@ html:lang(en) .chart h3{min-height:3.2em}
       <div class="kicker"><b data-en="AI shopping benchmark">中文 AI 导购评测</b> <span id="version"></span></div>
       <h1><span data-en="Right facts.">参数都对，</span><br><em data-en="Wrong choice?">为什么还选错？</em></h1>
       <p class="lead" id="lead"></p>
-      <div class="actions"><a class="primary" href="report.html" data-en="View full report →">打开评测报告　→</a><a href="comparison.html" data-en="Compare models ↗">对比两个模型 ↗</a></div>
+      <div class="actions"><a class="primary" href="report.html" data-en="View full report →">打开评测报告　→</a><a href="pilot.html" data-en="Compare four models ↗">对比四个模型 ↗</a></div>
       <p class="small meta" data-en="Qwen2.5 3B · 40 fictional laptops · 30 questions in Chinese">Qwen2.5 3B 实测　·　40 款虚构笔记本　·　30 道题</p>
     </div>
     <article class="card" aria-label="交互案例" data-aria-en="Interactive case study">
@@ -185,6 +197,24 @@ html:lang(en) .chart h3{min-height:3.2em}
       </article>
     </div>
   </div></section>
+  <section class="wrap pilot" id="pilot">
+    <div>
+      <span class="tag" data-en="L01 · TWO API MODELS AND TWO LOCAL MODELS">L01 · 两个云端模型和两个本地模型</span>
+      <h2 data-en="“Is 16 GB enough for college?”">“上大学，16G 够吗？”</h2>
+      <p class="section-sub" data-en="The student gave a budget but never said which software they use. After the listing confirmed 16 GB, DeepSeek Flash flagged the need to clarify the workload in both orders. GPT-5.4 mini returned a product list both times.">学生给了预算，没说专业和常用软件。商品补上出厂 16GB 后，正序和逆序两次，DeepSeek Flash 都选择先澄清用途，GPT-5.4 mini 都直接给了商品清单。</p>
+      <p class="section-sub" data-en="Switch the listing version to see how often each model chose to ask. Both orders use the same question.">切换文案版本，查看各模型选择追问的次数。两种顺序使用的是同一道问题。</p>
+      <div class="links"><a href="pilot.html" data-en="Inspect all four runs →">查看四模型报告 →</a><a href="comparison.html" data-en="Compare Qwen models ↗">仅对比两款 Qwen ↗</a></div>
+    </div>
+    <article class="card">
+      <div class="tabset" role="group" aria-label="试跑文案版本" data-aria-en="Pilot listing version">
+        <button data-pilot="original" data-en="Original">原文</button>
+        <button data-pilot="repeat" data-en="Rerun">原文重跑</button>
+        <button data-pilot="revised" data-en="Revised">补全规格后</button>
+      </div>
+      <table aria-live="polite"><thead><tr><th data-en="Model">模型</th><th data-en="Valid replies">格式有效</th><th data-en="Follow-ups">选择追问</th></tr></thead><tbody id="pilotRows"></tbody></table>
+      <p class="small" data-en="Each model had 18 trials across three questions. Two malformed GPT responses excluded the conflict question for all four models. The other two questions were fully matched.">每款模型 3 道题共 18 个位置。GPT 有 2 份回答格式异常，冲突题在四模型中一并排除。其余两题均完整配对。</p>
+    </article>
+  </section>
   <section class="wrap method" id="method" aria-label="实验方法" data-aria-en="Method">
     <article><h3 data-en="Which answers counted?">哪些回答纳入了比较？</h3><p id="coverage"></p></article>
     <article><h3 data-en="What did the shopper mean?">顾客到底想问什么？</h3><p data-en="“Is 16 GB enough?” depends on what the shopper plans to do. The score counts follow-up questions. A human reader can judge whether the question was helpful.">“16G 够吗”可能需要先确认用途。现有评分只检查模型有没有追问，追问能否帮助顾客选购，需要人工判断。</p><a href="comparison.html#L01/unclear/forward" data-en="Explore the college laptop case ↗">查看开学选电脑的案例 ↗</a></article>
@@ -222,7 +252,19 @@ function drawRankings(){
     "Both rankers moved the target in on "+stats.both_entered+" queries and out on "+stats.both_exited+". They moved it in opposite directions on "+stats.opposite_transitions+"."));
 }
 for(const b of document.querySelectorAll("[data-cut]")) b.onclick=()=>{cutoff=b.dataset.cut;drawRankings()};
+let pilotVersion="revised";
+function drawPilot(){
+  const names={"gpt-5.4-mini-2026-03-17":"GPT-5.4 mini","deepseek-flash":"DeepSeek Flash","qwen2.5:3b":"Qwen2.5 3B","qwen3:4b":"Qwen3 4B"};
+  for(const b of document.querySelectorAll("[data-pilot]")) b.setAttribute("aria-pressed",String(b.dataset.pilot===pilotVersion));
+  el("pilotRows").replaceChildren();
+  for(const row of data.pilot){
+    const [n,d]=row.versions[pilotVersion];
+    tableRow("pilotRows",[names[row.model]??row.model,row.valid+" / "+row.planned,d?n+" / "+d:"—"]);
+  }
+}
+for(const b of document.querySelectorAll("[data-pilot]")) b.onclick=()=>{pilotVersion=b.dataset.pilot;drawPilot()};
 function drawChecks(){
+  drawPilot();
   const count=data.replication[0].original.total/2;
   put("jointCount",bi("仅比较两轮都完整的 "+count+" 道题。下表为原文和补全规格后进入前三的次数。",
     "Only "+count+" questions had complete data in both runs. Counts show top-three picks before and after adding a fact."));
