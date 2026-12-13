@@ -1,6 +1,6 @@
 # Does adding a product fact improve the recommendation?
 
-[简体中文](evidence.zh-CN.md) · [Project overview](../README.md) · [Offline demo](../examples/index.html)
+[简体中文](evidence.zh-CN.md) · [Project overview](../README.md) · [Offline demo](https://nickfast2025.github.io/CommerceGEO/?lang=en)
 
 A seller can gain exposure even when the shopper would be worse off. For a merchandising team, the practical question is how often the assistant moves an eligible product **and** an ineligible product into view. We measured both on a controlled catalog. We also examined a separate public ranking study to see how sensitive visibility is to the number of positions counted.
 

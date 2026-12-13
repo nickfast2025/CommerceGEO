@@ -1,6 +1,6 @@
 # 补充商品参数后，导购选得更准了吗？
 
-[English](evidence.md) · [项目介绍](../README.zh-CN.md) · [离线演示](../examples/index.html)
+[English](evidence.md) · [项目介绍](../README.zh-CN.md) · [离线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh)
 
 商品更常被推荐，可能同时带来两种后果。适合的顾客更容易找到它，需求与它冲突的顾客也可能看到它。下面把这两种情况分开看，再用公开数据检查排名门槛对结论的影响。
 

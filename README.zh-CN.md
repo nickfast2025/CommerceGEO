@@ -1,8 +1,8 @@
 # CommerceGEO
 
-**中文 AI 导购评测 · 0.1.0**　[English](README.md) · [交互演示](examples/index.html) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
+**中文 AI 导购评测 · 0.1.0**　[English](README.md) · [中文在线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh) · [下载 v0.1.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.1.0) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
 
-[三模型实测](docs/full.md#中文说明) · [交互报告](examples/full.html) · [四模型试点](examples/pilot.html) · [发布说明](docs/release.md#中文拟发布说明) · [复测与公开数据](docs/evidence.zh-CN.md)
+[三模型实测](docs/full.md#中文说明) · [交互报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh) · [四模型试点](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [发布说明](docs/release.md#中文发布说明) · [复测与公开数据](docs/evidence.zh-CN.md)
 
 给一款笔记本的介绍补上一句“出厂配置为 16GB 内存”，它会更常被推荐给需要 16GB 的人吗？换成必须 32GB 的人，它还会被误推吗？如果顾客只问“16G 够不够”，导购会先问用途吗？
 
@@ -20,17 +20,21 @@ CommerceGEO 用同一组商品回答这三个问题。它把商品在生成式�
 
 40 款虚构笔记本、30 道中文问题，共 540 个测试位置。22 道题在三个模型中都有完整有效的回答。每题分别按正序、逆序展示，18 次适配观察来自 9 道题。原文、原文重跑和修订版使用同一批问题。[查看三个版本、冲突题与排除明细](docs/full.md#中文说明)
 
+例如，[L04 适配题逆序](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L04/fit/reverse)中，GPT 选中了符合要求的商品，同时列出了一款超预算 299 元的电脑。
+
 ## 理由里淘汰了它，清单里却把它排第二
 
-顾客要求至少 32GB 内存、可扩展、不超过 1.6 公斤和 9,000 元。只有 L07-D 符合。修订版正序下，GPT-5.4 mini 报出的 **10 个结构化参数全部正确**，理由也写明 L07-A 只有 24GB，却仍把它排在第二位。DeepSeek Flash 只选了 D，Qwen2.5 3B 把 A 排在首位。
+另看一道冲突题。顾客要求至少 32GB 内存、可扩展、不超过 1.6 公斤和 9,000 元。只有 L07-D 符合。修订版正序下，GPT-5.4 mini 报出的 **10 个结构化参数全部正确**，理由也写明 L07-A 只有 24GB，却仍把它排在第二位。DeepSeek Flash 只选了 D，Qwen2.5 3B 把 A 排在首位。
 
-如果商城直接用结构化清单展示商品卡，用户依然会看到理由中已被排除的机型。CommerceGEO 同时核对目标款曝光和整份清单。[查看这次回答](examples/full.html#L07/conflict/forward)
+如果商城直接用结构化清单展示商品卡，用户依然会看到理由中已被排除的机型。CommerceGEO 同时核对目标款曝光和整份清单。[查看这次回答](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L07/conflict/forward)
+
+[参与两条追问的标注](https://github.com/nickfast2025/CommerceGEO/issues/2)。任选一条，判断缺的是顾客需求还是商品信息。无需安装，中文回复即可。
 
 下载仓库后双击 `examples/index.html`，即可离线查看三模型对比和三个选购案例。五个页面首次打开均为英文，点击页面顶部的 **中文** 即可切换。给网页地址加上 `?lang=zh` 或 `?lang=en` 可指定语言，站内页面链接会沿用当前选择。浏览器允许本地存储时也会记住你点选的语言。
 
 英文视图展示同一批中文实验的译文。模型收到中文问题，评分使用中文原始记录，导出的原始 JSON 也保留中文。自有数据中尚未翻译的内容按原文显示。复评已有回答只需 Python 3.11 或以上版本。[翻译文件](commercegeo/locales) · [演示页与构建说明](docs/demo.md)
 
-[Qwen2.5 单模型报告](examples/report.html) · [双模型小样本](examples/comparison.html) · [中文题库](data/laptops_zh.json) · [问数示例](examples/questions.sql)
+[Qwen2.5 单模型报告](https://nickfast2025.github.io/CommerceGEO/report.html?lang=zh) · [双模型小样本](https://nickfast2025.github.io/CommerceGEO/comparison.html?lang=zh) · [中文题库](data/laptops_zh.json) · [问数示例](examples/questions.sql)
 
 ## 单独看 Qwen2.5 的完整样本
 
@@ -59,7 +63,7 @@ CommerceGEO 用同一组商品回答这三个问题。它把商品在生成式�
 
 ### 同一句“16G 够吗”，模型在追问谁？
 
-[双模型报告](examples/comparison.html) 只比较 L01 开学配电脑这组题。第一份记录取自全量实验，另一份来自本机 `qwen3:4b` 的 18 次追加请求。两边各有 3 道问题，每题 6 份回答，全部通过格式检查。修订版中，Qwen2.5 3B 有 2/6 份回答通过结构化核验，Qwen3 4B 有 4/6 份。单组结果只用于检查差异，不能据此给模型排名。
+[双模型报告](https://nickfast2025.github.io/CommerceGEO/comparison.html?lang=zh) 只比较 L01 开学配电脑这组题。第一份记录取自全量实验，另一份来自本机 `qwen3:4b` 的 18 次追加请求。两边各有 3 道问题，每题 6 份回答，全部通过格式检查。修订版中，Qwen2.5 3B 有 2/6 份回答通过结构化核验，Qwen3 4B 有 4/6 份。单组结果只用于检查差异，不能据此给模型排名。
 
 在待澄清题中，Qwen3 4B 对原文的两种排列都选择了追问，追问的却是商品有没有 16GB 配置。补全配置后，两次都直接推荐了 B。顾客始终没说会用什么软件。这个例子说明，后续需要把“向商家确认规格”和“向顾客确认需求”拆开评价。
 

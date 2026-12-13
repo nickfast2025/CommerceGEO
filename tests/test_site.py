@@ -5,6 +5,7 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 from scripts.build_site import EXAMPLES, ROOT, build
@@ -23,7 +24,16 @@ class SiteTests(unittest.TestCase):
                          {"index.html", "report.html", "comparison.html", "pilot.html", "full.html"})
         for p in self.out.iterdir():
             self.assertEqual(p.read_bytes(), (EXAMPLES / p.name).read_bytes())
-            self.assertNotRegex(p.read_text(encoding="utf-8"), r'(?:src|href)="https?://')
+            page = p.read_text(encoding="utf-8")
+            # Offline pages need no remote resources. Only explicit navigation
+            # from the landing page to this repository is allowed.
+            repo = "https://github.com/nickfast2025/CommerceGEO"
+            allowed = [repo + "/issues/2", repo] if p.name == "index.html" else []
+            self.assertEqual(re.findall(r'<a href="(https?://[^"]+)"', page), allowed)
+            self.assertNotRegex(re.sub(r'<a href="https?://[^"]+"', '<a', page),
+                                r'(?:src|href)=["\x27](?:https?:)?//')
+            if p.name != "index.html":
+                self.assertIn('href="index.html"', page)
 
     def test_landing_page_claims_and_examples_match_evaluated_rows(self):
         build(self.out)
@@ -90,6 +100,20 @@ class SiteTests(unittest.TestCase):
             for path in directory.glob("*.md"):
                 links = re.findall(r'\]\(([^)]+)\)', path.read_text(encoding="utf-8"))
                 for link in links:
+                    if link.startswith("https://nickfast2025.github.io/"):
+                        url = urlsplit(link)
+                        self.assertTrue(url.path.startswith("/CommerceGEO/"), link)
+                        page = url.path.removeprefix("/CommerceGEO/") or "index.html"
+                        self.assertIn(page, {"index.html", "full.html", "comparison.html",
+                                             "pilot.html", "report.html"})
+                        self.assertIn(url.query, {"lang=en", "lang=zh"})
+                        if path.name.endswith(".zh-CN.md"):
+                            self.assertEqual(url.query, "lang=zh", link)
+                        if url.fragment:
+                            text = (EXAMPLES / page).read_text(encoding="utf-8")
+                            data = json.loads(text.split('id="data">')[1].split("</script>")[0])
+                            self.assertIn(url.fragment, {r["id"] for r in data["runs"][0]["rows"]}, link)
+                        continue
                     if not link.startswith(("https://", "#")):
                         # A translation directory is also a valid repository link.
                         self.assertTrue((directory / link.split("#")[0]).exists(), link)

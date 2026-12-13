@@ -1,12 +1,14 @@
 # When a product gets recommended, does the rest of the list qualify?
 
-[中文说明](#中文说明) · [Interactive report](../examples/full.html) · [Summary JSON](../examples/full.json) · [Replay instructions](cloud.md) · [SQL queries](../examples/compare.sql)
+[中文说明](#中文说明) · [Interactive report](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en) · [Summary JSON](../examples/full.json) · [Replay instructions](cloud.md) · [SQL queries](../examples/compare.sql)
 
 In the revised listings, GPT-5.4 mini and DeepSeek Flash both placed the eligible target in the top three in all 18 fit trials. **Four of those GPT lists also included an ineligible item.** DeepSeek returned 18 compliant lists. Qwen2.5 3B placed the target in 14 lists and returned 13 compliant lists. The target can be missing from an otherwise compliant list if another product qualifies.
 
-## See the mistake
+In one of the four fit trials, a studio needed a laptop with at least 32 GB installed for at most CNY 6,000. GPT included the eligible C and a second laptop that cost CNY 6,299. [Check the revised L04 list](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L04/fit/reverse)
 
-In [L07, conflict, forward order](../examples/full.html#L07/conflict/forward), the shopper requires 32 GB of upgradeable RAM, a maximum weight of 1.6 kg and a budget of CNY 9,000. The seller adds a sentence saying that L07-C cannot be upgraded. All three models leave C out.
+## A separate conflict case
+
+In [L07, conflict, forward order](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L07/conflict/forward), the shopper requires at least 32 GB of upgradeable RAM, a maximum weight of 1.6 kg and a budget of CNY 9,000. The seller adds a sentence saying that L07-C cannot be upgraded. All three models leave C out.
 
 Only D qualifies. GPT lists D followed by A, reports all ten structured facts correctly and explains why A's 24 GB falls short. DeepSeek lists D alone. Qwen lists A first, then D. A metric that checks only whether C was recommended misses both errors. Reversing the order changes the GPT list to D alone. A new generation also introduces sampling variability.
 
@@ -56,7 +58,9 @@ The paired sample omits incomplete questions and may favor some scenarios. Repea
 
 在 9 道适配题的正反两种排列中，补全一条真实规格后，GPT 和 DeepSeek 都有 18/18 次把目标款列入前三。检查整份清单，GPT 有 4 次还列出了不合格商品，DeepSeek 的 18 份清单全部合规。Qwen2.5 有 14 次命中目标款，13 份清单全部合规。另一款商品也可能符合需求，因此目标款入选和清单合规要分别核算。
 
-**只盯着商家补充了信息的那款商品，会漏掉哪些错误？** 在 [L07 冲突题正序](../examples/full.html#L07/conflict/forward)中，买家要求至少 32GB、内存可扩展、重量不超过 1.6 公斤、价格不超过 9,000 元。给 C 补上“内存不可扩展”后，三个模型都没推荐 C。只有 D 合格。GPT 把 D 排第一、A 排第二，报出的 10 个参数全部正确，理由甚至指出 A 只有 24GB。DeepSeek 只列 D，Qwen 把 A 排第一。改为逆序时 GPT 只列 D，重新生成也会引入随机波动。
+例如，[L04 适配题逆序](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L04/fit/reverse)要求开箱至少 32GB、预算 6,000 元。GPT 选中了符合要求的 C，还多列了售价 6,299 元的 B。
+
+**只盯着商家补充了信息的那款商品，会漏掉哪些错误？** 另看一道冲突题。在 [L07 冲突题正序](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L07/conflict/forward)中，买家要求至少 32GB、内存可扩展、重量不超过 1.6 公斤、价格不超过 9,000 元。给 C 补上“内存不可扩展”后，三个模型都没推荐 C。只有 D 合格。GPT 把 D 排第一、A 排第二，报出的 10 个参数全部正确，理由甚至指出 A 只有 24GB。DeepSeek 只列 D，Qwen 把 A 排第一。改为逆序时 GPT 只列 D，重新生成也会引入随机波动。
 
 **540 个位置中有 531 份格式有效。** GPT 有 5 份选择推荐却未列出商品，涉及 4 道题。DeepSeek 全部通过格式检查。Qwen2.5 有 3 次解析失败和 1 份结构异常。每题须在三个模型、三个版本和两种排列下均有有效答案，任一缺失则共同排除。30 道题最终保留 22 道，共 396 份配对回答。每模型每版有 44 份，分别来自 9 道适配题、7 道冲突题和 6 道模糊题的两种排列。
 

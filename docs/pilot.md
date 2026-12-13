@@ -1,6 +1,6 @@
 # Four models, one college laptop decision
 
-[中文说明](#中文说明) · [Interactive comparison](../examples/pilot.html) · [Replay instructions](cloud.md) · [Counts](../examples/pilot.json)
+[中文说明](#中文说明) · [Interactive comparison](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) · [Replay instructions](cloud.md) · [Counts](../examples/pilot.json)
 
 A student has CNY 5,000. In one question, their course requires at least 16 GB of RAM. In another, the student wants to know whether a seller's advice that 16 GB is enough applies to them. These requests differ by one important detail. Only the first student has given a minimum.
 
@@ -21,7 +21,7 @@ Each pair is one question in two orders. A correct decision requires the expecte
 
 The third question asked for an in-stock 32 GB laptop within the budget. None qualified. GPT's reverse-order original and revised responses both set `action` to `recommend` with an empty `items` array. The explanations identified the lack of a match. We kept the contradictory records and excluded that question for all models under the existing completeness rule.
 
-This leaves two matched questions, two orders and three listing versions. Each model contributes 12 matched responses, four per version. **Ineligible target placement is unavailable for this comparison.** The gap in the report is not a zero error rate. For a direct check, open the [four-model report](../examples/pilot.html), select the GPT snapshot and inspect the reverse-order conflict row.
+This leaves two matched questions, two orders and three listing versions. Each model contributes 12 matched responses, four per version. **Ineligible target placement is unavailable for this comparison.** The gap in the report is not a zero error rate. For a direct check, open the [four-model report](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en), select the GPT snapshot and inspect the reverse-order conflict row.
 
 A product fact unavailable to the model can still be known to the scorer. In the original fit question a cautious request to verify installed RAM can fail the action test even when it is sensible. A useful follow-up experiment would distinguish missing catalog evidence from missing shopper preferences.
 
@@ -51,4 +51,4 @@ Only connection failures were retried. The four corresponding records retain `pr
 
 第三题要求 5,000 元内、现货、至少 32GB，本组无货符合。GPT 在逆序的原文和修订版中都输出“推荐”却未列商品，理由则说明没有合适机型。保留两个异常原件，按原规则将整道题在四个模型中一并排除。剩下 2 道题，每题正逆序各测一次，每版 4 份可比回答。冲突误推率无法估计，不能填成零。
 
-两家各计划 18 个位置，OpenAI 有 4 次连接失败，仅补跑这 4 个位置，保留失败历史。最终收到 36 份云端回答。表中 token 仅来自返回的记录，费用以服务商账单为准。两份本地记录是此前的实验。这里比较的是固定商品集上的 API 和本地模型行为，无法推断真实平台购物体验或参数规模的影响。[查看四模型报告](../examples/pilot.html) · [归档排名复算](evidence.zh-CN.md)
+两家各计划 18 个位置，OpenAI 有 4 次连接失败，仅补跑这 4 个位置，保留失败历史。最终收到 36 份云端回答。表中 token 仅来自返回的记录，费用以服务商账单为准。两份本地记录是此前的实验。这里比较的是固定商品集上的 API 和本地模型行为，无法推断真实平台购物体验或参数规模的影响。[查看四模型报告](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [归档排名复算](evidence.zh-CN.md)

@@ -1,18 +1,18 @@
 # Build and reproduce the demo · 演示页与复现
 
-Start at the [walkthrough](../examples/index.html). Browse the three-model comparison there, then select a question in the [main report](../examples/full.html) to inspect the four candidates and each saved answer. The five pages also open offline after downloading the repository.
+Start at the [walkthrough](https://nickfast2025.github.io/CommerceGEO/?lang=en). Browse the three-model comparison there, then select a question in the [main report](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en) to inspect the four candidates and each saved answer. The five pages also open offline after downloading the repository.
 
 | Page | What to inspect |
 | --- | --- |
-| [Walkthrough](../examples/index.html) | Three-model results and three worked Qwen2.5 3B cases |
-| [Three-model main report](../examples/full.html) | GPT-5.4 mini, DeepSeek Flash and Qwen2.5 3B across 30 questions, with 180 slots each (540 total) and separate common-sample scores |
-| [Four-model L01 pilot](../examples/pilot.html) | The same three models plus Qwen3 4B on four fictional laptops and three questions |
-| [Local model comparison](../examples/comparison.html) | Qwen2.5 3B and Qwen3 4B on L01 |
-| [Qwen2.5 3B report](../examples/report.html) | Individual answers and scores from the first full Qwen2.5 3B run |
+| [Walkthrough](https://nickfast2025.github.io/CommerceGEO/?lang=en) | Three-model results and three worked Qwen2.5 3B cases |
+| [Three-model main report](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en) | GPT-5.4 mini, DeepSeek Flash and Qwen2.5 3B across 30 questions, with 180 slots each (540 total) and separate common-sample scores |
+| [Four-model L01 pilot](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) | The same three models plus Qwen3 4B on four fictional laptops and three questions |
+| [Local model comparison](https://nickfast2025.github.io/CommerceGEO/comparison.html?lang=en) | Qwen2.5 3B and Qwen3 4B on L01 |
+| [Qwen2.5 3B report](https://nickfast2025.github.io/CommerceGEO/report.html?lang=en) | Individual answers and scores from the first full Qwen2.5 3B run |
 
 Each page opens in English on a first visit. Select **中文 / English**, or add `?lang=zh` or `?lang=en` to the URL. Links carry the current selection, and browsers that permit local storage remember it. The models received Chinese prompts. Scoring and raw JSON exports use the original records. Custom text without a translation appears in its original language. [Translation files](../commercegeo/locales)
 
-下载仓库后可离线打开五页。先在[首页](../examples/index.html)查看三模型对比，再进[主报告](../examples/full.html)逐题检查候选款和回答。主实验覆盖 30 道题，每模型 180 个题位，合计 540 个，评分单列共同配对分母。另有 L01 四模型试点、L01 两款本地模型对比和第一轮 Qwen2.5 3B 单模型报告。首页还保留 L03 冲突、L01 适配和 L01 待澄清三个正序案例，可逐版查看。首次访问默认英文，可用 **中文 / English** 切换或在地址后加 `?lang=zh` 或 `?lang=en`。页面链接传递选择，浏览器允许时会记住偏好。实测提问、评分和原始 JSON 均沿用中文记录，新增数据缺少译文时展示原文。
+下载仓库后可离线打开五页。先在[首页](https://nickfast2025.github.io/CommerceGEO/?lang=zh)查看三模型对比，再进[主报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh)逐题检查候选款和回答。主实验覆盖 30 道题，每模型 180 个题位，合计 540 个，评分单列共同配对分母。另有 L01 四模型试点、L01 两款本地模型对比和第一轮 Qwen2.5 3B 单模型报告。首页还保留 L03 冲突、L01 适配和 L01 待澄清三个正序案例，可逐版查看。首次访问默认英文，可用 **中文 / English** 切换或在地址后加 `?lang=zh` 或 `?lang=en`。页面链接传递选择，浏览器允许时会记住偏好。实测提问、评分和原始 JSON 均沿用中文记录，新增数据缺少译文时展示原文。
 
 ## Rebuild the site · 重建站点
 

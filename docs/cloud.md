@@ -4,7 +4,7 @@
 
 The main experiment compares GPT-5.4 mini, DeepSeek Flash and the first Qwen2.5 3B run on ten groups of fictional laptops. Each group has one fit question, one conflict question and one question that calls for clarification. Three listing versions and two candidate orders give 180 slots per model and 540 across the three models.
 
-Each cloud run kept its original 18 L01 slots and added 162 across L02–L10. The `*-L01.json` files preserve the pilot snapshots, so the L01 answers occur in both reports. Format validity and the common sample are reported separately from slot coverage. A question enters the shared comparison when all three models have a valid answer for every version and order. The report gives the denominator for each metric. [Main report](../examples/full.html) · [Main analysis](full.md)
+Each cloud run kept its original 18 L01 slots and added 162 across L02–L10. The `*-L01.json` files preserve the pilot snapshots, so the L01 answers occur in both reports. Format validity and the common sample are reported separately from slot coverage. A question enters the shared comparison when all three models have a valid answer for every version and order. The report gives the denominator for each metric. [Main report](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en) · [Main analysis](full.md)
 
 From the repository root, replay the captures offline with Python 3.11 or later. This command scores saved answers locally.
 
@@ -48,9 +48,9 @@ Authentication, quota and rate-limit errors save progress and stop collection. C
 
 ## 中文复现说明
 
-**三模型主实验。** GPT-5.4 mini、DeepSeek Flash 和第一轮 Qwen2.5 3B 回答同一套 30 道中文导购题。每组各一题适配、冲突和待澄清，按三种文案版本、两种候选顺序运行。每模型 180 个题位，合计 540 个。两家云端各复用 L01 原有的 18 个题位，再追加 L02–L10 的 162 个题位。L01 快照与全量记录共享同一批 L01 回答。题位总数、格式有效数及跨模型共同配对分母分别列示。每道题须在三个模型的所有版本和顺序上均有效，才纳入共同比较。仓库根目录执行第一段命令，即可从随附记录离线复评。[三模型报告](../examples/full.html) · [主实验解读](full.md)
+**三模型主实验。** GPT-5.4 mini、DeepSeek Flash 和第一轮 Qwen2.5 3B 回答同一套 30 道中文导购题。每组各一题适配、冲突和待澄清，按三种文案版本、两种候选顺序运行。每模型 180 个题位，合计 540 个。两家云端各复用 L01 原有的 18 个题位，再追加 L02–L10 的 162 个题位。L01 快照与全量记录共享同一批 L01 回答。题位总数、格式有效数及跨模型共同配对分母分别列示。每道题须在三个模型的所有版本和顺序上均有效，才纳入共同比较。仓库根目录执行第一段命令，即可从随附记录离线复评。[三模型报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh) · [主实验解读](full.md)
 
-**L01 四模型试点。** 第二段命令加入 Qwen3 4B，单独重建试点。两家云端各覆盖 18 个题位。OpenAI 定向重试 4 个连接失败的题位，另有两份回答选择 `recommend` 却返回空商品列表，最终 16/18 有效。DeepSeek 为 18/18。四模型共同配对排除冲突题，每模型在每个版本留下适配、待澄清两道题的正反顺序，共 4 个观察。修订版中，两家在适配题的两种顺序都选 L01-B。待澄清题中，DeepSeek 两次追问，GPT 两次直接给出商品。这是一个商品组的行为案例。E-GEO 公开 FAQ 排名另行复算，使用独立的查询分母。[试点解读](pilot.md) · [双本地模型报告](../examples/comparison.html)
+**L01 四模型试点。** 第二段命令加入 Qwen3 4B，单独重建试点。两家云端各覆盖 18 个题位。OpenAI 定向重试 4 个连接失败的题位，另有两份回答选择 `recommend` 却返回空商品列表，最终 16/18 有效。DeepSeek 为 18/18。四模型共同配对排除冲突题，每模型在每个版本留下适配、待澄清两道题的正反顺序，共 4 个观察。修订版中，两家在适配题的两种顺序都选 L01-B。待澄清题中，DeepSeek 两次追问，GPT 两次直接给出商品。这是一个商品组的行为案例。E-GEO 公开 FAQ 排名另行复算，使用独立的查询分母。[试点解读](pilot.md) · [双本地模型报告](https://nickfast2025.github.io/CommerceGEO/comparison.html?lang=zh)
 
 **自行采集。** 第三段命令先采 L01。请在本机设置 `OPENAI_API_KEY` 和 `DEEPSEEK_API_KEY`，确认模型访问权限和计费。接口会接收提示词、题目和商品卡。OpenAI 使用固定快照，DeepSeek 别名对应的服务版本可能变化。要扩展至全量，用相同配置和输出路径再次执行两条 `run` 命令，移除 `--only-groups L01`。初次 L01 已完成时，每家追加 162 个题位。最后一段命令生成自采三模型报告。`run --groups L01` 会创建较小的题库清单，而 `report --groups L01` 从已存记录中筛选题目。
 
