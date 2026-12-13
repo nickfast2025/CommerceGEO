@@ -1,12 +1,22 @@
 # CommerceGEO
 
-**中文 AI 导购评测 · 0.1.0**　[English](README.md) · [中文在线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh) · [下载 v0.1.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.1.0) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
+**中文 AI 导购评测 · 0.2.0**　[English](README.md) · [安装 Agent Skill](docs/skill.zh-CN.md) · [中文在线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh) · [下载 v0.2.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.2.0) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
 
 [三模型实测](docs/full.md#中文说明) · [交互报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh) · [四模型试点](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [发布说明](docs/release.md#中文发布说明) · [复测与公开数据](docs/evidence.zh-CN.md)
 
 给一款笔记本的介绍补上一句“出厂配置为 16GB 内存”，它会更常被推荐给需要 16GB 的人吗？换成必须 32GB 的人，它还会被误推吗？如果顾客只问“16G 够不够”，导购会先问用途吗？
 
 CommerceGEO 用同一组商品回答这三个问题。它把商品在生成式回答中的可见度、整份推荐是否符合要求和模型陈述的事实分开计分。首版聚焦**固定候选集内的选购决策**，不包含开放网络召回、跨平台抓取、曝光归因和成交跟踪。
+
+## 检查自己的推荐清单
+
+**v0.2.0 新增 Agent Skill**。提供买家要求和商品目录，也可以附上实际推荐清单。检查哪些商品不合格、哪些说法缺少证据，以及是否应该先向买家追问。检查器只需 Python 3.11 或更高版本，无需 API 密钥。
+
+```sh
+python -B -X utf8 skills/commercegeo/scripts/audit.py skills/commercegeo/assets/laptop.json --lang zh
+```
+
+可以复查下文的笔记本案例，也可以试用[虚构耳机样例](skills/commercegeo/assets/earbuds.json)。[安装到 Codex、Claude Code 或 Cursor](docs/skill.zh-CN.md) · [单独下载 Skill](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip)
 
 ## 目标款入选，清单里的其他商品也都合格吗？
 
