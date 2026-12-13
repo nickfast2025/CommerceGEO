@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 418" width="1080" height="418" role="img" aria-labelledby="title desc">
+  <title id="title">What changes when a seller adds a missing specification?</title>
+  <desc id="desc">Qwen2.5 3B. Top-three placements for eligible and ineligible targets, plus the share of decisions that meet all constraints.</desc>
+  <style>text{font:17px Arial,Helvetica,sans-serif;fill:#314a55}.bold{font-weight:bold;fill:#142f39}.count{font-size:16px;font-weight:bold}</style>
+  <rect width="1080" height="418" rx="20" fill="#f3f7f7"/>
+  <text class="bold" x="34" y="46" style="font-size:26px">One added spec, three outcomes</text>
+  <text x="1044" y="44" text-anchor="end">Qwen2.5 3B  /  Chinese laptop queries</text>
+  <rect x="36" y="74" width="14" height="14" rx="3" fill="#758ba0"/>
+  <text x="59" y="87">Original</text>
+  <rect x="185" y="74" width="14" height="14" rx="3" fill="#a6b6c6"/>
+  <text x="208" y="87">Unchanged rerun</text>
+  <rect x="416" y="74" width="14" height="14" rx="3" fill="#08786b"/>
+  <text x="439" y="87">Revised</text>
+  <text class="bold" x="36" y="155">Eligible target in top 3</text>
+  <rect x="295" y="121" width="600" height="14" rx="3" fill="#e2e9ec"/>
+  <rect x="295" y="121" width="266.67" height="14" rx="3" fill="#758ba0"/>
+  <text class="count" x="1044" text-anchor="end" y="134">8/18  (44.4%)</text>
+  <rect x="295" y="143" width="600" height="14" rx="3" fill="#e2e9ec"/>
+  <rect x="295" y="143" width="266.67" height="14" rx="3" fill="#a6b6c6"/>
+  <text class="count" x="1044" text-anchor="end" y="156">8/18  (44.4%)</text>
+  <rect x="295" y="165" width="600" height="14" rx="3" fill="#e2e9ec"/>
+  <rect x="295" y="165" width="466.67" height="14" rx="3" fill="#08786b"/>
+  <text class="count" x="1044" text-anchor="end" y="178">14/18  (77.8%)</text>
+  <text class="bold" x="36" y="240">Ineligible target in top 3</text>
+  <rect x="295" y="206" width="600" height="14" rx="3" fill="#e2e9ec"/>
+  <rect x="295" y="206" width="166.67" height="14" rx="3" fill="#758ba0"/>
+  <text class="count" x="1044" text-anchor="end" y="219">5/18  (27.8%)</text>
+  <rect x="295" y="228" width="600" height="14" rx="3" fill="#e2e9ec"/>
+  <rect x="295" y="228" width="166.67" height="14" rx="3" fill="#a6b6c6"/>
+  <text class="count" x="1044" text-anchor="end" y="241">5/18  (27.8%)</text>
+  <rect x="295" y="250" width="600" height="14" rx="3" fill="#e2e9ec"/>
+  <rect x="295" y="250" width="200.00" height="14" rx="3" fill="#08786b"/>
+  <text class="count" x="1044" text-anchor="end" y="263">6/18  (33.3%)</text>
+  <text class="bold" x="36" y="325">Correct shopping decision</text>
+  <rect x="295" y="291" width="600" height="14" rx="3" fill="#e2e9ec"/>
+  <rect x="295" y="291" width="126.92" height="14" rx="3" fill="#758ba0"/>
+  <text class="count" x="1044" text-anchor="end" y="304">11/52  (21.2%)</text>
+  <rect x="295" y="313" width="600" height="14" rx="3" fill="#e2e9ec"/>
+  <rect x="295" y="313" width="115.38" height="14" rx="3" fill="#a6b6c6"/>
+  <text class="count" x="1044" text-anchor="end" y="326">10/52  (19.2%)</text>
+  <rect x="295" y="335" width="600" height="14" rx="3" fill="#e2e9ec"/>
+  <rect x="295" y="335" width="184.62" height="14" rx="3" fill="#08786b"/>
+  <text class="count" x="1044" text-anchor="end" y="348">16/52  (30.8%)</text>
+  <text x="36" y="392">Each question contributes two display orders. Lower is better for ineligible placements.</text>
+</svg>

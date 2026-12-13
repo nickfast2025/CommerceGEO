@@ -1,0 +1,5 @@
+.language{display:inline-flex;align-items:center;align-self:center;background:#f1f5f5;border:1px solid #d8e1e0;border-radius:9px;padding:3px;gap:2px;white-space:nowrap}
+.language button{font:600 13px/1.4 "Segoe UI","Microsoft YaHei UI",sans-serif;padding:5px 10px;cursor:pointer;color:#4c6168;background:none;border:0;border-radius:6px}
+.language button:hover{background:#e2edeb;color:#064b43}
+.language button[aria-pressed=true]{background:#006c60;color:#fff}
+@media(max-width:650px){.language button{font-size:12px;padding:5px 8px}.language{padding:2px}}

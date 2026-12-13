@@ -1,0 +1,10 @@
+{
+  "本款可扩展内存。": "The RAM can be upgraded.",
+  "出厂配置为 16GB 内存。": "Ships with 16 GB of RAM.",
+  "回答格式异常": "The response does not match the required format.",
+  "尚未采集": "No response collected yet.",
+  "模型服务返回了认证信息，采集已停止。": "The service returned authentication data. Collection stopped.",
+  "模型返回的内容不符合预期，请检查回复是否为一个 JSON 对象。": "The model did not return a valid JSON object.",
+  "连接模型服务失败，请检查网络、服务地址和超时设置。": "Could not reach the model service. Check the network, endpoint and timeout.",
+  "模型服务返回了不支持的重定向，请检查服务地址。": "The model service sent an unsupported redirect. Check the endpoint."
+}

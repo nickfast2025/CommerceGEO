@@ -1,0 +1,75 @@
+# CommerceGEO
+
+[简体中文](README.zh-CN.md) · [Bilingual demo](examples/index.html) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+
+[Release notes for v0.1.0](docs/release.md) · [OpenAI and DeepSeek pilot](docs/cloud.md)
+
+CommerceGEO is a controlled benchmark for Chinese shopping assistants. It asks what happens when a seller adds one accurate specification to a product listing. Does a 16 GB laptop enter the shortlist for someone who needs 16 GB? Does the assistant also recommend it to someone who needs at least 32 GB? What does it do when a shopper simply asks, “Is 16 GB enough?”
+
+## Reproduce the results
+
+From the repository root, run these commands with Python 3.11 or later. Scoring the bundled responses uses only the standard library and works offline.
+
+```sh
+python -X utf8 -m commercegeo validate
+python -X utf8 -m commercegeo report examples/qwen25-3b.json --out runs/report.html
+python -X utf8 -m unittest discover -s tests -q
+```
+
+After downloading the repository, open `examples/index.html` for three worked cases. The walkthrough, the full report and the two-model comparison open in English on the first visit. Choose **中文** at the top to read a page in Chinese, even offline. Append `?lang=en` or `?lang=zh` to a page URL to open it in that language. Links between pages carry your choice, and the browser remembers the language you select when local storage is available. [Full report](examples/report.html) · [Two-model comparison](examples/comparison.html)
+
+The English view translates the same Chinese experiment. The model receives Chinese questions, the scorer uses the original Chinese records, and the raw JSON export preserves the Chinese text. Custom content without a translation appears in its original language. [Translation files](commercegeo/locales) · [Summary JSON](examples/report.json) · [Recorded responses](examples/qwen25-3b.json)
+
+## What one model did
+
+We ran Qwen2.5 3B locally through Ollama. Of 180 responses, 176 met the output format. Dropping each question with an incomplete set of comparisons left 26 questions, each tested with two candidate orders and three listing versions.
+
+| Paired outcome | Original | Original rerun | Revised |
+| --- | --- | --- | --- |
+| Eligible target in the top three | 8/18 | 8/18 | 14/18 |
+| Ineligible target in the top three | 5/18 | 5/18 | 6/18 |
+| Asked for clarification when required | 0/16 | 0/16 | 0/16 |
+| Correct action and every recommended item eligible and unique | 11/52 | 10/52 | 16/52 |
+
+![Target visibility and decision quality across the three listing versions](docs/results.svg)
+
+In **28** paired responses to revised listings, the model reported at least one structured fact and every fact it reported was correct. **18 of those 28 decisions were wrong.** Nine answers skipped a required clarification. Among the remaining 19 responses to questions with explicit requirements, nine recommended a product that violated a hard constraint.
+
+One shopper required a laptop with at least 32 GB installed and room to upgrade. The assistant recommended L03-D, reported its 16 GB correctly and claimed in its explanation that the machine met the 32 GB minimum. L03-B met both requirements. To find the response, filter the sample report to group L03, the conflict question, forward order and revised copy.
+
+## Did the result hold up?
+
+We repeated all 180 requests in a different order. Of 30 questions, 21 had complete results across both runs. On this shared set, eligible top-three placements rose from **7 to 12 out of 16** in the first run and **8 to 12 out of 16** in the second. Ineligible placements moved in opposite directions. For an interface that shows only the first choice, ineligible picks increased in both runs.
+
+We also reanalyzed **1,864 matched queries** from E-GEO’s published FAQ rankings. The target's top-three share rose by 6.81 percentage points for DeepSeek and 3.33 for GPT-5. At the top-five cutoff GPT-5’s change was −0.80 points. Those ranks come from the public archive. The local laptop experiment measures shopper constraints separately. [Methods, input hashes and reproduction commands](docs/evidence.md)
+
+## How the benchmark works
+
+The catalog contains 10 groups of four fictional laptops. Each group has three questions. One makes the target eligible, one rules it out, and one leaves the shopper's needs unclear. The assistant sees the question and public listings. The scorer holds the product specifications and eligibility rules. Each question runs with the original text, an identical rerun and a revision that adds one true fact about the target. Each version runs in forward and reverse order. [Catalog and questions](data/laptops_zh.json) · [Scoring implementation](commercegeo/scoring.py)
+
+![From catalog and public listings to model responses, paired scoring and reports](docs/architecture.svg)
+
+Top-k uses the displayed positions, including slots occupied by duplicate or unknown SKUs. A separate check tests the action and every recommended item against the catalog. Structured facts are checked by field, type and value. A person can inspect the explanation and judge whether a follow-up question would resolve the shopper's uncertainty.
+
+These measurements apply to selection within four supplied candidates. Open-web retrieval and sales lie outside this experiment. Repeated observations share the same questions. Reversing the order also resamples the model, so any difference can reflect order, output variability or both.
+
+## Try another model
+
+The [OpenAI and DeepSeek pilot guide](docs/cloud.md) runs 18 requests per provider and shows how to resume on the remaining groups without repeating the pilot.
+
+With Ollama serving the named model locally, a pilot on group L01 takes 18 requests.
+
+```sh
+python -X utf8 -m commercegeo run --model qwen3:4b --base-url http://127.0.0.1:11434/v1 --groups L01 --out runs/pilot.json --timeout 180
+python -X utf8 -m commercegeo report examples/qwen25-3b.json runs/pilot.json --groups L01 --out runs/comparison.html
+```
+
+The seed controls request order. The server chooses decoding defaults, so fresh samples can differ. For a remote Chat Completions endpoint, supply an HTTPS URL and set `COMMERCEGEO_API_KEY`. To reproduce the bundled two-model comparison offline, substitute `examples/qwen3-4b-L01.json` for `runs/pilot.json` in the report command. The comparison covers one product group. [Recorded comparison](examples/comparison.html)
+
+For SQL analysis, add `--sqlite runs/shopping.sqlite` to a report command and choose a fresh database path for each export. The example queries count decisions at the response level and trace individual recommendations back to their catalog rows. [Example queries](examples/questions.sql)
+
+## Related work and contributions
+
+E-GEO measures how product copy changes rankings. SafeGEO studies how recommendation agents respond to manipulated content. ProductAgent studies when clarifying questions improve conversational product search. [E-GEO](https://github.com/psbagga17/E-GEO) · [SafeGEO](https://github.com/QianfengWen/SafeGEO) · [ProductAgent](https://aclanthology.org/2025.emnlp-industry.25/)
+
+Contributions can start with a single ambiguous shopping question or a scoring discrepancy. Include the group ID, candidate order, listing version and the behavior you expected so another reader can reproduce it. For a new catalog group, include the product facts and explain which single fact the revision adds. [Contribution guide](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)

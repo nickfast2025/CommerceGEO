@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.dpapi
+*.pem
+*.key
+runs/
+*.tmp
+*.sqlite
+*.sqlite3
+*.db
+*.capture-lock
+.DS_Store
+_site/

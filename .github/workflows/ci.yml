@@ -1,0 +1,37 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Validate catalog and run tests
+        run: |
+          python -B -X utf8 -m commercegeo validate
+          python -B -X utf8 -m unittest discover -s tests -v
+      - name: Rebuild offline reports and compare with published examples
+        run: |
+          python -B -X utf8 -m commercegeo report examples/qwen25-3b.json --out "$RUNNER_TEMP/report.html"
+          python -B -X utf8 -m commercegeo report examples/qwen25-3b.json examples/qwen3-4b-L01.json --groups L01 --out "$RUNNER_TEMP/comparison.html"
+          for artifact in report.html report.json comparison.html comparison.json; do
+            cmp "examples/$artifact" "$RUNNER_TEMP/$artifact"
+          done
+      - name: Build and verify Pages site
+        run: |
+          python -B -X utf8 scripts/build_site.py --out _site
+          for page in index.html report.html comparison.html; do
+            test -s "_site/$page"
+          done

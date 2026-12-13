@@ -1,0 +1,101 @@
+"""Regression tests for the offline demo and the Pages artifact boundary."""
+
+import json
+import re
+import tempfile
+import unittest
+from pathlib import Path
+from xml.etree import ElementTree
+
+from scripts.build_site import EXAMPLES, ROOT, build
+
+
+class SiteTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.out = Path(temp.name) / "staging"
+
+    def test_site_includes_only_three_reproducible_pages(self):
+        build(self.out)
+        build(self.out)
+        self.assertEqual({p.name for p in self.out.iterdir()},
+                         {"index.html", "report.html", "comparison.html"})
+        for p in self.out.iterdir():
+            self.assertEqual(p.read_bytes(), (EXAMPLES / p.name).read_bytes())
+            self.assertNotRegex(p.read_text(encoding="utf-8"), r'(?:src|href)="https?://')
+
+    def test_landing_page_claims_and_examples_match_evaluated_rows(self):
+        build(self.out)
+
+        def payload(name, key):
+            text = (self.out / name).read_text(encoding="utf-8")
+            return json.loads(text.split(f'id="{key}">')[1].split("</script>")[0])
+
+        page = payload("index.html", "payload")
+        report = payload("report.html", "data")["runs"][0]
+        self.assertEqual((page["accurate"], page["wrong"], page["questions"]), (19, 9, 26))
+        self.assertEqual(page["summary"], report["summary"])
+        self.assertEqual([(s["original"]["hits"], s["revised"]["hits"],
+                           s["original"]["false_hits"], s["revised"]["false_hits"],
+                           s["revised"]["fit"], s["revised"]["conflict"], s["revised"]["total"])
+                          for s in page["replication"]],
+                         [(7, 12, 3, 4, 16, 14, 42), (8, 12, 3, 2, 16, 14, 42)])
+        external = page["external"]
+        self.assertEqual(external["common_queries"], 1864)
+        self.assertEqual(set(external["top_k"]), {"1", "3", "5"})
+        self.assertEqual(external["top_k"]["3"]["opposite_transitions"], 19)
+        for record in external["top_k"].values():
+            for counts in record["judges"].values():
+                change = counts["after"] - counts["before"]
+                self.assertEqual(change, counts["entered"] - counts["exited"])
+                self.assertAlmostEqual(counts["net_pp"], change * 100 / external["common_queries"])
+        rows = {r["id"]: r for r in report["rows"] if r["paired"]}
+        self.assertEqual({rows[s["id"]]["kind"] for s in page["cases"]},
+                         {"fit", "conflict", "unclear"})
+        for case in page["cases"]:
+            row = rows[case["id"]]
+            self.assertEqual(case["query"], row["query"])
+            self.assertEqual(case["versions"], row["versions"])
+
+    def test_build_rejects_extra_files_without_removing_them(self):
+        self.out.mkdir()
+        local = self.out / "private.json"
+        local.write_text("sample", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            build(self.out)
+        self.assertEqual(list(self.out.iterdir()), [local])
+        self.assertEqual(local.read_text(encoding="utf-8"), "sample")
+
+    def test_readme_figures_and_repository_links(self):
+        for name in ("architecture.svg", "results.svg"):
+            self.assertTrue(ElementTree.parse(ROOT / "docs" / name).getroot().tag.endswith("svg"))
+        for directory in (ROOT, ROOT / "docs"):
+            for path in directory.glob("*.md"):
+                links = re.findall(r'\]\(([^)]+)\)', path.read_text(encoding="utf-8"))
+                for link in links:
+                    if not link.startswith(("https://", "#")):
+                        # A translation directory is also a valid repository link.
+                        self.assertTrue((directory / link.split("#")[0]).exists(), link)
+
+    def test_locales_are_embedded_on_every_page(self):
+        build(self.out)
+        for path in self.out.glob("*.html"):
+            page = path.read_text(encoding="utf-8")
+            with self.subTest(page=path.name):
+                self.assertIn('<html lang="en">',page)
+                self.assertLess(page.index('data-lang="en"'), page.index('data-lang="zh"'))
+                self.assertIn('data-lang="en"', page)
+                self.assertIn('data-lang="zh"', page)
+                self.assertIn('langLink(', page)
+                self.assertNotRegex(page, r'__(?:LANG_\w+|TRANSLATIONS|REPORT_DATA)__')
+                dictionary = json.loads(page.split('id="translations">')[1].split("</script>")[0])
+                self.assertTrue(dictionary)
+                if path.name == "index.html":
+                    data = json.loads(page.split('id="payload">')[1].split("</script>")[0])
+                    for case in data["cases"]:
+                        self.assertIn(case["query"], dictionary)
+                        self.assertIn(case["addition"], dictionary)
+                        for item in case["versions"].values():
+                            self.assertIn(item["answer"]["reason"], dictionary)
+                            self.assertTrue(set(item["issues"]).issubset(dictionary))

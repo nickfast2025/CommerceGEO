@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 376" width="1080" height="376" role="img" aria-labelledby="title desc">
+  <title id="title">How CommerceGEO evaluates shopping answers</title>
+  <desc id="desc">Public product cards go to the model. A separate answer key goes directly to the scorer. Six answers per question feed a matched evaluation and evidence reports.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#598480"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;font-size:17px;fill:#415565}
+      .title{font-size:26px;font-weight:bold;fill:#132e38}
+      .label{font-size:14px;letter-spacing:1.8px;font-weight:bold;fill:#146b61}
+      .bold{font-size:20px;font-weight:bold;fill:#132e38}
+      .wire{fill:none;stroke:#598480;stroke-width:2.2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1080" height="376" rx="20" fill="#f3f7f7"/>
+  <text class="title" x="36" y="48">Inside the experiment</text>
+  <text class="label" x="1042" y="45" text-anchor="end">COMMERCEGEO / 01</text>
+  <g fill="#fff" stroke="#cbdcd9">
+    <rect x="36" y="77" width="208" height="150" rx="12"/>
+    <rect x="278" y="77" width="260" height="150" rx="12"/>
+    <rect x="814" y="77" width="230" height="150" rx="12"/>
+  </g>
+  <rect x="572" y="77" width="208" height="150" rx="12" fill="#d8f1e9"/>
+  <path class="wire" d="M244 152H273"/><path class="wire" d="M538 152H567"/><path class="wire" d="M780 152H809"/>
+  <text class="label" x="55" y="108">01 / INPUT</text>
+  <text class="bold" x="55" y="143">Public listings</text>
+  <text x="55" y="175">1 shopping question</text><text x="55" y="201">4 product cards</text>
+  <text class="label" x="298" y="108">02 / MODEL</text>
+  <text class="bold" x="298" y="143">6 independent calls</text>
+  <text x="298" y="175">Original, repeat, revision</text><text x="298" y="201">× 2 display orders</text>
+  <text class="label" x="591" y="108">03 / EVALUATE</text>
+  <text class="bold" x="591" y="143">Paired scoring</text>
+  <text x="591" y="175">Rank and decision</text><text x="591" y="201">Reported facts</text>
+  <text class="label" x="834" y="108">04 / REVIEW</text>
+  <text class="bold" x="834" y="143">Evidence</text>
+  <text x="834" y="175">HTML case review</text><text x="834" y="201">JSON and SQLite</text>
+  <rect x="36" y="264" width="502" height="76" fill="#17363f" rx="12"/>
+  <text x="55" y="294" class="bold" style="fill:white">Held-out answer key</text>
+  <text x="55" y="320" style="fill:#d1e7e3">Catalog truth, constraints and target SKU</text>
+  <path class="wire" d="M538 302H676V233" stroke-dasharray="6 5"/>
+  <text x="706" y="297" class="bold">Scorer only</text>
+  <text x="706" y="322">Hidden from the shopping assistant</text>
+</svg>

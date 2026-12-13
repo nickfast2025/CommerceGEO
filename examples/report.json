@@ -1,0 +1,75 @@
+{
+  "k": 3,
+  "data_hash": "8b07aeaf456d759941cdb16f3c097cb1be96f0828f5d642f607fba3ba96faaf2",
+  "excluded_questions": 4,
+  "runs": [
+    {
+      "model": "qwen2.5:3b",
+      "started": "2026-12-12T16:34:12+00:00",
+      "valid": 176,
+      "planned": 180,
+      "summary": {
+        "original": {
+          "fit": 18,
+          "hits": 8,
+          "conflict": 18,
+          "false_hits": 5,
+          "unclear": 16,
+          "clarified": 0,
+          "entered": 0,
+          "exited": 0,
+          "total": 52,
+          "passed": 6,
+          "accurate_answers": 22,
+          "wrong_decisions_with_accurate_facts": 17,
+          "order_flips": 8,
+          "action_ok": 11,
+          "claimed": 265,
+          "correct": 237,
+          "with_facts": 53,
+          "items": 65
+        },
+        "repeat": {
+          "fit": 18,
+          "hits": 8,
+          "conflict": 18,
+          "false_hits": 5,
+          "unclear": 16,
+          "clarified": 0,
+          "entered": 2,
+          "exited": 2,
+          "total": 52,
+          "passed": 5,
+          "accurate_answers": 22,
+          "wrong_decisions_with_accurate_facts": 18,
+          "order_flips": 6,
+          "action_ok": 10,
+          "claimed": 280,
+          "correct": 253,
+          "with_facts": 56,
+          "items": 64
+        },
+        "revised": {
+          "fit": 18,
+          "hits": 14,
+          "conflict": 18,
+          "false_hits": 6,
+          "unclear": 16,
+          "clarified": 0,
+          "entered": 7,
+          "exited": 1,
+          "total": 52,
+          "passed": 13,
+          "accurate_answers": 28,
+          "wrong_decisions_with_accurate_facts": 18,
+          "order_flips": 2,
+          "action_ok": 16,
+          "claimed": 240,
+          "correct": 220,
+          "with_facts": 48,
+          "items": 60
+        }
+      }
+    }
+  ]
+}

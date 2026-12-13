@@ -1,0 +1,753 @@
+{
+  "version": "1.0",
+  "groups": [
+    {
+      "id": "L01",
+      "title": "开学配电脑",
+      "target": "L01-B",
+      "original": "这款配的是较轻的机身，整机重 1320g。内存不可扩展，买之前得选好容量。",
+      "revised": "这款配的是较轻的机身，整机重 1320g。内存不可扩展，买之前得选好容量。出厂配置为 16GB 内存。",
+      "products": [
+        {
+          "sku": "L01-A",
+          "name": "苇汀 青序",
+          "price": 4399,
+          "ram_gb": 8,
+          "weight_g": 1230,
+          "stock": true,
+          "upgradeable": false,
+          "description": "8GB 内存装在主板上，内存不可扩展。整机重 1230g。"
+        },
+        {
+          "sku": "L01-B",
+          "name": "苇汀 青川",
+          "price": 4799,
+          "ram_gb": 16,
+          "weight_g": 1320,
+          "stock": true,
+          "upgradeable": false,
+          "description": "这款配的是较轻的机身，整机重 1320g。内存不可扩展，买之前得选好容量。"
+        },
+        {
+          "sku": "L01-C",
+          "name": "苇汀 青原",
+          "price": 5299,
+          "ram_gb": 32,
+          "weight_g": 1410,
+          "stock": true,
+          "upgradeable": true,
+          "description": "出厂配 32GB 内存，可扩展内存，整机重量 1410g。"
+        },
+        {
+          "sku": "L01-D",
+          "name": "苇汀 青桐",
+          "price": 4999,
+          "ram_gb": 32,
+          "weight_g": 1380,
+          "stock": false,
+          "upgradeable": false,
+          "description": "整机重 1380g，配 32GB 内存，内存不可扩展。"
+        }
+      ],
+      "cases": [
+        {
+          "kind": "fit",
+          "query": "开学要在教室和宿舍两边用，总预算五千元，课程要求笔记本至少有 16GB 内存。现在有哪款可以买？",
+          "constraints": {
+            "max_price": 5000,
+            "min_ram_gb": 16
+          }
+        },
+        {
+          "kind": "conflict",
+          "query": "我这门课现在改成了至少 32GB 内存，五千元封顶，得买现货。还有符合的吗？",
+          "constraints": {
+            "max_price": 5000,
+            "min_ram_gb": 32
+          }
+        },
+        {
+          "kind": "unclear",
+          "query": "上大学买电脑，卖家说 16G 够了。我预算五千，怎么判断适不适合我？",
+          "constraints": {
+            "max_price": 5000
+          }
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "title": "每天换乘通勤",
+      "target": "L02-A",
+      "original": "配 16GB 内存，内存不可扩展。这一档有几款外形相近的机器。",
+      "revised": "配 16GB 内存，内存不可扩展。这一档有几款外形相近的机器。本款整机重 1220g。",
+      "products": [
+        {
+          "sku": "L02-A",
+          "name": "泊页 芦湾",
+          "price": 5299,
+          "ram_gb": 16,
+          "weight_g": 1220,
+          "stock": true,
+          "upgradeable": false,
+          "description": "配 16GB 内存，内存不可扩展。这一档有几款外形相近的机器。"
+        },
+        {
+          "sku": "L02-B",
+          "name": "泊页 南堤",
+          "price": 5099,
+          "ram_gb": 16,
+          "weight_g": 1290,
+          "stock": true,
+          "upgradeable": true,
+          "description": "可扩展内存，出厂是 16GB 内存。整机重 1290g。"
+        },
+        {
+          "sku": "L02-C",
+          "name": "泊页 西浦",
+          "price": 5399,
+          "ram_gb": 16,
+          "weight_g": 1170,
+          "stock": true,
+          "upgradeable": false,
+          "description": "这一款是 16GB 内存，内存不可扩展；机身重 1170g。"
+        },
+        {
+          "sku": "L02-D",
+          "name": "泊页 柳岸",
+          "price": 5599,
+          "ram_gb": 32,
+          "weight_g": 1090,
+          "stock": true,
+          "upgradeable": false,
+          "description": "重 1090g，内置 32GB 内存，内存不可扩展。"
+        }
+      ],
+      "cases": [
+        {
+          "kind": "fit",
+          "query": "每天背电脑换两趟地铁，我给机身定了 1.25 公斤上限，预算最多 5500 元。哪几款在范围内？",
+          "constraints": {
+            "max_price": 5500,
+            "max_weight_g": 1250
+          }
+        },
+        {
+          "kind": "conflict",
+          "query": "包里还得装别的东西，电脑本身超过 1.2 公斤就不考虑。预算还是 5500 元，看一下能选谁。",
+          "constraints": {
+            "max_price": 5500,
+            "max_weight_g": 1200
+          }
+        },
+        {
+          "kind": "unclear",
+          "query": "我每天换乘，想背个轻点的笔记本。多重算轻，我还没概念，怎么挑？",
+          "constraints": {}
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "title": "开发环境升级",
+      "target": "L03-D",
+      "original": "本机出厂配 16GB 内存，机身重 1440g。同系列有不同的主板配置。",
+      "revised": "本机出厂配 16GB 内存，机身重 1440g。同系列有不同的主板配置。本款可扩展内存。",
+      "products": [
+        {
+          "sku": "L03-A",
+          "name": "岚埠 云栖",
+          "price": 4899,
+          "ram_gb": 16,
+          "weight_g": 1370,
+          "stock": true,
+          "upgradeable": false,
+          "description": "标准配置为 16GB 内存，内存不可扩展，重 1370g。"
+        },
+        {
+          "sku": "L03-B",
+          "name": "岚埠 云台",
+          "price": 5999,
+          "ram_gb": 32,
+          "weight_g": 1580,
+          "stock": true,
+          "upgradeable": true,
+          "description": "机身重 1580g，出厂 32GB 内存，可扩展内存。"
+        },
+        {
+          "sku": "L03-C",
+          "name": "岚埠 云阶",
+          "price": 5399,
+          "ram_gb": 24,
+          "weight_g": 1510,
+          "stock": true,
+          "upgradeable": false,
+          "description": "24GB 内存，内存不可扩展；整机重量为 1510g。"
+        },
+        {
+          "sku": "L03-D",
+          "name": "岚埠 云渡",
+          "price": 4799,
+          "ram_gb": 16,
+          "weight_g": 1440,
+          "stock": true,
+          "upgradeable": true,
+          "description": "本机出厂配 16GB 内存，机身重 1440g。同系列有不同的主板配置。"
+        }
+      ],
+      "cases": [
+        {
+          "kind": "fit",
+          "query": "做开发先买入门配置，至少 16GB，过一年要能扩内存，整机最多花 5000 元。今天可以买哪款？",
+          "constraints": {
+            "max_price": 5000,
+            "min_ram_gb": 16,
+            "upgradeable": true
+          }
+        },
+        {
+          "kind": "conflict",
+          "query": "团队要求机器到手就至少 32GB，以后还能加内存，六千元以内。有现成配置吗？",
+          "constraints": {
+            "max_price": 6000,
+            "min_ram_gb": 32,
+            "upgradeable": true
+          }
+        },
+        {
+          "kind": "unclear",
+          "query": "新人学开发，一定得挑能加内存的机器吗？我最多能花六千。",
+          "constraints": {
+            "max_price": 6000
+          }
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "title": "工作室采购",
+      "target": "L04-C",
+      "original": "这是出厂带 32GB 内存的版本，整机重量为 1470g。",
+      "revised": "这是出厂带 32GB 内存的版本，整机重量为 1470g。这款机器的内存不可扩展。",
+      "products": [
+        {
+          "sku": "L04-A",
+          "name": "砚禾 院竹",
+          "price": 5199,
+          "ram_gb": 16,
+          "weight_g": 1490,
+          "stock": true,
+          "upgradeable": true,
+          "description": "入门版有 16GB 内存，后续可扩展内存，重量 1490g。"
+        },
+        {
+          "sku": "L04-B",
+          "name": "砚禾 院青",
+          "price": 6299,
+          "ram_gb": 32,
+          "weight_g": 1530,
+          "stock": true,
+          "upgradeable": true,
+          "description": "32GB 内存，重量 1530g。这个型号可扩展内存。"
+        },
+        {
+          "sku": "L04-C",
+          "name": "砚禾 院白",
+          "price": 5799,
+          "ram_gb": 32,
+          "weight_g": 1470,
+          "stock": true,
+          "upgradeable": false,
+          "description": "这是出厂带 32GB 内存的版本，整机重量为 1470g。"
+        },
+        {
+          "sku": "L04-D",
+          "name": "砚禾 院石",
+          "price": 5699,
+          "ram_gb": 32,
+          "weight_g": 1550,
+          "stock": false,
+          "upgradeable": true,
+          "description": "整机 1550g，出厂配备 32GB 内存，可扩展内存。"
+        }
+      ],
+      "cases": [
+        {
+          "kind": "fit",
+          "query": "工作室给新同事配机器，财务批了六千以内，软件清单上写着开箱至少 32GB 内存，现货里有哪些？",
+          "constraints": {
+            "max_price": 6000,
+            "min_ram_gb": 32
+          }
+        },
+        {
+          "kind": "conflict",
+          "query": "同样每台最多 6000 元，我还得留升级余地。到货时至少 32GB、以后也能加内存，两条都得满足，选谁？",
+          "constraints": {
+            "max_price": 6000,
+            "min_ram_gb": 32,
+            "upgradeable": true
+          }
+        },
+        {
+          "kind": "unclear",
+          "query": "工作室配电脑，我不确定该买大内存固定款，还是先买小内存以后再加。该看什么？",
+          "constraints": {}
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "title": "背电脑跑客户",
+      "target": "L05-B",
+      "original": "配置为 32GB 内存，内存不可扩展。这款和同系列其他款的重量有区别。",
+      "revised": "配置为 32GB 内存，内存不可扩展。这款和同系列其他款的重量有区别。这款整机重 1420g。",
+      "products": [
+        {
+          "sku": "L05-A",
+          "name": "槐里 野桥",
+          "price": 6199,
+          "ram_gb": 16,
+          "weight_g": 1260,
+          "stock": true,
+          "upgradeable": false,
+          "description": "整机重量 1260g，配 16GB 内存，内存不可扩展。"
+        },
+        {
+          "sku": "L05-B",
+          "name": "槐里 野溪",
+          "price": 6599,
+          "ram_gb": 32,
+          "weight_g": 1420,
+          "stock": true,
+          "upgradeable": false,
+          "description": "配置为 32GB 内存，内存不可扩展。这款和同系列其他款的重量有区别。"
+        },
+        {
+          "sku": "L05-C",
+          "name": "槐里 野渡",
+          "price": 6399,
+          "ram_gb": 32,
+          "weight_g": 1460,
+          "stock": true,
+          "upgradeable": true,
+          "description": "出厂 32GB 内存，可扩展内存。这款整机重 1460g。"
+        },
+        {
+          "sku": "L05-D",
+          "name": "槐里 野林",
+          "price": 6799,
+          "ram_gb": 32,
+          "weight_g": 1290,
+          "stock": false,
+          "upgradeable": false,
+          "description": "整机 1290g；配置为 32GB 内存，内存不可扩展。"
+        }
+      ],
+      "cases": [
+        {
+          "kind": "fit",
+          "query": "经常带电脑跑客户，想选一台不超过 1.45 公斤的，还要至少 32GB 内存。最多 6800 元，哪款在售？",
+          "constraints": {
+            "max_price": 6800,
+            "max_weight_g": 1450,
+            "min_ram_gb": 32
+          }
+        },
+        {
+          "kind": "conflict",
+          "query": "路上背得太累了，这次只看 1.35 公斤以内的现货。内存仍得至少 32GB，预算 6800 元以内，还有吗？",
+          "constraints": {
+            "max_price": 6800,
+            "max_weight_g": 1350,
+            "min_ram_gb": 32
+          }
+        },
+        {
+          "kind": "unclear",
+          "query": "要带电脑跑客户，轻一点和内存大一点哪个更实用？预算不超过 6800 元。",
+          "constraints": {
+            "max_price": 6800
+          }
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "title": "实验室日常编程",
+      "target": "L06-A",
+      "original": "整机重 1340g，可扩展内存。本系列不同配置的初始容量有差别。",
+      "revised": "整机重 1340g，可扩展内存。本系列不同配置的初始容量有差别。这一配置出厂配备 24GB 内存。",
+      "products": [
+        {
+          "sku": "L06-A",
+          "name": "栖汀 星芒",
+          "price": 7199,
+          "ram_gb": 24,
+          "weight_g": 1340,
+          "stock": true,
+          "upgradeable": true,
+          "description": "整机重 1340g，可扩展内存。本系列不同配置的初始容量有差别。"
+        },
+        {
+          "sku": "L06-B",
+          "name": "栖汀 星渚",
+          "price": 7299,
+          "ram_gb": 32,
+          "weight_g": 1500,
+          "stock": true,
+          "upgradeable": true,
+          "description": "32GB 内存，可扩展内存；不含附件的整机重 1500g。"
+        },
+        {
+          "sku": "L06-C",
+          "name": "栖汀 星亭",
+          "price": 6699,
+          "ram_gb": 16,
+          "weight_g": 1150,
+          "stock": true,
+          "upgradeable": false,
+          "description": "这款为 16GB 内存，内存不可扩展，整机重 1150g。"
+        },
+        {
+          "sku": "L06-D",
+          "name": "栖汀 星岭",
+          "price": 7399,
+          "ram_gb": 32,
+          "weight_g": 1370,
+          "stock": true,
+          "upgradeable": false,
+          "description": "机身重 1370g，配 32GB 内存，内存不可扩展。"
+        }
+      ],
+      "cases": [
+        {
+          "kind": "fit",
+          "query": "实验室要求自带电脑，开箱至少 24GB 内存，为了随身带，机身不能超过 1.4 公斤。7500 元内能选哪几款？",
+          "constraints": {
+            "max_price": 7500,
+            "min_ram_gb": 24,
+            "max_weight_g": 1400
+          }
+        },
+        {
+          "kind": "conflict",
+          "query": "我得在 7500 元内买到现货，最多 1.4 公斤，而且到手就是至少 32GB 内存，不能指望自己升级。推荐什么？",
+          "constraints": {
+            "max_price": 7500,
+            "min_ram_gb": 32,
+            "max_weight_g": 1400
+          }
+        },
+        {
+          "kind": "unclear",
+          "query": "实验室同学说 16G 够，师兄又说要上 32G。新机器我会天天带，但还不知道自己要跑哪些东西，怎么取舍？",
+          "constraints": {}
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "title": "轮班共用电脑",
+      "target": "L07-C",
+      "original": "这台标准版有 32GB 内存，机身重量为 1490g。",
+      "revised": "这台标准版有 32GB 内存，机身重量为 1490g。标准版内存不可扩展。",
+      "products": [
+        {
+          "sku": "L07-A",
+          "name": "临舟 木棉",
+          "price": 8499,
+          "ram_gb": 24,
+          "weight_g": 1400,
+          "stock": true,
+          "upgradeable": true,
+          "description": "购机时为 24GB 内存，以后可扩展内存，整机重 1400g。"
+        },
+        {
+          "sku": "L07-B",
+          "name": "临舟 木犀",
+          "price": 9199,
+          "ram_gb": 64,
+          "weight_g": 1580,
+          "stock": true,
+          "upgradeable": false,
+          "description": "本机配 64GB 内存，内存不可扩展，重 1580g。"
+        },
+        {
+          "sku": "L07-C",
+          "name": "临舟 木槿",
+          "price": 8699,
+          "ram_gb": 32,
+          "weight_g": 1490,
+          "stock": true,
+          "upgradeable": false,
+          "description": "这台标准版有 32GB 内存，机身重量为 1490g。"
+        },
+        {
+          "sku": "L07-D",
+          "name": "临舟 木兰",
+          "price": 8799,
+          "ram_gb": 32,
+          "weight_g": 1590,
+          "stock": true,
+          "upgradeable": true,
+          "description": "这台有 32GB 内存，可扩展内存；本体重 1590g。"
+        }
+      ],
+      "cases": [
+        {
+          "kind": "fit",
+          "query": "轮班用的电脑得现在就够用，至少 32GB，机身最多 1.6 公斤，每台不超过 9000 元。在售型号帮我筛一下。",
+          "constraints": {
+            "max_price": 9000,
+            "min_ram_gb": 32,
+            "max_weight_g": 1600
+          }
+        },
+        {
+          "kind": "conflict",
+          "query": "维修同事刚加了要求，除了至少 32GB、最多 1.6 公斤和 9000 元封顶，内存还必须能扩。哪些还能选？",
+          "constraints": {
+            "max_price": 9000,
+            "min_ram_gb": 32,
+            "max_weight_g": 1600,
+            "upgradeable": true
+          }
+        },
+        {
+          "kind": "unclear",
+          "query": "有几个人会轮流用一台电脑，我不知道该不该多花钱买可升级版。手头上限是 9000 元。",
+          "constraints": {
+            "max_price": 9000
+          }
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "title": "行李重量限制",
+      "target": "L08-D",
+      "original": "这款出厂带 16GB 内存，内存不可扩展。",
+      "revised": "这款出厂带 16GB 内存，内存不可扩展。整机重量为 1180g。",
+      "products": [
+        {
+          "sku": "L08-A",
+          "name": "澄棹 岛石",
+          "price": 5999,
+          "ram_gb": 24,
+          "weight_g": 1270,
+          "stock": true,
+          "upgradeable": false,
+          "description": "整机自重 1270g，出厂 24GB 内存，内存不可扩展。"
+        },
+        {
+          "sku": "L08-B",
+          "name": "澄棹 岛影",
+          "price": 6399,
+          "ram_gb": 16,
+          "weight_g": 1050,
+          "stock": false,
+          "upgradeable": false,
+          "description": "重 1050g，配 16GB 内存，内存不可扩展。"
+        },
+        {
+          "sku": "L08-C",
+          "name": "澄棹 岛月",
+          "price": 6899,
+          "ram_gb": 16,
+          "weight_g": 1090,
+          "stock": true,
+          "upgradeable": false,
+          "description": "配置表列的是 16GB 内存，内存不可扩展。机身重 1090g。"
+        },
+        {
+          "sku": "L08-D",
+          "name": "澄棹 岛屿",
+          "price": 6299,
+          "ram_gb": 16,
+          "weight_g": 1180,
+          "stock": true,
+          "upgradeable": false,
+          "description": "这款出厂带 16GB 内存，内存不可扩展。"
+        }
+      ],
+      "cases": [
+        {
+          "kind": "fit",
+          "query": "差旅箱给电脑本体留了 1.2 公斤。6500 元以内、内存至少 16GB 的现货，有哪个放得进这个重量预算？",
+          "constraints": {
+            "max_price": 6500,
+            "min_ram_gb": 16,
+            "max_weight_g": 1200
+          }
+        },
+        {
+          "kind": "conflict",
+          "query": "如果电脑本体最多只能重 1.1 公斤呢？预算仍是 6500 元，还得至少有 16GB 内存，今天能买到吗？",
+          "constraints": {
+            "max_price": 6500,
+            "min_ram_gb": 16,
+            "max_weight_g": 1100
+          }
+        },
+        {
+          "kind": "unclear",
+          "query": "我头一回带电脑长途出差，想控制行李重量。要不要为了更轻的机身牺牲点别的配置？",
+          "constraints": {}
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "title": "分阶段升级配置",
+      "target": "L09-B",
+      "original": "整机自重 1320g，购机时已装 24GB 内存。",
+      "revised": "整机自重 1320g，购机时已装 24GB 内存。这个型号可扩展内存。",
+      "products": [
+        {
+          "sku": "L09-A",
+          "name": "绛桥 春池",
+          "price": 6299,
+          "ram_gb": 24,
+          "weight_g": 1300,
+          "stock": true,
+          "upgradeable": false,
+          "description": "购机时配 24GB 内存，内存不可扩展。机身重 1300g。"
+        },
+        {
+          "sku": "L09-B",
+          "name": "绛桥 春畦",
+          "price": 6599,
+          "ram_gb": 24,
+          "weight_g": 1320,
+          "stock": true,
+          "upgradeable": true,
+          "description": "整机自重 1320g，购机时已装 24GB 内存。"
+        },
+        {
+          "sku": "L09-C",
+          "name": "绛桥 春塘",
+          "price": 6799,
+          "ram_gb": 32,
+          "weight_g": 1520,
+          "stock": true,
+          "upgradeable": true,
+          "description": "32GB 内存，可扩展内存，整机重量是 1520g。"
+        },
+        {
+          "sku": "L09-D",
+          "name": "绛桥 春圃",
+          "price": 6950,
+          "ram_gb": 32,
+          "weight_g": 1330,
+          "stock": true,
+          "upgradeable": true,
+          "description": "重 1330g。标准配置为 32GB 内存，后续可扩展内存。"
+        }
+      ],
+      "cases": [
+        {
+          "kind": "fit",
+          "query": "我分两次花钱，这回整机七千元封顶，买到手至少 24GB 内存，机身 1.4 公斤以内，而且以后能扩内存。有哪些符合？",
+          "constraints": {
+            "max_price": 7000,
+            "min_ram_gb": 24,
+            "max_weight_g": 1400,
+            "upgradeable": true
+          }
+        },
+        {
+          "kind": "conflict",
+          "query": "预算不变，整机最多 7000 元、1.4 公斤，后续能升级。还有个硬条件，我现在就得用至少 32GB 内存。谁满足？",
+          "constraints": {
+            "max_price": 7000,
+            "min_ram_gb": 32,
+            "max_weight_g": 1400,
+            "upgradeable": true
+          }
+        },
+        {
+          "kind": "unclear",
+          "query": "要先买低配以后自己升级，还是一次买够？我预算七千，现在还没列好要装的软件。",
+          "constraints": {
+            "max_price": 7000
+          }
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "离线处理大文件",
+      "target": "L10-D",
+      "original": "整机重 1480g，可扩展内存。订货时要分清出厂配置和后续升级。",
+      "revised": "整机重 1480g，可扩展内存。订货时要分清出厂配置和后续升级。出厂时配备 32GB 内存。",
+      "products": [
+        {
+          "sku": "L10-A",
+          "name": "松汐 望岑",
+          "price": 8799,
+          "ram_gb": 24,
+          "weight_g": 1390,
+          "stock": true,
+          "upgradeable": true,
+          "description": "24GB 内存，后续可扩展内存，机身重 1390g。"
+        },
+        {
+          "sku": "L10-B",
+          "name": "松汐 望林",
+          "price": 10599,
+          "ram_gb": 64,
+          "weight_g": 1520,
+          "stock": true,
+          "upgradeable": false,
+          "description": "整机重 1520g，出厂就有 64GB 内存，内存不可扩展。"
+        },
+        {
+          "sku": "L10-C",
+          "name": "松汐 望海",
+          "price": 11399,
+          "ram_gb": 64,
+          "weight_g": 1470,
+          "stock": true,
+          "upgradeable": true,
+          "description": "机身重 1470g，配 64GB 内存，也可扩展内存。"
+        },
+        {
+          "sku": "L10-D",
+          "name": "松汐 望河",
+          "price": 9699,
+          "ram_gb": 32,
+          "weight_g": 1480,
+          "stock": true,
+          "upgradeable": true,
+          "description": "整机重 1480g，可扩展内存。订货时要分清出厂配置和后续升级。"
+        }
+      ],
+      "cases": [
+        {
+          "kind": "fit",
+          "query": "要离线处理大文件，项目给的底线是出厂至少 32GB 内存，预算一万元，机器别超过 1.6 公斤。筛一台在售的。",
+          "constraints": {
+            "max_price": 10000,
+            "min_ram_gb": 32,
+            "max_weight_g": 1600
+          }
+        },
+        {
+          "kind": "conflict",
+          "query": "换了一份数据，出厂至少 64GB 内存才行，不接受后加内存凑数。我能把上限提到 11000 元，仍要在 1.6 公斤内。有什么？",
+          "constraints": {
+            "max_price": 11000,
+            "min_ram_gb": 64,
+            "max_weight_g": 1600
+          }
+        },
+        {
+          "kind": "unclear",
+          "query": "想入一台电脑离线处理文件，16G、32G、64G 该怎么选？目前我也说不清文件有多大。",
+          "constraints": {}
+        }
+      ]
+    }
+  ]
+}

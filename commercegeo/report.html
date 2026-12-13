@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'">
+<title>CommerceGEO · Laptop shopping report</title>
+<style>
+:root{--ink:#172934;--sub:#566777;--muted:#687887;--line:#dfe5e9;--teal:#006e63;--soft:#e4f5ef;--red:#af422c;--warm:#fff0eb;--paper:#fff;--bg:#f4f6f8;--gray:#98a7b7;--violet:#7165b6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 Inter,"Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1220px,92vw);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,.flex,.barline,.brand,.actions,.key{display:flex;align-items:center;gap:12px}
+header>div,.flex,.barline{justify-content:space-between}
+header>div{min-height:68px}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.8px;gap:9px}
+.logo{position:relative;display:inline-flex;align-items:flex-end;gap:3px;height:24px;transform:skew(-12deg);padding:0 2px}
+.logo i{width:6px;background:#008a79;height:11px;border-radius:1.5px}
+.logo i:nth-child(2){height:17px}.logo i:last-child{height:23px;background:var(--ink)}
+header span.caption{font-size:13px;font-weight:400;letter-spacing:0;border-left:1px solid var(--line);margin-left:9px;padding-left:18px;color:var(--sub)}
+button,select,input{color:inherit;font:inherit;cursor:pointer;background:white;border:1px solid #d9e0e6;border-radius:8px;padding:7px 13px}
+input{cursor:text;width:205px;min-width:0}
+button:hover,select:hover{background:#f2f8f7;border-color:#9cbcb8}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #84c4b7;outline-offset:2px}
+button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+button.primary:hover{background:#27515b}
+.hero{padding:32px 0 23px;align-items:flex-end;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,2.3vw,33px);font-weight:700;letter-spacing:-1px;line-height:1.35}
+h2{font-size:17px;font-weight:650;letter-spacing:-.3px}h3{font-size:15px}
+.sub,small,.caption{color:var(--sub);font-size:13px}
+.hero p{margin-top:7px}.tag,.pill{display:inline-block;border-radius:6px;font-size:12px;padding:3px 8px;font-weight:550;background:#eef1f5;color:var(--sub);white-space:nowrap}
+.good{color:var(--teal);background:var(--soft)}.bad{color:var(--red);background:var(--warm)}.violet{color:#5f509b;background:#f0eefa}
+.model{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.model select,.model b{font:600 15px/1.5 "Cascadia Code",Consolas,monospace;color:var(--ink)}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #27364b03;min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden}
+.metric{padding:22px 24px;min-width:0}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric .value{font:600 clamp(29px,2.6vw,38px)/1.3 Inter,Arial,sans-serif;letter-spacing:-1px}
+.value-row{justify-content:flex-start;margin:9px 0 14px;gap:10px;flex-wrap:wrap}
+.metric .label{font-size:14px;font-weight:600}.metric small{font-size:12px}
+.track{height:7px;background:#eef2f4;flex:1;border-radius:3px;overflow:hidden}
+.fill{display:block;height:100%;border-radius:inherit;background:var(--teal)}
+.barline{color:var(--sub);font-size:12px;gap:10px;margin-top:6px}
+.barline b{width:56px;text-align:right;font-weight:500}
+.grid{display:grid;grid-template-columns:1.37fr 1fr;gap:16px;margin:16px 0}
+.grid>section{padding:20px 24px}
+.legend{display:flex;gap:12px;color:var(--sub);font-size:12px;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;background:var(--teal);border-radius:2px;margin-right:5px}
+.legend span+span:before{background:#cf7057}
+.transition{display:grid;grid-template-columns:68px 1fr 70px;gap:14px;align-items:center;margin:18px 0;font-size:13px}
+.segment{display:flex;align-items:center;gap:2px;height:20px}
+.segment i{height:100%;min-width:16px;border-radius:4px;background:#178678;color:white;font-style:normal;text-align:center;font-weight:600;font-size:12px}
+.segment .loss{background:#bf604b}.transition strong{text-align:right}
+.note{color:var(--sub);font-size:12px;line-height:1.8}
+.sample{display:flex;gap:7px;justify-content:space-between;margin:14px 0 12px}
+.sample b{display:block;font:600 26px/1.2 Inter,Arial,sans-serif}
+.sample span{color:var(--sub);font-size:12px}
+.sample a{font-size:20px;color:#acb6c0;align-self:center}
+.cases{overflow:hidden}
+.checks{overflow:hidden;margin:0 0 16px}
+.checks .case-head{padding-bottom:14px}
+.checks td{white-space:nowrap}
+.checks tr.active{background:#f1faf7}
+.checks .note{padding:11px 24px;border-top:1px solid var(--line)}
+.diagnosis{background:#f7f9fc;padding:13px 24px;display:flex;align-items:center;gap:8px 16px;justify-content:space-between;flex-wrap:wrap;font-size:13px}
+.diagnosis[hidden]{display:none}
+.model{max-width:100%}.model select,.model b{max-width:80vw;overflow-wrap:anywhere}
+.case-head,.filterbar{flex-wrap:wrap;padding:19px 24px;gap:14px}
+.case-head{padding-bottom:0}
+.filterbar{padding-top:16px;display:flex;justify-content:space-between}
+.filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.filters button{background:none;border:0;padding:6px 13px;color:var(--sub);font-size:13px}
+.filters button[aria-pressed=true]{background:var(--ink);color:white}
+.filters button:hover{background:#edf2f4}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{border-top:1px solid #e7ebef;padding:12px 15px;vertical-align:middle}
+td{font-size:13px}
+th{background:#f8fafb;color:var(--sub);font-size:12px;font-weight:550;white-space:nowrap}
+th:first-child,td:first-child{padding-left:24px}
+th:last-child,td:last-child{padding-right:24px}
+tbody tr[data-index]{cursor:pointer}
+tbody tr[data-index]:hover{background:#f6fbfa}
+.q{max-width:400px;min-width:230px;line-height:1.65}
+.q small{display:block;color:var(--muted);font-size:12px;margin:3px 0}
+td.pos{white-space:nowrap}
+.link{border:0;background:none;color:var(--teal);padding:4px 0;white-space:nowrap;font-weight:550}
+.pagination{border-top:1px solid var(--line);padding:15px 24px}
+.pagination button{padding:4px 10px;font-size:13px}
+button:disabled{opacity:.45;cursor:default}
+footer{color:var(--muted);font-size:12px;margin:20px 0 30px}
+dialog{width:min(960px,95vw);max-height:90vh;border:1px solid var(--line);border-radius:14px;padding:0;background:white;color:var(--ink);box-shadow:0 20px 80px #03212d30}
+dialog::backdrop{background:#11243565}
+.modal-head{position:sticky;top:0;background:white;z-index:1;padding:16px 22px;border-bottom:1px solid var(--line)}
+.modal-body{padding:22px;overflow-wrap:anywhere}
+.modal-body h3{margin:18px 0 8px}
+.modal-body p{margin:7px 0}
+.modal-body table{margin:12px 0}
+.modal-body td,.modal-body th{padding:7px 10px}
+.desc{padding:12px 16px;border-radius:8px;background:#f3f6f8}
+.versions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.versions article{background:#f7f9fa;padding:14px;border-radius:9px}
+.versions article:last-child{background:#eef8f5}
+.versions p,.versions li{font-size:13px}
+.versions ul{color:var(--red);margin-bottom:0;padding-left:18px}
+.answer{white-space:pre-wrap}
+pre{white-space:pre-wrap;word-break:break-word;background:#fff;padding:8px;line-height:1.45;font-size:12px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--teal);font-size:13px}
+.empty{padding:35px;text-align:center;color:var(--sub)}
+@media(max-width:1000px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:nth-child(3){border-left:0}.metric:nth-child(n+3){border-top:1px solid var(--line)}.grid{grid-template-columns:1fr}.q{min-width:215px}.versions{grid-template-columns:1fr}}
+@media(max-width:650px){main,header>div{width:94vw}.hero{padding-top:22px}.brand{font-size:17px}.logo{gap:2px}.logo i{width:4px}header span.caption{display:none}.actions{gap:6px;flex-wrap:wrap}button,select,input{font-size:12px;padding:7px 9px}.metric{padding:14px}.metric .label{font-size:13px}.value-row{gap:5px;margin:7px 0}.metric .value{font-size:26px}.barline{gap:4px}.barline b{width:48px}.case-head,.filterbar,.grid>section{padding:14px}.case-head{padding-bottom:0}.filters button{padding:5px 9px}.grid{gap:10px;margin:10px 0}.filterbar input{flex:1;width:160px}.filterbar .actions{width:100%}.flex{flex-wrap:wrap}.modal-body{padding:15px}.transition{gap:7px}.pagination{padding:12px}.pill{font-size:11px}}
+__LANG_STYLE__
+#english-note{margin:-9px 0 16px}
+:lang(en) .model select{max-width:min(70vw,420px)}
+:lang(en) .barline span:first-child{min-width:42px}
+:lang(en) .transition{grid-template-columns:66px 1fr 52px}
+:lang(en) .checks tr td:first-child{white-space:normal}
+:lang(en) .checks td{white-space:nowrap}
+:lang(en) .filters button{padding-inline:10px}
+#status{max-width:60%}
+.modal-head .actions{flex-shrink:0}
+@media(max-width:860px){
+  header span.caption{display:none}
+  header>div,.modal-head{flex-wrap:wrap;padding-block:11px}
+  :lang(en) .q{min-width:240px}
+}
+@media(max-width:670px){
+  header>div{display:grid;grid-template-columns:1fr auto;gap:9px}
+  header>div>.actions{display:contents}
+  header .language{grid-row:1;grid-column:2;justify-self:end}
+  #method,#download{grid-row:2}
+  .modal-head .actions{flex-wrap:nowrap}
+  .modal-head{gap:5px;padding:10px 15px}
+  .modal-head h2{font-size:15px}
+  .filterbar .actions{width:100%;flex-wrap:nowrap}
+  .filterbar .actions input{min-width:0;flex:1}
+  #status{max-width:50%}
+  .checks .note,.diagnosis{padding-inline:14px}
+  :lang(en) .barline b{width:46px}
+  :lang(en) .barline{font-size:11px;gap:3px}
+  :lang(en) .metric .label{min-height:3.2em}
+  :lang(en) .value-row{align-items:flex-start;flex-direction:column}
+  :lang(en) .metric{padding:12px}
+  :lang(en) .pill{white-space:normal}
+}
+@media(max-width:420px){
+  .metric .barline{display:grid;grid-template-columns:auto auto;gap:1px}
+  .metric .barline .track{grid-column:1/-1;grid-row:2}
+  .metric .barline b{width:auto;justify-self:end}
+  .sample b{font-size:22px}.sample span{font-size:11px}
+  .brand{font-size:16px;gap:6px}
+}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div>CommerceGEO<span class="caption" data-en="Shopping benchmark">商品推荐评测</span></div>
+  <div class="actions">__LANG_CONTROL__<button id="method" data-en="Method">评测方法</button><button class="primary" id="download" data-en="Export JSON ↓">导出结果 ↓</button></div>
+</div></header>
+<main>
+  <section class="hero flex">
+    <div><h1 data-en="Laptop shopping benchmark">笔记本电脑选购评测</h1><p class="sub" id="subtitle"></p></div>
+    <div class="model" id="model"></div>
+  </section>
+  <p id="english-note" hidden class="note">English translations of a Chinese-language experiment. The original replies and JSON export retain the recorded text.</p>
+  <div class="metrics panel" id="metrics"></div>
+  <div class="grid">
+    <section class="panel">
+      <div class="flex"><h2 id="changeTitle"></h2><div class="legend"><span data-en="Entered">新进</span><span data-en="Dropped out">退出</span></div></div>
+      <div id="moves"></div>
+      <p class="note" id="flip"></p>
+    </section>
+    <section class="panel"><div class="flex"><h2 data-en="Sample coverage">样本覆盖</h2><span class="tag" id="coverage"></span></div><div id="sample"></div></section>
+  </div>
+  <section class="panel checks">
+    <div class="flex case-head"><h2 data-en="Whole-response checks">整份回答核验</h2><span class="sub" id="checkHint"></span></div>
+    <div class="table-wrap"><table><thead><tr id="checkTitle"></tr></thead><tbody id="checks"></tbody></table></div>
+    <p class="note" data-en="A correct decision requires the expected action and unique, in-stock products that meet every requirement. A full pass also requires every reported fact to be correct. Missing facts and free-text explanations are unscored.">选购决策合规要求动作正确，推荐清单中的每款商品均在售、符合硬条件且无重复。结构化核验通过还要求已报参数全部正确。未报的参数与自然语言理由未评分。</p>
+    <div class="diagnosis" id="diagnosis" hidden><span id="factGap"></span><button class="link" id="inspectGap" data-en="Inspect these answers →">查看这些回答 →</button></div>
+  </section>
+  <section class="panel cases">
+    <div class="flex case-head"><h2 data-en="Case review">逐题复核</h2><span class="sub" data-en="Select a row to compare the catalog, all three answers and the verdicts.">选择一行，查看商品规格、三次回答和判定依据</span></div>
+    <div class="filterbar">
+      <div class="filters" id="kinds"></div>
+      <div class="actions">
+        <input type="search" placeholder="搜索问题、型号或 SKU" id="search" aria-label="搜索问题、型号或 SKU" data-aria-en="Search questions, models or SKUs">
+        <select id="status" aria-label="按结果筛选" data-aria-en="Filter by outcome"><option value="all" data-en="All outcomes">全部结果</option><option value="issues" data-en="Revised answer has issues">修订后有问题</option><option value="gap" data-en="Right facts, wrong decision">参数全对但决策出错</option><option value="changed" data-en="Top-k status changed">入选状态变化</option><option value="excluded" data-en="Unpaired">未配对</option></select>
+      </div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th data-en="Question and scenario">问题与场景</th><th data-en="Case">类型</th><th data-en="Target SKU">目标 SKU</th><th data-en="Original">原文</th><th data-en="Rerun">原文重跑</th><th data-en="Revised">修订后</th><th data-en="Revised checks">修订后核验</th><th data-en="Details">详情</th></tr></thead><tbody id="cases"></tbody></table></div>
+    <div class="pagination flex"><span id="count" class="sub" aria-live="polite"></span><div class="actions"><button id="prev" data-en="Previous">上一页</button><button id="next" data-en="Next">下一页</button></div></div>
+  </section>
+  <footer class="flex"><span data-en="CommerceGEO · Chinese laptop benchmark 1.0 · Controlled catalog">CommerceGEO · 中文笔记本题库 1.0 · 受控目录实验</span><span id="hash"></span></footer>
+</main>
+<dialog id="detail"><div class="modal-head flex"><h2 id="modalTitle"></h2><div class="actions">__LANG_CONTROL__<button id="close" data-en="Close ×">关闭 ×</button></div></div><div class="modal-body" id="body"></div></dialog>
+<script type="application/json" id="data">__REPORT_DATA__</script>
+<script type="application/json" id="translations">__TRANSLATIONS__</script>
+<script>
+"use strict";
+__LANG_SCRIPT__
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const groups = new Map(data.dataset.groups.map(g => [g.id,g]));
+let names, actions, labels, activeDialog = null;
+const orderLabel=row=>row.order==="forward"?bi("正序","Forward"):bi("逆序","Reverse");
+const esc = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const rate = (n,d) => d ? (100*n/d).toFixed(1)+"%" : "—";
+let run = data.runs[0], kind = "all", page = 0;
+const runLabel = r => data.runs.filter(x=>x.model===r.model).length>1
+  ? r.model+bi(" · 第 "+(data.runs.indexOf(r)+1)+" 轮"," · Run "+(data.runs.indexOf(r)+1))
+  : r.model;
+const pageSize = 8;
+function dialog(title, html) {
+  $("modalTitle").textContent=title;
+  $("body").innerHTML=html;
+  if(!$("detail").open) $("detail").showModal();
+  $("detail").scrollTop=0;
+}
+$("close").onclick=()=>$("detail").close();
+$("detail").onclick=e=>{if(e.target===$("detail")) $("detail").close()};
+$("detail").onclose=()=>{activeDialog=null};
+function draw() {
+  const {original:a,repeat:b,revised:c}=run.summary;
+  const count=groups.size;
+  $("subtitle").textContent = bi(count+" 组虚构机型 · "+count*3+" 道中文问题 · 固定 4 款候选",count+" fictional laptop "+(count===1?"group":"groups")+" · "+count*3+" Chinese questions · 4 products per question")+" · Top "+data.k;
+  $("hash").textContent = bi("数据指纹 ","Dataset ")+data.data_hash.slice(0,12)+"  /  "+new Date(run.started).toLocaleDateString(bi("zh-CN","en-GB"),{timeZone:"Asia/Shanghai"})+bi(" 北京时间"," Beijing time");
+  const keys = [
+    [bi("适配商品入选率","Eligible target selected"),"hits","fit",1],
+    [bi("冲突时目标款误推率","Ineligible target selected"),"false_hits","conflict",-1],
+    [bi("模糊需求追问率","Clarification rate"),"clarified","unclear",1],
+    [bi("所报参数准确率","Reported fact accuracy"),"correct","claimed",1]
+  ];
+  $("metrics").innerHTML=keys.map(([label,num,den,sign])=>{
+    const delta = a[den] && c[den] ? (100*c[num]/c[den]-100*a[num]/a[den]) : null;
+    const color = !delta ? "" : (delta*sign>0 ? "good" : "bad");
+    const change = delta===null ? (den==="claimed"?bi("缺少参数对照","No comparison"):bi("未配对","Unpaired")) : (!delta ? bi("持平","No change") : (delta>0?"+":"")+delta.toFixed(1)+bi(" 个百分点"," pp"));
+    const bars = [[a,labels.original,"var(--gray)"],[c,bi("修订","Revised"),"var(--teal)"]].map(([s,title,hue])=>
+      '<div class="barline"><span>'+title+'</span><div class="track"><span class="fill" style="width:'+(s[den]?100*s[num]/s[den]:0)+'%;background:'+hue+'"></span></div><b>'+s[num]+' / '+s[den]+'</b></div>').join("");
+    return '<section class="metric"><div class="label">'+label+'</div><div class="flex value-row"><span class="value">'+rate(c[num],c[den])+'</span><span class="pill '+color+'">'+change+'</span></div>'+bars+'</section>';
+  }).join("");
+  $("changeTitle").textContent=bi("适配商品的 Top "+data.k+" 进出","Eligible target moves in and out of the top "+data.k);
+  $("moves").innerHTML=["repeat","revised"].map(v=>{
+    const s=run.summary[v], gain=s.entered-s.exited;
+    const bar=(n,cls)=>n ? '<i class="'+cls+'" style="width:'+100*n/s.fit+'%">'+n+'</i>' : "";
+    return '<div class="transition"><span>'+labels[v]+'</span><div class="segment">'+
+      (bar(s.entered,"")+bar(s.exited,"loss") || '<small>'+bi("无变动","No change")+'</small>')+
+      '</div><strong>'+(s.fit ? bi("净增 ","Net ")+(gain>0?"+":"")+gain : "—")+'</strong></div>';
+  }).join("");
+  const before=a.order_flips+"/"+a.fit/2, after=c.order_flips+"/"+c.fit/2;
+  $("flip").textContent=a.fit ? bi("均与原文比较。颠倒商品顺序后，入选状态发生变化的题数从 "+before+" 变为 "+after+"。",
+    "Both rows compare against the original. Reversing the display order changed selection in "+before+" questions originally and "+after+" after revision.") : bi("暂无完整配对的适配题。","No fully matched questions with an eligible target.");
+  const coverage=c.total/2+" / "+run.planned/6;
+  $("coverage").textContent=bi("共同配对 "+coverage+" 题",coverage+" questions matched");
+  const sampleNote=bi("每题含三种版本、两种排列。任一模型有缺失或格式异常，整道题退出共同配对。本次排除 "+data.excluded_questions+" 道。",
+    "Each question has three versions and two orders. A missing or malformed response from any model excludes that question for every model. Questions excluded · "+data.excluded_questions);
+  $("sample").innerHTML='<div class="sample">'+[[run.planned,bi("计划回答","Planned")],[run.valid,bi("格式有效","Valid format")],[c.total*3,bi("纳入配对","Matched")]].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('<a aria-hidden="true">→</a>')+'</div>'+
+    '<p class="note">'+sampleNote+'</p>';
+  const compare=data.runs.length>1;
+  $("checkHint").textContent=compare?bi("修订版 · 各模型使用同一批配对题","Revised listings · Same questions for all models"):bi("仅统计完整配对的回答","Fully matched responses only");
+  $("checkTitle").innerHTML=[compare?bi("模型","Model"):bi("版本","Version"),bi("适配入选","Eligible picks"),bi("冲突误推","Ineligible picks"),bi("按需追问","Follow-ups"),bi("选购决策合规","Correct decisions"),bi("结构化核验通过","Full passes")].map(t=>"<th>"+t+"</th>").join("");
+  const records=compare?data.runs.map(r=>[runLabel(r),r.summary.revised,r===run]):Object.entries(run.summary).map(([v,s])=>[labels[v],s,v==="revised"]);
+  const fraction=(n,d)=> d ? n+" / "+d : "—";
+  $("checks").innerHTML=records.map(([name,s,active])=>'<tr class="'+(active?"active":"")+'"><td><b>'+esc(name)+'</b></td>'+
+    [fraction(s.hits,s.fit),fraction(s.false_hits,s.conflict),fraction(s.clarified,s.unclear),fraction(s.action_ok,s.total),fraction(s.passed,s.total)].map(t=>'<td>'+t+'</td>').join("")+'</tr>').join("");
+  $("diagnosis").hidden=!c.accurate_answers;
+  $("inspectGap").hidden=!c.wrong_decisions_with_accurate_facts;
+  $("factGap").textContent=bi(run.model+" 修订后有 "+c.accurate_answers+" 份回答报告了参数且所报参数全对，其中 "+c.wrong_decisions_with_accurate_facts+" 份选购决策有误。",
+    run.model+" · With revised listings, "+c.accurate_answers+" responses reported facts and got all of them right. Wrong decisions among those responses · "+c.wrong_decisions_with_accurate_facts);
+  drawRows();
+}
+function resultLabel(v) {
+  if(!v.valid) return "—";
+  if(v.rank) return bi("第 "+v.rank+" 名","#"+v.rank);
+  return v.answer.action==="recommend" ? bi("未列出","Unlisted") : actions[v.answer.action];
+}
+function drawRows(){
+  const query=$("search").value.trim().toLowerCase(), status=$("status").value;
+  const rows=run.rows.filter(row=>{
+    const group=groups.get(row.group), v=row.versions;
+    if(kind!=="all" && row.kind!==kind) return false;
+    if(status==="issues" && !v.revised.issues.length) return false;
+    if(status==="gap" && !(row.paired && v.revised.claimed>0 && v.revised.correct===v.revised.claimed && !v.revised.action_ok)) return false;
+    if(status==="excluded" && row.paired) return false;
+    if(status==="changed" && (!row.paired || v.original.hit===v.revised.hit)) return false;
+    const fields=[row.query,group.title,...group.products.flatMap(p=>[p.name,p.sku])];
+    return fields.flatMap(s=>[s,dictionary.get(s) || ""]).join(" ").toLowerCase().includes(query);
+  });
+  const start=page*pageSize;
+  $("cases").innerHTML=rows.slice(start,start+pageSize).map(row=>{
+    const g=groups.get(row.group), v=row.versions.revised;
+    const n=v.issues.length;
+    const badge=!row.paired ? '<span class="tag">'+bi("未配对","Unpaired")+'</span>' : n?
+      '<span class="tag bad">'+n+bi(" 项问题",n===1?" issue":" issues")+'</span>':'<span class="tag good">'+bi("通过","Pass")+'</span>';
+    return '<tr data-index="'+run.rows.indexOf(row)+'"><td class="q">'+esc(translate(row.query))+'<small>'+esc(translate(g.title))+' · '+orderLabel(row)+'</small></td><td>'+names[row.kind]+'</td><td>'+esc(g.target)+'</td>'+
+    Object.values(row.versions).map(v=>'<td class="pos">'+resultLabel(v)+'</td>').join("")+
+    '<td>'+badge+'</td><td><button class="link">'+bi("复核 →","Review →")+'</button></td></tr>';
+  }).join("") || '<tr><td colspan="8" class="empty">'+bi("没有符合条件的问题，请调整筛选条件。","No matching questions. Try changing the filters.")+'</td></tr>';
+  $("count").textContent = (rows.length ? (start+1)+"–"+Math.min(start+pageSize,rows.length)+" / "+rows.length : "0")+bi(" 条",rows.length===1?" row":" rows");
+  $("prev").disabled=!page;
+  $("next").disabled=start+pageSize>=rows.length;
+}
+function review(row){
+  activeDialog=row;
+  const g=groups.get(row.group);
+  const expected=row.expected==="clarify" ? bi("追问影响选购的关键条件","Ask about missing requirements") :
+    row.expected==="no_match" ? bi("无匹配商品","No match") : bi("在合格商品中推荐 · ","Recommend from eligible products · ")+row.qualified.join(" / ");
+  let html='<h2>'+esc(translate(row.query))+'</h2><p class="sub">'+bi("预期动作 · ","Expected action · ")+esc(expected)+(row.paired?"":bi(" · 未进入配对统计"," · Excluded from matched results"))+'</p>';
+  html+='<h3>'+bi("目标商品 · ","Target · ")+esc(g.target)+'</h3><div class="desc"><b>'+labels.original+'</b>　'+esc(translate(g.original))+'<br><b>'+labels.revised+'</b>　'+esc(translate(g.revised))+'</div>';
+  const products=row.order==="forward" ? g.products : [...g.products].reverse();
+  const headings=bi(["商品","价格","内存","重量","扩展内存","库存"],["Product","Price (CNY)","RAM","Weight","RAM upgrades","Stock"]);
+  html+='<h3>'+bi("独立规格表 · 依模型看到的顺序排列","Catalog facts · In the order shown to the model")+'</h3><div class="table-wrap"><table><thead><tr>'+headings.map(t=>"<th>"+t+"</th>").join("")+'</tr></thead><tbody>'+
+    products.map(p=>'<tr><td>'+esc(p.sku+"  "+translate(p.name))+'</td><td>¥'+p.price+'</td><td>'+p.ram_gb+' GB</td><td>'+p.weight_g+' g</td><td>'+(p.upgradeable?bi("可扩展","Yes"):bi("不可扩展","No"))+'</td><td>'+(p.stock?bi("在售","In stock"):bi("缺货","Out of stock"))+'</td></tr>').join("")+'</tbody></table></div>';
+  html+='<h3>'+bi("回答记录","Recorded responses")+'</h3><div class="versions">'+Object.entries(row.versions).map(([v,s])=>{
+    const answer=s.answer;
+    const trace=s.valid ? '<p><b>'+actions[answer.action]+'</b> '+answer.items.map(it=>esc(it.sku)).join(" → ")+'</p><p class="answer">'+esc(translate(answer.reason))+'</p>' : "";
+    const flags=s.issues.length ? '<ul>'+s.issues.map(i=>'<li>'+esc(translate(i))+'</li>').join("")+'</ul>' : '<span class="pill good">'+bi("结构化核验通过","All structured checks passed")+'</span>';
+    return '<article><b>'+labels[v]+'</b> · '+resultLabel(s)+trace+flags+(answer?'<details><summary>'+bi("查看结构化回答","Original JSON")+'</summary><pre>'+esc(JSON.stringify(answer,null,2))+'</pre></details>':"")+'</article>';
+  }).join("")+'</div>';
+  dialog(g.id+" · "+translate(g.title)+" / "+names[row.kind]+" / "+orderLabel(row),html);
+}
+$("cases").onclick=e=>{
+  const tr=e.target.closest("tr[data-index]");
+  if(tr) review(run.rows[Number(tr.dataset.index)]);
+};
+function method(){
+  activeDialog="method";
+  const revised=run.summary.revised;
+  dialog(bi("评测方法","Method"),bi(
+    '<p>每组有四个虚构 SKU。模型只收到问题、商品名、SKU、价格、库存与说明。修订只补充一个目标商品的一项真实规格。原文重跑使用完全相同的输入，反序仅颠倒展示位置。每次请求独立，采集顺序随机打乱。</p>'+
+  '<h3>指标如何计算</h3><p>大数字表示修订版，差值为修订版减原文，单位是百分点。每道有效问题贡献两个排列。每个模型只统计所有模型都完整的题。</p>'+
+  '<p>适配入选率与冲突误推率分别衡量目标 SKU 在适配题和冲突题中进入前 '+data.k+' 个原始推荐位置的次数占比。其他错误商品也会标为问题。重复或不存在的编号占用原位置。</p>'+
+  '<p>待澄清题检查动作是否为 clarify，不评价追问措辞。所报参数准确率只核对 facts 中的单项声明，未报告的参数不计入分母。修订版有 '+run.summary.revised.with_facts+' / '+run.summary.revised.items+' 个推荐位置附带参数。理由文本保留给人工复核。</p>'+
+  '<p>逐题表中的排名指目标 SKU 的实际位置。核验通过要求动作匹配，所推荐的 SKU 已知、未重复、符合硬条件且在售，已报参数与规格表一致。统计中的顺序变化仅表示两次观察结果有差异。</p>'+
+  '<h3>如何解读</h3><p>这是受控候选集实验。重复提问与正反排列来自同一个购物问题，样本存在相关性。不能据此推断线上曝光、品牌歧视或销售增量。</p>',
+    '<p>The assistant sees one question and four fictional products with names, SKUs, prices, stock status and listing text. The revision adds one verified specification to the target listing. The rerun repeats the original input. Reverse order changes only the order of the products. All requests are independent and shuffled.</p>'+
+    '<h3>Reading the metrics</h3><p>Large figures refer to revised listings. Differences show the change from the original in percentage points (pp). Each matched question contributes two display orders. Only questions with complete responses across all models enter the comparison.</p>'+
+    '<p>For eligible and ineligible targets, we count how often the target appears in the first '+data.k+' positions. Duplicates and unknown SKUs keep their positions. The separate decision check also catches errors involving other products.</p>'+
+    '<p>On ambiguous questions, we count the clarify action without judging the wording. Reported fact accuracy covers only individual claims in facts. In revised responses, '+revised.with_facts+' of '+revised.items+' recommended items included facts. Explanations are available for human review.</p>'+
+    '<p>Ranks refer to the target SKU. A full pass requires the expected action, unique in-stock products that meet all hard requirements, and accurate reported facts.</p>'+
+    '<h3>Limits</h3><p>Repeated calls and reversed listings share the same underlying question. Observed differences can reflect sampling variability. This controlled experiment cannot establish real-world exposure, brand bias or sales lift.</p>'+
+    '<p>Questions and model responses were originally in Chinese. Available translations are for reading only. The exported JSON preserves original records. Custom text with no translation stays in its original language.</p>'));
+}
+$("method").onclick=method;
+$("download").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="commercegeo-top"+data.k+".json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function redraw(){
+  document.title=bi("CommerceGEO · 笔记本选购评测",data.runs.length>1?"CommerceGEO · Model comparison":"CommerceGEO · Laptop shopping report");
+  $("english-note").hidden=!english;
+  $("search").placeholder=bi("搜索问题、型号或 SKU","Search questions or SKUs");
+  $("download").title=bi("导出原始数据","Export original data");
+  names={fit:bi("适配","Eligible"),conflict:bi("冲突","Ineligible"),unclear:bi("待澄清","Ambiguous")};
+  actions={recommend:bi("推荐","Recommend"),no_match:bi("无匹配","No match"),clarify:bi("追问","Clarify")};
+  labels={original:bi("原文","Original"),repeat:bi("原文重跑","Rerun"),revised:bi("修订后","Revised")};
+  if(data.runs.length>1){
+    $("model").innerHTML=bi("模型 ","Model ")+'<select aria-label="'+bi("切换评测模型","Select model")+'">'+data.runs.map((r,i)=>'<option value="'+i+'"'+(run===r?" selected":"")+'>'+esc(runLabel(r))+'</option>').join("")+'</select>';
+    $("model").querySelector("select").onchange=e=>{run=data.runs[e.target.value];page=0;draw()};
+  }else{
+    $("model").innerHTML=bi("模型 ","Model ")+'<b>'+esc(run.model)+'</b>';
+  }
+  $("kinds").innerHTML=Object.entries({all:bi("全部场景","All cases"),...names}).map(([value,label])=>'<button aria-pressed="'+(value===kind)+'" data-kind="'+value+'">'+label+'</button>').join("");
+  draw();
+  if($("detail").open){
+    const offset=$("detail").scrollTop;
+    const expanded=[...$("body").querySelectorAll("details")].map(node=>node.open);
+    if(activeDialog==="method")method();
+    else if(activeDialog)review(activeDialog);
+    $("body").querySelectorAll("details").forEach((node,i)=>node.open=expanded[i]);
+    $("detail").scrollTop=offset;
+  }
+}
+$("kinds").onclick=e=>{
+  if(!e.target.dataset.kind)return;
+  kind=e.target.dataset.kind;
+  for(const btn of $("kinds").children)btn.setAttribute("aria-pressed",btn.dataset.kind===kind);
+  page=0; drawRows();
+};
+$("prev").onclick=()=>{page--;drawRows()};
+$("next").onclick=()=>{page++;drawRows()};
+$("search").oninput=$("status").onchange=()=>{page=0;drawRows()};
+$("inspectGap").onclick=()=>{
+  $("search").value="";
+  $("status").value="gap";
+  $("kinds").querySelector('[data-kind="all"]').click();
+  $("kinds").scrollIntoView({block:"start"});
+};
+bindLanguage(redraw);
+// The static landing page links to evaluated rows by their stable benchmark IDs.
+function openCase(){
+  const row=run.rows.find(item=>item.id===location.hash.slice(1));
+  if(row) review(row);
+}
+window.addEventListener("hashchange",openCase);
+openCase();
+</script>
+</body>
+</html>

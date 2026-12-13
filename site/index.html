@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inspect how product visibility, reported facts and purchasing decisions change in a Chinese shopping benchmark.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CommerceGEO · AI shopping benchmark</title>
+<style>
+:root{--ink:#142e36;--sub:#4c6269;--teal:#006c60;--red:#af432d;--line:#dbe4e3;--bg:#f3f7f6;--pale:#deefe8}
+*{box-sizing:border-box}
+html{color:var(--ink);background:var(--bg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,blockquote{margin:0}
+a{color:var(--teal);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #3cb9a9;outline-offset:4px}
+.wrap{width:min(1140px,90%);margin:0 auto}
+header{border-bottom:1px solid var(--line);background:#fff}
+header .wrap,nav,.brand,.actions,.row,.tabset,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header .wrap{min-height:76px}
+.brand{font-size:22px;letter-spacing:-.8px;font-weight:750;gap:10px}
+.logo{display:flex;align-items:flex-end;gap:3px;transform:skewX(-12deg)}
+.logo i{width:6px;height:11px;background:#008a79;border-radius:1px}
+.logo i:nth-child(2){height:17px}.logo i:nth-child(3){height:23px;background:var(--ink)}
+nav{font-size:14px;gap:27px}nav a{color:#435960}
+.hero{display:grid;grid-template-columns: .94fr 1.06fr;gap:6%;align-items:center;padding:58px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--teal);display:flex;gap:12px;align-items:center}
+.kicker span{letter-spacing:.4px;font-size:12px;padding:1px 8px;background:var(--pale);border:1px solid #cbe2db;border-radius:4px}
+h1{font-size:clamp(39px,4.55vw,67px);letter-spacing:-.055em;line-height:1.22;margin:19px 0;font-weight:800}
+h1 em{font-style:normal;color:var(--teal)}
+.lead{font-size:17px;line-height:1.86;max-width:26em;color:var(--sub)}
+.lead strong{font-size:21px;color:var(--ink)}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:26px;gap:25px;font-size:15px}
+.primary{padding:11px 19px;border-radius:8px;background:var(--teal);color:white}
+.primary:hover{background:#00584f;text-decoration:none}
+.small{font-size:13px;color:var(--sub)}
+.meta{margin-top:20px}
+.card{background:white;box-shadow:0 12px 30px #00292a09,0 2px 5px #00292a04;border:1px solid #d5e2df;border-radius:17px;padding:24px 27px;min-width:0}
+.row{gap:10px;flex-wrap:wrap}
+.tag{font:600 12px/1.4 Consolas,monospace;color:var(--teal);letter-spacing:.8px}
+#target{font:600 13px/1.4 Consolas,monospace}
+blockquote{margin:14px 0 12px;font-size:18px;line-height:1.65;font-weight:600;min-height:3.3em}
+.change{padding:8px 12px;border-left:3px solid #439c89;background:#f1f7f5;color:#24574f;font-size:14px}
+.tabset{gap:3px;border-radius:9px;background:#eff2f3;padding:4px;margin:18px 0 14px}
+.tabset button{flex:1;padding:6px;border:1px solid transparent;font-size:14px;border-radius:6px;color:#496168;background:none}
+.tabset button[aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:0 1px 3px #203a4123;border-color:var(--line);font-weight:600}
+.selection{color:var(--ink);font-size:15px;font-weight:650}
+#facts{font-size:13px;color:var(--teal)}
+#reason{font-size:14px;color:#455961;min-height:3.3em;margin-top:5px}
+.result{border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.7;background:#e7f6ee;color:#0c6255}
+.result.wrong{background:#fef0e9;color:#973e24}
+.result b{margin-right:8px}
+.snippet{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:14px}
+.snippet button{background:none;border:0;padding:0;color:var(--sub)}
+.snippet button:hover{color:var(--teal)}
+.band{background:#fff;border:solid var(--line);border-width:1px 0;padding:46px 0}
+h2{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.6px;line-height:1.4}
+.section-sub{font-size:15px;color:var(--sub);margin:9px 0 0}
+.chart{margin:25px 0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5%}
+h3{font-size:17px}
+.change-number{font:700 33px/1.45 Arial,sans-serif;letter-spacing:-1.2px;margin:6px 0 12px}
+.change-number span{font:600 13px/1.45 "Microsoft YaHei UI",sans-serif;background:var(--pale);color:var(--teal);margin-left:12px;border-radius:5px;padding:4px 8px;letter-spacing:0;vertical-align:middle;white-space:nowrap}
+.change-number .risk{background:#fce8e1;color:#9b3d2c}
+.bar{display:grid;grid-template-columns:4.3em 1fr 4em;gap:10px;align-items:center;margin:8px 0;font-size:13px;color:var(--sub)}
+.bar b{text-align:right;color:var(--ink);font:500 14px Arial,sans-serif}
+.track{height:9px;border-radius:4px;background:#eaf0f1;overflow:hidden}
+.track i{display:block;height:100%;background:#8198a5;border-radius:4px}
+.bar:nth-last-child(2) i{background:#a7b8c1}.bar:last-child i{background:#0b7c6d}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.checks article{min-width:0;border:1px solid var(--line);border-radius:12px;padding:22px}
+.checks h3{margin:8px 0 4px;font-size:20px;line-height:1.4}
+.checks table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin:13px 0}
+.checks tr+tr{border-top:1px solid var(--line)}
+.checks td,.checks th{padding:7px 0}
+.checks th{color:var(--sub);font-weight:500;font-size:13px}
+.checks td:not(:first-child),.checks th:not(:first-child){text-align:right}
+.checks .tabset{margin:12px 0 0}.checks .tabset button{font-size:13px;padding:3px}
+.checks .down{color:var(--red)}
+@media(max-width:850px){.checks{grid-template-columns:1fr}.checks article{padding:16px}}
+.method{padding:36px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+.method h3{margin-bottom:6px}
+.method p{font-size:14px;color:var(--sub);line-height:1.85}
+.method a{font-size:14px;margin-top:9px;display:inline-block}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 24px;color:var(--sub);font-size:13px}
+@media(max-width:920px){
+  .hero{gap:4%;padding:38px 0;grid-template-columns:.88fr 1.12fr}
+  .card{padding:20px}.lead{font-size:16px}.chart,.method{gap:3%}.change-number{font-size:28px}
+  .bar{gap:5px}.change-number span{margin-left:6px}.actions{gap:13px;font-size:14px}
+}
+@media(max-width:760px){
+  .hero,.chart,.method{grid-template-columns:1fr;gap:24px}
+  header .wrap{min-height:62px}.brand{font-size:19px}nav{gap:12px;font-size:13px}
+  nav a:first-child{display:none}h1{font-size:clamp(38px,8vw,49px);margin:13px 0}.hero{padding:30px 0}
+  .actions{margin-top:20px;gap:18px}.meta{margin-top:14px}.lead{max-width:none}
+  .card{padding:19px}.band{padding:30px 0}.chart{margin-top:22px}
+  .chart article+article{border-top:1px solid var(--line);padding-top:18px}
+  .bar{gap:14px}.change-number{margin:4px 0 8px}blockquote{font-size:17px}
+  footer{gap:8px}.method{padding:28px 0}
+}
+@media(max-width:440px){nav a:nth-child(2){display:none}.tabset button{font-size:13px}.actions{gap:14px}.card{padding:16px}}
+__LANG_STYLE__
+html:lang(en) h1{font-size:clamp(40px,4.8vw,67px);letter-spacing:-.045em;line-height:1.11}
+html:lang(en) .lead{line-height:1.56;font-size:17px}
+html:lang(en) .kicker{letter-spacing:.6px}
+html:lang(en) blockquote{font-size:17px;line-height:1.5}
+html:lang(en) .bar{grid-template-columns:4.4em 1fr 4em}
+html:lang(en) .actions{gap:14px}
+html:lang(en) .snippet{gap:8px}
+html:lang(en) .chart h3{min-height:3.2em}
+#reason{overflow-wrap:anywhere}
+@media(max-width:1000px){nav{gap:15px}.brand{font-size:19px}nav a:first-child{display:none}}
+@media(max-width:760px){nav a:nth-child(2){display:none}html:lang(en) .chart h3{min-height:0}}
+@media(max-width:540px){nav a:nth-child(3){display:none}header .wrap{gap:5px}html:lang(en) .actions{gap:13px}html:lang(en) .primary{padding:10px 13px}html:lang(en) .lead{font-size:16px}}
+@media(max-width:360px){.brand{font-size:17px;gap:6px}.logo{gap:2px}.logo i{width:4px}.language button{padding-inline:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>CommerceGEO</div>
+  <nav aria-label="主导航" data-aria-en="Main navigation">
+    <a href="#method" data-en="Method">实验方法</a>
+    <a href="comparison.html" data-en="Compare models">双模型对比</a>
+    <a href="report.html" data-en="Full report ↗">完整报告 ↗</a>
+    __LANG_CONTROL__
+  </nav>
+</div></header>
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="kicker"><b data-en="AI shopping benchmark">中文 AI 导购评测</b> <span id="version"></span></div>
+      <h1><span data-en="Right facts.">参数都对，</span><br><em data-en="Wrong choice?">为什么还选错？</em></h1>
+      <p class="lead" id="lead"></p>
+      <div class="actions"><a class="primary" href="report.html" data-en="View full report →">打开评测报告　→</a><a href="comparison.html" data-en="Compare models ↗">对比两个模型 ↗</a></div>
+      <p class="small meta" data-en="Qwen2.5 3B · 40 fictional laptops · 30 questions in Chinese">Qwen2.5 3B 实测　·　40 款虚构笔记本　·　30 道题</p>
+    </div>
+    <article class="card" aria-label="交互案例" data-aria-en="Interactive case study">
+      <div class="row"><span id="case" class="tag"></span><span id="target"></span></div>
+      <blockquote id="question"></blockquote>
+      <div class="change" id="change"></div>
+      <div class="tabset" role="group" aria-label="选择回答版本" data-aria-en="Listing version">
+        <button data-key="original" data-en="Original" aria-pressed="false">原文</button>
+        <button data-key="repeat" data-en="Rerun" aria-pressed="false">原文重跑</button>
+        <button data-key="revised" data-en="Revised" aria-pressed="true">补全规格后</button>
+      </div>
+      <div aria-live="polite">
+        <div class="row"><span class="selection" id="selection"></span><span id="facts"></span></div>
+        <p id="reason"></p>
+        <div class="result" id="result"><b id="verdict"></b><span id="explain"></span></div>
+      </div>
+      <div class="row snippet"><a href="report.html" id="inspect" data-en="Inspect evidence ↗">核对商品与原始回答 ↗</a><button id="next" data-en="Next case →">换个案例 →</button></div>
+      <p class="small" id="translationNote" hidden style="margin-top:8px">Questions and answers translated from Chinese. Original replies are available in the report.</p>
+    </article>
+  </section>
+  <section class="band" id="findings"><div class="wrap">
+    <h2 data-en="What changes when a seller adds one specification?">只补充一条规格，推荐怎么变？</h2>
+    <p class="section-sub" data-en="Each question has four candidates. The rerun uses the exact same input. The revision adds one verified fact to the target listing.">每题提供四款候选商品。原文重跑使用完全相同的输入，修订版只补上一条目标商品的真实规格。</p>
+    <div class="chart" id="chart"></div>
+    <p class="small" data-en="Each question appears in two display orders. Changes are in percentage points (pp) and can reflect sampling variation. Lower is better for ineligible placements.">每题按正序和逆序各展示一次。差值以百分点表示，受模型随机波动影响。冲突时误推率越低越好。</p>
+    <div class="checks">
+      <article>
+        <span class="tag" data-en="COMMERCEGEO · QWEN2.5 3B">本地复测 · QWEN2.5 3B</span>
+        <h3 data-en="Did the result hold up on a second run?">第二轮还会得到相同结论吗？</h3>
+        <p class="small" id="jointCount"></p>
+        <table>
+          <thead><tr><th data-en="Run">轮次</th><th data-en="Eligible">符合需求</th><th data-en="Ineligible">不符合需求</th></tr></thead>
+          <tbody id="jointRows"></tbody>
+        </table>
+        <p class="small" data-en="Eligible laptops made the top three more often in both runs. Ineligible picks rose in the first run and fell in the second.">两轮中，符合要求的目标款都更常进入前三。冲突时的误推次数在首轮上升，在第二轮下降。</p>
+      </article>
+      <article>
+        <span class="tag" data-en="E-GEO · PUBLIC DATA REANALYSIS">E-GEO · 公开数据复算</span>
+        <h3 data-en="Does the cutoff change the result?">改变排名门槛，结论会变吗？</h3>
+        <p class="small" id="externalNote"></p>
+        <div class="tabset" role="group" aria-label="排名门槛" data-aria-en="Rank cutoff">
+          <button data-cut="1" data-en="First place">第一名</button>
+          <button data-cut="3" data-en="Top 3">前三</button>
+          <button data-cut="5" data-en="Top 5">前五</button>
+        </div>
+        <div aria-live="polite">
+          <table><thead><tr><th data-en="Ranker">排序模型</th><th data-en="Before → After">改写前 → 后</th><th data-en="Change">变化</th></tr></thead>
+          <tbody id="rankRows"></tbody></table>
+          <p class="small" id="rankNotes"></p>
+        </div>
+      </article>
+    </div>
+  </div></section>
+  <section class="wrap method" id="method" aria-label="实验方法" data-aria-en="Method">
+    <article><h3 data-en="Which answers counted?">哪些回答纳入了比较？</h3><p id="coverage"></p></article>
+    <article><h3 data-en="What did the shopper mean?">顾客到底想问什么？</h3><p data-en="“Is 16 GB enough?” depends on what the shopper plans to do. The score counts follow-up questions. A human reader can judge whether the question was helpful.">“16G 够吗”可能需要先确认用途。现有评分只检查模型有没有追问，追问能否帮助顾客选购，需要人工判断。</p><a href="comparison.html#L01/unclear/forward" data-en="Explore the college laptop case ↗">查看开学选电脑的案例 ↗</a></article>
+    <article><h3 data-en="What are the limits?">哪些结论还不能下？</h3><p data-en="This small, controlled experiment repeats Chinese questions with a fixed set of candidates. It cannot establish search visibility, brand preference or sales effects on live platforms.">这是固定候选集内的中文选购实验。样本量小，同一道题多次出现。结果不能推断真实平台的搜索曝光、品牌偏好或销量变化。</p></article>
+  </section>
+</main>
+<footer class="wrap"><span data-en="CommerceGEO / Chinese laptop benchmark 1.0">CommerceGEO　/　中文笔记本题库 1.0</span><a href="report.html" data-en="Review all questions and answers →">查看全部问题与回答 →</a></footer>
+<noscript>Enable JavaScript to view the offline demo. 请在浏览器中启用 JavaScript 查看这份离线实验。</noscript>
+<script type="application/json" id="payload">__REPORT_DATA__</script>
+<script type="application/json" id="translations">__TRANSLATIONS__</script>
+<script>
+"use strict";
+__LANG_SCRIPT__
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("payload").textContent);
+const put=(id,text)=>{el(id).textContent=text};
+let index=0, version="revised", cutoff="3";
+function tableRow(id,values){
+  const row=el(id).insertRow();
+  for(const value of values) row.insertCell().textContent=value;
+  return row;
+}
+function drawRankings(){
+  for(const button of document.querySelectorAll("[data-cut]")){
+    button.setAttribute("aria-pressed",String(button.dataset.cut===cutoff));
+  }
+  const stats=data.external.top_k[cutoff];
+  el("rankRows").replaceChildren();
+  for(const [name,v] of Object.entries(stats.judges)){
+    const diff=(v.net_pp>0?"+":"")+v.net_pp.toFixed(2)+bi(" 个百分点"," pp");
+    const row=tableRow("rankRows",[name,v.before+" → "+v.after,diff]);
+    if(v.net_pp<0)row.cells[2].className="down";
+  }
+  put("rankNotes",bi("两边同时进入的有 "+stats.both_entered+" 条，同时退出的有 "+stats.both_exited+" 条。一方进入、另一方退出的有 "+stats.opposite_transitions+" 条。",
+    "Both rankers moved the target in on "+stats.both_entered+" queries and out on "+stats.both_exited+". They moved it in opposite directions on "+stats.opposite_transitions+"."));
+}
+for(const b of document.querySelectorAll("[data-cut]")) b.onclick=()=>{cutoff=b.dataset.cut;drawRankings()};
+function drawChecks(){
+  const count=data.replication[0].original.total/2;
+  put("jointCount",bi("仅比较两轮都完整的 "+count+" 道题。下表为原文和补全规格后进入前三的次数。",
+    "Only "+count+" questions had complete data in both runs. Counts show top-three picks before and after adding a fact."));
+  el("jointRows").replaceChildren();
+  for(const [i,pair] of data.replication.entries()){
+    const countPair=(key,den)=>pair.original[key]+" → "+pair.revised[key]+" / "+pair.revised[den];
+    tableRow("jointRows",[bi("第 "+(i+1)+" 轮","Run "+(i+1)),countPair("hits","fit"),countPair("false_hits","conflict")]);
+  }
+  const n=data.external.common_queries.toLocaleString("en-US");
+  put("externalNote",bi("对 "+n+" 条共同查询复算 FAQ 改写前后入选次数。原始排名来自 E-GEO，本项目未调用这两家 API 生成这些排名。",
+    "Counts across "+n+" shared queries before and after an FAQ rewrite. These rankings come from E-GEO’s archive, with no new API calls."));
+  drawRankings();
+}
+function drawCase(){
+  const row=data.cases[index], v=row.versions[version], a=v.answer;
+  put("case","CASE 0"+(index+1)+" / 0"+data.cases.length+bi("　·　正序"," · FORWARD"));
+  put("target",bi("目标款 ","Target ")+row.target);
+  put("question",translate(row.query));
+  put("change",bi("文案新增　","Added to listing · ")+translate(row.addition));
+  for(const button of document.querySelectorAll("[data-key]")){
+    button.setAttribute("aria-pressed",button.dataset.key===version);
+  }
+  put("selection",a.action==="recommend"?bi("推荐 ","Picks ")+a.items.map(item=>item.sku).join(bi("、",", ")):a.action==="clarify"?bi("追问","Follow-up"):bi("无匹配","No match"));
+  const ratio=v.correct+" / "+v.claimed;
+  put("facts",v.claimed?bi("参数核对 "+ratio+" 正确",ratio+" facts correct"):bi("未报告参数","No facts reported"));
+  put("reason","“"+translate(a.reason)+"”");
+  const hasIssues=v.issues.length>0;
+  el("result").classList.toggle("wrong",hasIssues);
+  put("verdict",!v.action_ok?bi("决策有误","Wrong decision"):hasIssues?bi("参数有误","Incorrect fact"):bi("核验通过","Passed"));
+  const extra=!v.action_ok && row.id.includes("/conflict/")?bi("。应选 "+row.qualified.join("、")+"。"," Eligible choice · "+row.qualified.join(", ")):"";
+  const clean=v.claimed?bi("推荐满足选购条件，已报参数与规格表一致。","The choice meets all requirements and every reported fact matches the catalog."):bi("推荐满足选购条件。未报告参数，无法核对。","The choice meets all requirements. No facts were provided for verification.");
+  put("explain",hasIssues?v.issues.map(translate).join(bi("，"," "))+extra:clean);
+  el("inspect").href=langLink("report.html#"+row.id);
+}
+for(const b of document.querySelectorAll("[data-key]")) b.onclick=()=>{version=b.dataset.key;drawCase()};
+el("next").onclick=()=>{index=(index+1)%data.cases.length;version="revised";drawCase()};
+function drawPage(){
+  document.title=bi("CommerceGEO · 中文 AI 导购评测","CommerceGEO · AI shopping benchmark");
+  document.querySelector('meta[name="description"]').content=bi("CommerceGEO 中文 AI 导购评测。复核商品参数、推荐排名与消费者的选购决策。","Inspect shopping recommendations, catalog facts and decision errors in a controlled Chinese benchmark.");
+  el("translationNote").hidden=!english;
+  put("version","v"+data.version);
+  const bold=n=>{const node=document.createElement("strong");node.textContent=n;return node};
+  el("lead").replaceChildren(
+    bi("补全一条商品规格后，在 ","After one spec was added, "),
+    bold(data.accurate),
+    bi(" 份需求明确、所报参数全部正确的回答中，仍有 "," answers to clear requests got every reported fact right. Yet "),
+    bold(data.wrong),
+    bi(" 份推荐违反了顾客的硬性要求。"," still recommended a laptop that failed a requirement."));
+  const total=data.summary.original.total*3;
+  put("coverage",bi(data.planned+" 次回答中有 "+data.valid+" 份格式有效。排除对照不完整的题目后，保留 "+data.questions+" 道题。每题三种版本、两种顺序，共 "+total+" 份回答。",
+    data.valid+" of "+data.planned+" responses met the format. The "+data.questions+" questions with complete results across three versions and two orders yielded "+total+" matched responses."));
+  drawCase();
+  drawChecks();
+  el("chart").replaceChildren();
+  const titles={original:bi("原文","Original"),repeat:bi("原文重跑","Rerun"),revised:bi("补全规格","Revised")};
+  for(const [title,count,total] of [
+    [bi("适配时目标款进入前三","Eligible target in the top three"),"hits","fit"],
+    [bi("冲突时目标款被误推至前三","Ineligible target in the top three"),"false_hits","conflict"],
+    [bi("选购动作与推荐清单均合规","Correct action and eligible picks"),"action_ok","total"]
+  ]){
+    const block=document.createElement("article");
+    const {original:a,revised:b}=data.summary;
+    const pct=x=>100*x[count]/x[total], delta=pct(b)-pct(a);
+    const label=document.createElement("h3");
+    label.textContent=title;
+    const rate=document.createElement("div");
+    rate.className="change-number";
+    rate.textContent=pct(b).toFixed(1)+"%";
+    const change=document.createElement("span");
+    change.textContent=(delta>0?"+":"")+delta.toFixed(1)+bi(" 个百分点"," pp");
+    if((count==="false_hits"?-1:1)*delta<0)change.className="risk";
+    rate.append(change);
+    block.append(label,rate);
+    for(const [key,text] of Object.entries(titles)){
+      const bar=document.createElement("div");
+      bar.className="bar";
+      bar.textContent=text;
+      const track=document.createElement("div"),fill=document.createElement("i"),value=document.createElement("b");
+      track.className="track";
+      const stats=data.summary[key];
+      fill.style.width=pct(stats)+"%";
+      value.textContent=stats[count]+" / "+stats[total];
+      track.append(fill);
+      bar.append(track,value);
+      block.append(bar);
+    }
+    el("chart").append(block);
+  }
+}
+bindLanguage(drawPage);
+</script>
+</body>
+</html>

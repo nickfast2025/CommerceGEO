@@ -1,0 +1,82 @@
+{
+  "source": "E-GEO / INITIAL_PROMPT_RESULTS / FAQ",
+  "inputs": {
+    "DeepSeek": {
+      "rows": 1997,
+      "valid_rows": 1913,
+      "sha256": "d593a66bc1dbe93aabd6c0c832fe596bbd7bc9b15bb07db853ebafc96f214305"
+    },
+    "GPT-5": {
+      "rows": 1997,
+      "valid_rows": 1945,
+      "sha256": "930eb3a2db7d0200bb77762bdb1f9eb2c452760d6d95fd1c4a599233671bea80"
+    }
+  },
+  "common_queries": 1864,
+  "target_or_rewrite_mismatches": 0,
+  "top_k": {
+    "1": {
+      "judges": {
+        "DeepSeek": {
+          "before": 187,
+          "after": 283,
+          "entered": 143,
+          "exited": 47,
+          "net_pp": 5.150214592274678
+        },
+        "GPT-5": {
+          "before": 186,
+          "after": 225,
+          "entered": 104,
+          "exited": 65,
+          "net_pp": 2.092274678111588
+        }
+      },
+      "opposite_transitions": 8,
+      "both_entered": 15,
+      "both_exited": 18
+    },
+    "3": {
+      "judges": {
+        "DeepSeek": {
+          "before": 512,
+          "after": 639,
+          "entered": 247,
+          "exited": 120,
+          "net_pp": 6.813304721030043
+        },
+        "GPT-5": {
+          "before": 541,
+          "after": 603,
+          "entered": 198,
+          "exited": 136,
+          "net_pp": 3.3261802575107295
+        }
+      },
+      "opposite_transitions": 19,
+      "both_entered": 47,
+      "both_exited": 47
+    },
+    "5": {
+      "judges": {
+        "DeepSeek": {
+          "before": 898,
+          "after": 969,
+          "entered": 254,
+          "exited": 183,
+          "net_pp": 3.8090128755364807
+        },
+        "GPT-5": {
+          "before": 923,
+          "after": 908,
+          "entered": 202,
+          "exited": 217,
+          "net_pp": -0.8047210300429185
+        }
+      },
+      "opposite_transitions": 24,
+      "both_entered": 51,
+      "both_exited": 82
+    }
+  }
+}
