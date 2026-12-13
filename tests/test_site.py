@@ -16,11 +16,11 @@ class SiteTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.out = Path(temp.name) / "staging"
 
-    def test_site_includes_only_four_reproducible_pages(self):
+    def test_site_includes_only_five_reproducible_pages(self):
         build(self.out)
         build(self.out)
         self.assertEqual({p.name for p in self.out.iterdir()},
-                         {"index.html", "report.html", "comparison.html", "pilot.html"})
+                         {"index.html", "report.html", "comparison.html", "pilot.html", "full.html"})
         for p in self.out.iterdir():
             self.assertEqual(p.read_bytes(), (EXAMPLES / p.name).read_bytes())
             self.assertNotRegex(p.read_text(encoding="utf-8"), r'(?:src|href)="https?://')
@@ -44,6 +44,14 @@ class SiteTests(unittest.TestCase):
             self.assertEqual((mini["valid"], mini["planned"]), (run["valid"], 18))
             for version, values in run["summary"].items():
                 self.assertEqual(mini["versions"][version], [values["clarified"], values["unclear"]])
+        self.assertRegex((self.out / "index.html").read_text(encoding="utf-8"), r'href="full\.html(?:[?#][^"]*)?"')
+        summary = json.loads((EXAMPLES / "full.json").read_text(encoding="utf-8"))
+        self.assertEqual(page["full"], summary)
+        full = payload("full.html", "data")
+        for key in ("k", "data_hash", "excluded_questions"):
+            self.assertEqual(full[key], summary[key])
+        for run, counts in zip(full["runs"], summary["runs"], strict=True):
+            self.assertEqual({k: v for k, v in run.items() if k != "rows"}, counts)
         self.assertEqual([(s["original"]["hits"], s["revised"]["hits"],
                            s["original"]["false_hits"], s["revised"]["false_hits"],
                            s["revised"]["fit"], s["revised"]["conflict"], s["revised"]["total"])

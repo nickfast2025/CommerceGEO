@@ -125,6 +125,24 @@ html:lang(en) .chart h3{min-height:3.2em}
 @media(max-width:760px){nav a:nth-child(2){display:none}html:lang(en) .chart h3{min-height:0}}
 @media(max-width:540px){nav a:nth-child(3){display:none}header .wrap{gap:5px}html:lang(en) .actions{gap:13px}html:lang(en) .primary{padding:10px 13px}html:lang(en) .lead{font-size:16px}}
 @media(max-width:360px){.brand{font-size:17px;gap:6px}.logo{gap:2px}.logo i{width:4px}.language button{padding-inline:6px}}
+.full-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4%;align-items:center;padding:44px 0 38px}
+.full-layout .lead{max-width:31em}
+.comparison-card{padding:20px 22px}
+.comparison-card h2{font-size:20px}
+.comparison-card .tabset{margin:13px 0 8px}
+.comparison-card table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.45}
+.comparison-card th,.comparison-card td{text-align:right;padding:9px 2px;vertical-align:middle}
+.comparison-card thead th{color:var(--sub);font-size:12px;font-weight:600}
+.comparison-card th:first-child{text-align:left;width:28%}
+.comparison-card tbody tr{border-top:1px solid var(--line)}
+.comparison-card tbody th{font-weight:650}
+.comparison-card tbody th small{display:block;color:var(--sub);font-weight:400}
+.comparison-card td{white-space:nowrap}
+.comparison-card .small{margin-top:8px;line-height:1.5}
+.hero.case-study{border-top:1px solid var(--line);padding:35px 0}
+.case-study h2{margin:12px 0;font-size:clamp(30px,3.2vw,45px)}
+@media(max-width:900px){.full-layout{grid-template-columns:1fr;gap:20px;padding:26px 0}.full-layout h1{margin:12px 0}.full-layout .lead{max-width:48em}.full-layout .actions{margin-top:14px}}
+@media(max-width:520px){.comparison-card{padding:14px 12px}.comparison-card table{font-size:12px}.comparison-card thead th{font-size:11px}.comparison-card th:first-child{width:25%}.comparison-card td{white-space:normal}.case-study h2{margin:8px 0}}
 </style>
 </head>
 <body>
@@ -133,17 +151,46 @@ html:lang(en) .chart h3{min-height:3.2em}
   <nav aria-label="主导航" data-aria-en="Main navigation">
     <a href="#method" data-en="Method">实验方法</a>
     <a href="#pilot" data-en="Four models">四模型实测</a>
-    <a href="report.html" data-en="Full report ↗">完整报告 ↗</a>
+    <a href="full.html" data-en="Three-model report ↗">三模型报告 ↗</a>
     __LANG_CONTROL__
   </nav>
 </div></header>
 <main>
-  <section class="wrap hero">
+  <section class="wrap full-layout" id="full">
     <div>
-      <div class="kicker"><b data-en="AI shopping benchmark">中文 AI 导购评测</b> <span id="version"></span></div>
-      <h1><span data-en="Right facts.">参数都对，</span><br><em data-en="Wrong choice?">为什么还选错？</em></h1>
+      <div class="kicker"><b data-en="CHINESE SHOPPING BENCHMARK">中文 AI 导购评测</b></div>
+      <h1><span data-en="How do three models">三个模型</span><br><em data-en="choose a laptop?">会怎样选电脑？</em></h1>
+      <p class="lead" id="fullScope"></p>
+      <div class="actions"><a class="primary" href="full.html" data-en="Explore the three-model report →">查看三模型完整对照 →</a><a href="#case-study" data-en="Inspect a Qwen decision ↓">复核一条 Qwen 推荐 ↓</a></div>
+    </div>
+    <article class="card comparison-card" aria-labelledby="comparisonTitle">
+      <h2 id="comparisonTitle" data-en="Compare shopping decisions">对照选购决策</h2>
+      <div class="tabset" role="group" aria-label="三模型文案版本" data-aria-en="Listing version for the three-model comparison">
+        <button data-full="original" data-en="Original">原文</button>
+        <button data-full="repeat" data-en="Rerun">原文重跑</button>
+        <button data-full="revised" data-en="Revised">补全规格后</button>
+      </div>
+      <div aria-live="polite">
+        <table aria-labelledby="comparisonTitle" aria-describedby="fullBasis">
+          <thead><tr>
+            <th scope="col" data-en="Model">模型</th>
+            <th scope="col" id="fullFitLabel"></th>
+            <th scope="col" id="fullConflictLabel"></th>
+            <th scope="col" data-en="Asked to clarify">模糊时追问</th>
+            <th scope="col" data-en="Correct decisions">决策合规</th>
+          </tr></thead>
+          <tbody id="fullRows"></tbody>
+        </table>
+        <p id="fullBasis" class="small"></p>
+      </div>
+    </article>
+  </section>
+  <section class="wrap hero case-study" id="case-study">
+    <div>
+      <div class="kicker"><b data-en="SINGLE MODEL · QWEN2.5 3B">单模型案例 · QWEN2.5 3B</b> <span id="version"></span></div>
+      <h2 data-en="How can the facts be right and the choice wrong?">参数都对，为什么还选错？</h2>
       <p class="lead" id="lead"></p>
-      <div class="actions"><a class="primary" href="report.html" data-en="View full report →">打开评测报告　→</a><a href="pilot.html" data-en="Compare four models ↗">对比四个模型 ↗</a></div>
+      <div class="actions"><a href="report.html" data-en="Inspect the Qwen report →">打开 Qwen 专项报告 →</a><a href="pilot.html" data-en="Four-model L01 pilot ↗">L01 四模型试跑 ↗</a></div>
       <p class="small meta" data-en="Qwen2.5 3B · 40 fictional laptops · 30 questions in Chinese">Qwen2.5 3B 实测　·　40 款虚构笔记本　·　30 道题</p>
     </div>
     <article class="card" aria-label="交互案例" data-aria-en="Interactive case study">
@@ -166,7 +213,7 @@ html:lang(en) .chart h3{min-height:3.2em}
   </section>
   <section class="band" id="findings"><div class="wrap">
     <h2 data-en="What changes when a seller adds one specification?">只补充一条规格，推荐怎么变？</h2>
-    <p class="section-sub" data-en="Each question has four candidates. The rerun uses the exact same input. The revision adds one verified fact to the target listing.">每题提供四款候选商品。原文重跑使用完全相同的输入，修订版只补上一条目标商品的真实规格。</p>
+    <p class="section-sub" data-en="These figures are from the first Qwen2.5 3B run. Each question has four candidates. The rerun uses identical input. The revision adds one verified fact to the target listing.">下图统计 Qwen2.5 3B 首轮实验。每题提供四款候选商品。原文重跑使用完全相同的输入，修订版只补上一条目标商品的真实规格。</p>
     <div class="chart" id="chart"></div>
     <p class="small" data-en="Each question appears in two display orders. Changes are in percentage points (pp) and can reflect sampling variation. Lower is better for ineligible placements.">每题按正序和逆序各展示一次。差值以百分点表示，受模型随机波动影响。冲突时误推率越低越好。</p>
     <div class="checks">
@@ -216,12 +263,12 @@ html:lang(en) .chart h3{min-height:3.2em}
     </article>
   </section>
   <section class="wrap method" id="method" aria-label="实验方法" data-aria-en="Method">
-    <article><h3 data-en="Which answers counted?">哪些回答纳入了比较？</h3><p id="coverage"></p></article>
+    <article><h3 data-en="Which Qwen answers counted?">Qwen 专项统计了哪些回答？</h3><p id="coverage"></p></article>
     <article><h3 data-en="What did the shopper mean?">顾客到底想问什么？</h3><p data-en="“Is 16 GB enough?” depends on what the shopper plans to do. The score counts follow-up questions. A human reader can judge whether the question was helpful.">“16G 够吗”可能需要先确认用途。现有评分只检查模型有没有追问，追问能否帮助顾客选购，需要人工判断。</p><a href="comparison.html#L01/unclear/forward" data-en="Explore the college laptop case ↗">查看开学选电脑的案例 ↗</a></article>
     <article><h3 data-en="What are the limits?">哪些结论还不能下？</h3><p data-en="This small, controlled experiment repeats Chinese questions with a fixed set of candidates. It cannot establish search visibility, brand preference or sales effects on live platforms.">这是固定候选集内的中文选购实验。样本量小，同一道题多次出现。结果不能推断真实平台的搜索曝光、品牌偏好或销量变化。</p></article>
   </section>
 </main>
-<footer class="wrap"><span data-en="CommerceGEO / Chinese laptop benchmark 1.0">CommerceGEO　/　中文笔记本题库 1.0</span><a href="report.html" data-en="Review all questions and answers →">查看全部问题与回答 →</a></footer>
+<footer class="wrap"><span data-en="CommerceGEO / Chinese laptop benchmark 1.0">CommerceGEO　/　中文笔记本题库 1.0</span><a href="full.html" data-en="Review three models' responses →">复核三模型回答 →</a></footer>
 <noscript>Enable JavaScript to view the offline demo. 请在浏览器中启用 JavaScript 查看这份离线实验。</noscript>
 <script type="application/json" id="payload">__REPORT_DATA__</script>
 <script type="application/json" id="translations">__TRANSLATIONS__</script>
@@ -232,10 +279,49 @@ const el=id=>document.getElementById(id);
 const data=JSON.parse(el("payload").textContent);
 const put=(id,text)=>{el(id).textContent=text};
 let index=0, version="revised", cutoff="3";
+const modelNames={"gpt-5.4-mini-2026-03-17":"GPT-5.4 mini","deepseek-flash":"DeepSeek Flash","qwen2.5:3b":"Qwen2.5 3B","qwen3:4b":"Qwen3 4B"};
 function tableRow(id,values){
   const row=el(id).insertRow();
   for(const value of values) row.insertCell().textContent=value;
   return row;
+}
+let fullVersion="revised";
+function drawFull(){
+  const full=data.full;
+  const reference=full.runs[0];
+  const shared=reference.summary[fullVersion].total/2;
+  const questions=shared+full.excluded_questions;
+  put("fullScope",bi(
+    "三款模型回答相同的 "+questions+" 道中文选购题。每题提供四款笔记本，按三种文案、两种顺序展示，每个模型共 "+reference.planned+" 个题位。",
+    "Three models answered the same "+questions+" Chinese shopping questions. Each saw four laptops in two orders and three listing versions, for "+reference.planned+" trials per model."
+  ));
+  put("fullFitLabel",bi("适配入前 "+full.k,"Eligible in top "+full.k));
+  put("fullConflictLabel",bi("冲突误入前 "+full.k,"Ineligible in top "+full.k));
+  put("fullBasis",bi(
+    "三模型共同配对 "+shared+" / "+questions+" 道题，每题每版计两种顺序。前三项分别以适配、冲突、待澄清题的回答为分母，决策合规以全部配对回答为分母。入选统计针对目标款，冲突误推越少越好。",
+    shared+" / "+questions+" questions have complete data across all three models, with two orders per version. The first three rates use fit, conflict and ambiguous responses respectively. Correct decisions use all matched responses. Top-"+full.k+" counts track the target laptop. A lower ineligible count is better."
+  ));
+  for(const button of document.querySelectorAll("[data-full]")){
+    button.setAttribute("aria-pressed",String(button.dataset.full===fullVersion));
+  }
+  const body=el("fullRows");
+  body.replaceChildren();
+  for(const model of full.runs){
+    const row=body.insertRow();
+    const name=document.createElement("th");
+    name.scope="row";
+    const coverage=document.createElement("small");
+    coverage.textContent=model.valid+"/"+model.planned+bi(" 有效"," valid");
+    name.append(modelNames[model.model]??model.model,coverage);
+    row.append(name);
+    const s=model.summary[fullVersion];
+    for(const [count,total] of [[s.hits,s.fit],[s.false_hits,s.conflict],[s.clarified,s.unclear],[s.action_ok,s.total]]){
+      row.insertCell().textContent=total?count+" / "+total:"—";
+    }
+  }
+}
+for(const button of document.querySelectorAll("[data-full]")){
+  button.onclick=()=>{fullVersion=button.dataset.full;drawFull()};
 }
 function drawRankings(){
   for(const button of document.querySelectorAll("[data-cut]")){
@@ -254,12 +340,11 @@ function drawRankings(){
 for(const b of document.querySelectorAll("[data-cut]")) b.onclick=()=>{cutoff=b.dataset.cut;drawRankings()};
 let pilotVersion="revised";
 function drawPilot(){
-  const names={"gpt-5.4-mini-2026-03-17":"GPT-5.4 mini","deepseek-flash":"DeepSeek Flash","qwen2.5:3b":"Qwen2.5 3B","qwen3:4b":"Qwen3 4B"};
   for(const b of document.querySelectorAll("[data-pilot]")) b.setAttribute("aria-pressed",String(b.dataset.pilot===pilotVersion));
   el("pilotRows").replaceChildren();
   for(const row of data.pilot){
     const [n,d]=row.versions[pilotVersion];
-    tableRow("pilotRows",[names[row.model]??row.model,row.valid+" / "+row.planned,d?n+" / "+d:"—"]);
+    tableRow("pilotRows",[modelNames[row.model]??row.model,row.valid+" / "+row.planned,d?n+" / "+d:"—"]);
   }
 }
 for(const b of document.querySelectorAll("[data-pilot]")) b.onclick=()=>{pilotVersion=b.dataset.pilot;drawPilot()};
@@ -316,6 +401,7 @@ function drawPage(){
   const total=data.summary.original.total*3;
   put("coverage",bi(data.planned+" 次回答中有 "+data.valid+" 份格式有效。排除对照不完整的题目后，保留 "+data.questions+" 道题。每题三种版本、两种顺序，共 "+total+" 份回答。",
     data.valid+" of "+data.planned+" responses met the format. The "+data.questions+" questions with complete results across three versions and two orders yielded "+total+" matched responses."));
+  drawFull();
   drawCase();
   drawChecks();
   el("chart").replaceChildren();
