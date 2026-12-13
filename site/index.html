@@ -162,6 +162,7 @@ html:lang(en) .chart h3{min-height:3.2em}
       <h1><span data-en="How do three models">三个模型</span><br><em data-en="choose a laptop?">会怎样选电脑？</em></h1>
       <p class="lead" id="fullScope"></p>
       <div class="actions"><a class="primary" href="full.html" data-en="Explore the three-model report →">查看三模型完整对照 →</a><a href="#case-study" data-en="Inspect a Qwen decision ↓">复核一条 Qwen 推荐 ↓</a></div>
+      <p class="meta"><a href="https://github.com/nickfast2025/CommerceGEO/blob/main/docs/skill.md" id="skillGuide" data-en="Try the agent skill on your own shortlist ↗">用 Agent Skill 检查自己的清单 ↗</a></p>
     </div>
     <article class="card comparison-card" aria-labelledby="comparisonTitle">
       <h2 id="comparisonTitle" data-en="Compare shopping decisions">对照选购决策</h2>
@@ -392,6 +393,8 @@ function drawCase(){
 for(const b of document.querySelectorAll("[data-key]")) b.onclick=()=>{version=b.dataset.key;drawCase()};
 el("next").onclick=()=>{index=(index+1)%data.cases.length;version="revised";drawCase()};
 function drawPage(){
+  const guide=el("skillGuide");
+  guide.href=new URL(bi("skill.zh-CN.md","skill.md"),guide.href).href;
   document.title=bi("CommerceGEO · 中文 AI 导购评测","CommerceGEO · AI shopping benchmark");
   document.querySelector('meta[name="description"]').content=bi("CommerceGEO 中文 AI 导购评测。复核商品参数、推荐排名与消费者的选购决策。","Inspect shopping recommendations, catalog facts and decision errors in a controlled Chinese benchmark.");
   el("translationNote").hidden=!english;

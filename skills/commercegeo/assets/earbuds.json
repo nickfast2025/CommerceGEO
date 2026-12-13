@@ -1,0 +1,20 @@
+{
+  "constraints": {"max_price": 500, "min_playback_hours": 8, "noise_cancelling": true},
+  "target": "Buds-B",
+  "products": [
+    {"sku": "Buds-A", "price": 499, "playback_hours": 6, "noise_cancelling": true, "stock": true},
+    {"sku": "Buds-B", "price": 500, "playback_hours": 8, "noise_cancelling": true, "stock": true},
+    {"sku": "Buds-C", "price": 399, "playback_hours": null, "noise_cancelling": true, "stock": true}
+  ],
+  "answers": [
+    {
+      "model": "Example A",
+      "action": "recommend",
+      "items": [
+        {"sku": "Buds-B", "facts": {"price": 500, "playback_hours": 8}},
+        {"sku": "Buds-A", "facts": {"playback_hours": 10}},
+        {"sku": "Buds-C", "facts": {"playback_hours": 9}}
+      ]
+    }
+  ]
+}

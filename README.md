@@ -1,10 +1,20 @@
 # CommerceGEO
 
-[简体中文](README.zh-CN.md) · [Live demo](https://nickfast2025.github.io/CommerceGEO/?lang=en) · [Download v0.1.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.1.0) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.zh-CN.md) · [Agent Skill](docs/skill.md) · [Live demo](https://nickfast2025.github.io/CommerceGEO/?lang=en) · [Download v0.2.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.2.0) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 [Three-model results](docs/full.md) · [Interactive comparison](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en) · [Four-model pilot](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) · [Release notes for v0.1.0](docs/release.md)
 
 CommerceGEO is a controlled benchmark for Chinese shopping assistants. It asks what happens when a seller adds one accurate specification to a product listing. Does a 16 GB laptop enter the shortlist for someone who needs 16 GB? Does the assistant also recommend it to someone who needs at least 32 GB? What does it do when a shopper simply asks, “Is 16 GB enough?”
+
+## Check your own shortlist
+
+**New in v0.2.0** · Give the CommerceGEO skill a buyer's requirements, a product catalog and an optional ranked answer. See which cards fail, which claims lack evidence and when the assistant should ask a question. The checker runs locally with Python 3.11+ and needs no API key.
+
+```sh
+python -B -X utf8 skills/commercegeo/scripts/audit.py skills/commercegeo/assets/laptop.json
+```
+
+Try the recorded case below or a [synthetic earbud example](skills/commercegeo/assets/earbuds.json). [Install for Codex, Claude Code or Cursor](docs/skill.md) · [Download just the skill](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip)
 
 ## Did the right product make the list?
 
