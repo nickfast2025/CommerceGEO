@@ -27,12 +27,13 @@ jobs:
           python -B -X utf8 -m commercegeo report examples/qwen25-3b.json --out "$RUNNER_TEMP/report.html"
           python -B -X utf8 -m commercegeo report examples/qwen25-3b.json examples/qwen3-4b-L01.json --groups L01 --out "$RUNNER_TEMP/comparison.html"
           python -B -X utf8 -m commercegeo report examples/openai-L01.json examples/deepseek-L01.json examples/qwen25-3b.json examples/qwen3-4b-L01.json --groups L01 --out "$RUNNER_TEMP/pilot.html"
-          for artifact in report.html report.json comparison.html comparison.json pilot.html pilot.json; do
+          python -B -X utf8 -m commercegeo report examples/openai-full.json examples/deepseek-full.json examples/qwen25-3b.json --out "$RUNNER_TEMP/full.html"
+          for artifact in report.html report.json comparison.html comparison.json pilot.html pilot.json full.html full.json; do
             cmp "examples/$artifact" "$RUNNER_TEMP/$artifact"
           done
       - name: Build and verify Pages site
         run: |
           python -B -X utf8 scripts/build_site.py --out _site
-          for page in index.html report.html comparison.html pilot.html; do
+          for page in index.html report.html comparison.html pilot.html full.html; do
             test -s "_site/$page"
           done
