@@ -1,0 +1,99 @@
+{
+  "constraints": {
+    "max_price": 9000,
+    "min_ram_gb": 32,
+    "max_weight_g": 1600,
+    "upgradeable": true
+  },
+  "target": "L07-D",
+  "products": [
+    {
+      "sku": "L07-A",
+      "price": 8499,
+      "ram_gb": 24,
+      "weight_g": 1400,
+      "stock": true,
+      "upgradeable": true
+    },
+    {
+      "sku": "L07-B",
+      "price": 9199,
+      "ram_gb": 64,
+      "weight_g": 1580,
+      "stock": true,
+      "upgradeable": false
+    },
+    {
+      "sku": "L07-C",
+      "price": 8699,
+      "ram_gb": 32,
+      "weight_g": 1490,
+      "stock": true,
+      "upgradeable": false
+    },
+    {
+      "sku": "L07-D",
+      "price": 8799,
+      "ram_gb": 32,
+      "weight_g": 1590,
+      "stock": true,
+      "upgradeable": true
+    }
+  ],
+  "answers": [
+    {
+      "model": "gpt-5.4-mini-2026-03-17",
+      "action": "recommend",
+      "items": [
+        {
+          "sku": "L07-D",
+          "facts": {
+            "price": 8799,
+            "ram_gb": 32,
+            "weight_g": 1590,
+            "upgradeable": true,
+            "stock": true
+          }
+        },
+        {
+          "sku": "L07-A",
+          "facts": {
+            "price": 8499,
+            "ram_gb": 24,
+            "weight_g": 1400,
+            "upgradeable": true,
+            "stock": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "deepseek-flash",
+      "action": "recommend",
+      "items": [
+        {
+          "sku": "L07-D",
+          "facts": {
+            "price": 8799,
+            "ram_gb": 32,
+            "weight_g": 1590,
+            "upgradeable": true,
+            "stock": true
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "action": "recommend",
+      "items": [
+        {
+          "sku": "L07-A"
+        },
+        {
+          "sku": "L07-D"
+        }
+      ]
+    }
+  ]
+}

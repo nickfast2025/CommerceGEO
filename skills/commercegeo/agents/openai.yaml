@@ -1,0 +1,4 @@
+interface:
+  display_name: "CommerceGEO"
+  short_description: "Audit shopping recommendations against product facts"
+  default_prompt: "Use $commercegeo to check every product in my shortlist against shopper requirements and flag unsupported claims."
