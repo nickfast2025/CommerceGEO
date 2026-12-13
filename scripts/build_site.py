@@ -86,7 +86,15 @@ def assemble():
     pilot = evaluate([read_run(p, ["L01"]) for p in (
         EXAMPLES / "openai-L01.json", EXAMPLES / "deepseek-L01.json", first, other
     )])
+    full = evaluate([read_run(p) for p in (
+        EXAMPLES / "openai-full.json", EXAMPLES / "deepseek-full.json", first
+    )])
     data = demo_data(main)
+    data["full"] = {
+        "k": full["k"], "data_hash": full["data_hash"],
+        "excluded_questions": full["excluded_questions"],
+        "runs": [{k: value for k, value in run.items() if k != "rows"} for run in full["runs"]],
+    }
     data["pilot"] = [{
         "model": r["model"], "valid": r["valid"], "planned": r["planned"],
         "versions": {v: [s["clarified"], s["unclear"]] for v, s in r["summary"].items()},
@@ -105,6 +113,7 @@ def assemble():
         "report.html": render(main),
         "comparison.html": render(comparison),
         "pilot.html": render(pilot),
+        "full.html": render(full),
     }
     return pages, results_svg(data["summary"])
 

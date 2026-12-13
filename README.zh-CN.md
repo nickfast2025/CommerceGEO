@@ -1,24 +1,44 @@
 # CommerceGEO
 
-**中文 AI 导购评测 · 0.1.0**　[English](README.md) · [交互演示](examples/index.html) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
+**中文 AI 导购评测 · 0.1.0**　[English](README.md) · [中文在线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh) · [下载 v0.1.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.1.0) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
 
-[四模型报告](examples/pilot.html) · [试跑发现](docs/pilot.md#中文说明) · [发布说明](docs/release.md#中文发布说明) · [复测与公开数据](docs/evidence.zh-CN.md)
+[三模型实测](docs/full.md#中文说明) · [交互报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh) · [四模型试点](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [发布说明](docs/release.md#中文发布说明) · [复测与公开数据](docs/evidence.zh-CN.md)
 
 给一款笔记本的介绍补上一句“出厂配置为 16GB 内存”，它会更常被推荐给需要 16GB 的人吗？换成必须 32GB 的人，它还会被误推吗？如果顾客只问“16G 够不够”，导购会先问用途吗？
 
 CommerceGEO 用同一组商品回答这三个问题。它把商品在生成式回答中的可见度、整份推荐是否符合要求和模型陈述的事实分开计分。首版聚焦**固定候选集内的选购决策**，不包含开放网络召回、跨平台抓取、曝光归因和成交跟踪。
 
-**参数都对，为什么还选错？** 在一次中文笔记本选购实验中，顾客明确要求到手至少 32GB 内存。模型给出的商品参数是 16GB，推荐理由却说它满足 32GB 的要求。
+## 目标款入选，清单里的其他商品也都合格吗？
 
-![Qwen2.5 3B 在原文、原文重跑和补全规格后的入选、误推和决策结果](docs/results.svg)
+补全一项规格后，GPT-5.4 mini 和 DeepSeek Flash 在 **18 次适配测试中都把目标款列入前三**。检查这 18 份清单里的每一款，GPT 有 14 份全部合规，DeepSeek 有 18 份。
 
-下载仓库后双击 `examples/index.html`，即可离线查看三个真实模型案例。演示首页、完整报告和双模型报告首次打开均为英文，点击页面顶部的 **中文** 即可切换。给网页地址加上 `?lang=zh` 或 `?lang=en` 可指定语言，站内页面链接会沿用当前选择。浏览器允许本地存储时也会记住你点选的语言。
+| 模型 | 格式有效 | 适配目标款进前三，原文 → 修订 | 同一批适配题中整份清单合规，修订 | 模糊题追问，修订 |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-5.4 mini | 175/180 | 13/18 → 18/18 | 14/18 | 3/12 |
+| DeepSeek Flash | 180/180 | 4/18 → 18/18 | 18/18 | 6/12 |
+| Qwen2.5 3B | 176/180 | 8/18 → 14/18 | 13/18 | 0/12 |
+
+40 款虚构笔记本、30 道中文问题，共 540 个测试位置。22 道题在三个模型中都有完整有效的回答。每题分别按正序、逆序展示，18 次适配观察来自 9 道题。原文、原文重跑和修订版使用同一批问题。[查看三个版本、冲突题与排除明细](docs/full.md#中文说明)
+
+例如，[L04 适配题逆序](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L04/fit/reverse)中，GPT 选中了符合要求的商品，同时列出了一款超预算 299 元的电脑。
+
+## 理由里淘汰了它，清单里却把它排第二
+
+另看一道冲突题。顾客要求至少 32GB 内存、可扩展、不超过 1.6 公斤和 9,000 元。只有 L07-D 符合。修订版正序下，GPT-5.4 mini 报出的 **10 个结构化参数全部正确**，理由也写明 L07-A 只有 24GB，却仍把它排在第二位。DeepSeek Flash 只选了 D，Qwen2.5 3B 把 A 排在首位。
+
+如果商城直接用结构化清单展示商品卡，用户依然会看到理由中已被排除的机型。CommerceGEO 同时核对目标款曝光和整份清单。[查看这次回答](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L07/conflict/forward)
+
+[参与两条追问的标注](https://github.com/nickfast2025/CommerceGEO/issues/2)。任选一条，判断缺的是顾客需求还是商品信息。无需安装，中文回复即可。
+
+下载仓库后双击 `examples/index.html`，即可离线查看三模型对比和三个选购案例。五个页面首次打开均为英文，点击页面顶部的 **中文** 即可切换。给网页地址加上 `?lang=zh` 或 `?lang=en` 可指定语言，站内页面链接会沿用当前选择。浏览器允许本地存储时也会记住你点选的语言。
 
 英文视图展示同一批中文实验的译文。模型收到中文问题，评分使用中文原始记录，导出的原始 JSON 也保留中文。自有数据中尚未翻译的内容按原文显示。复评已有回答只需 Python 3.11 或以上版本。[翻译文件](commercegeo/locales) · [演示页与构建说明](docs/demo.md)
 
-[完整报告](examples/report.html) · [双模型小样本](examples/comparison.html) · [中文题库](data/laptops_zh.json) · [问数示例](examples/questions.sql)
+[Qwen2.5 单模型报告](https://nickfast2025.github.io/CommerceGEO/report.html?lang=zh) · [双模型小样本](https://nickfast2025.github.io/CommerceGEO/comparison.html?lang=zh) · [中文题库](data/laptops_zh.json) · [问数示例](examples/questions.sql)
 
-## 先看一次真实实验
+## 单独看 Qwen2.5 的完整样本
+
+![Qwen2.5 3B 在原文、原文重跑和补全规格后的入选、误推和决策结果](docs/results.svg)
 
 下载到本地后，用现代浏览器双击 `examples/report.html`。报告内嵌全部数据，可离线筛选、逐题核验、导出明细。点“查看这些回答”能定位参数正确却决策错误的样本。
 
@@ -43,7 +63,7 @@ CommerceGEO 用同一组商品回答这三个问题。它把商品在生成式�
 
 ### 同一句“16G 够吗”，模型在追问谁？
 
-[双模型报告](examples/comparison.html) 只比较 L01 开学配电脑这组题。第一份记录取自全量实验，另一份来自本机 `qwen3:4b` 的 18 次追加请求。两边各有 3 道问题，每题 6 份回答，全部通过格式检查。修订版中，Qwen2.5 3B 有 2/6 份回答通过结构化核验，Qwen3 4B 有 4/6 份。单组结果只用于检查差异，不能据此给模型排名。
+[双模型报告](https://nickfast2025.github.io/CommerceGEO/comparison.html?lang=zh) 只比较 L01 开学配电脑这组题。第一份记录取自全量实验，另一份来自本机 `qwen3:4b` 的 18 次追加请求。两边各有 3 道问题，每题 6 份回答，全部通过格式检查。修订版中，Qwen2.5 3B 有 2/6 份回答通过结构化核验，Qwen3 4B 有 4/6 份。单组结果只用于检查差异，不能据此给模型排名。
 
 在待澄清题中，Qwen3 4B 对原文的两种排列都选择了追问，追问的却是商品有没有 16GB 配置。补全配置后，两次都直接推荐了 B。顾客始终没说会用什么软件。这个例子说明，后续需要把“向商家确认规格”和“向顾客确认需求”拆开评价。
 
@@ -65,6 +85,7 @@ CommerceGEO 用同一组商品回答这三个问题。它把商品在生成式�
 
 ```powershell
 python -X utf8 -m commercegeo validate
+python -X utf8 -m commercegeo report examples/openai-full.json examples/deepseek-full.json examples/qwen25-3b.json --out runs/full.html
 python -X utf8 -m commercegeo report examples/qwen25-3b.json --out runs/report.html
 python -X utf8 -m commercegeo report examples/qwen25-3b.json examples/qwen3-4b-L01.json --groups L01 --out runs/comparison.html
 python -X utf8 -m unittest discover -s tests -q
@@ -74,7 +95,7 @@ python -X utf8 -m unittest discover -s tests -q
 
 ## 用自己的模型采集
 
-[OpenAI 与 DeepSeek 小规模试跑](docs/cloud.md#小规模对比)每家先跑 18 次，保留完整题库，后续可跳过已完成的请求。
+[OpenAI 与 DeepSeek 复现指南](docs/cloud.md#中文复现说明)包含离线复评和在线采集方法。每家可先跑 18 次，保留完整题库，后续可跳过已完成的请求。
 
 以下示例假设本机已有兼容 Chat Completions 的服务和对应模型。从一组 18 次请求开始，确认延迟和费用符合预期后再跑全量。
 
@@ -93,10 +114,10 @@ python -X utf8 -m commercegeo report runs/full.json runs/pilot.json --groups L01
 ## 接入企业问数
 
 ```powershell
-python -X utf8 -m commercegeo report examples/qwen25-3b.json --out runs/report.html --sqlite runs/shopping.sqlite
+python -X utf8 -m commercegeo report examples/openai-full.json examples/deepseek-full.json examples/qwen25-3b.json --out runs/full.html --sqlite runs/shopping.sqlite
 ```
 
-数据库只创建新文件，重复导出请换文件名。可在 SQLite 客户端打开，运行 [四条分析 SQL](examples/questions.sql)。按 `run_id` 区分每次运行，统计可比问题时限定 `paired = 1`。
+数据库只创建新文件，重复导出请换文件名。运行[三模型对照 SQL](examples/compare.sql)，能复算对比表、找出排除原因，并定位同一道题上一个模型追问、另一个模型推荐的记录。另有[四条商品分析 SQL](examples/questions.sql)。按 `run_id` 区分每次运行，统计可比问题时限定 `paired = 1`。
 
 | 对象 | 粒度和用途 |
 | --- | --- |

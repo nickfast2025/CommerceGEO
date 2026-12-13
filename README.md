@@ -1,10 +1,30 @@
 # CommerceGEO
 
-[简体中文](README.zh-CN.md) · [Bilingual demo](examples/index.html) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+[简体中文](README.zh-CN.md) · [Live demo](https://nickfast2025.github.io/CommerceGEO/?lang=en) · [Download v0.1.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.1.0) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-[Four-model pilot](examples/pilot.html) · [Pilot findings](docs/pilot.md) · [Release notes for v0.1.0](docs/release.md)
+[Three-model results](docs/full.md) · [Interactive comparison](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en) · [Four-model pilot](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) · [Release notes for v0.1.0](docs/release.md)
 
 CommerceGEO is a controlled benchmark for Chinese shopping assistants. It asks what happens when a seller adds one accurate specification to a product listing. Does a 16 GB laptop enter the shortlist for someone who needs 16 GB? Does the assistant also recommend it to someone who needs at least 32 GB? What does it do when a shopper simply asks, “Is 16 GB enough?”
+
+## Did the right product make the list?
+
+**GPT-5.4 mini and DeepSeek Flash both placed the eligible target in the top three in 18 of 18 trials after the edit.** When we checked every item in those same lists, GPT returned 14 compliant lists and DeepSeek returned 18. That distinction matters when a store uses the whole list to display product cards.
+
+| Model | Valid format | Eligible target in top three, original → revised | Entire revised list compliant on those trials | Follow-up on ambiguous questions, revised |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-5.4 mini | 175/180 | 13/18 → 18/18 | 14/18 | 3/12 |
+| DeepSeek Flash | 180/180 | 4/18 → 18/18 | 18/18 | 6/12 |
+| Qwen2.5 3B | 176/180 | 8/18 → 14/18 | 13/18 | 0/12 |
+
+Thirty questions across 40 fictional laptops produced **540 test slots**. All models had complete, valid responses on 22 questions. Each question appears in two orders, so 18 fit observations represent nine questions. The same questions are used for the unchanged rerun and the edit. [See all three versions, conflict cases and exclusions](docs/full.md)
+
+One of those four lists included a laptop that cost CNY 299 more than the shopper's limit. [Inspect L04 in reverse order](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L04/fit/reverse)
+
+## The explanation rejected the laptop. The shortlist still included it.
+
+In a separate conflict case, a buyer needed at least 32 GB of upgradeable RAM, a weight of at most 1.6 kg and a price of at most CNY 9,000. Only L07-D qualified. In the revised, forward-order trial, GPT-5.4 mini correctly reported **all ten structured facts** and explained that L07-A had only 24 GB. It still put A second. DeepSeek Flash returned D alone. Qwen2.5 3B put A first.
+
+[Inspect the recorded trial](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L07/conflict/forward) · [Reproduce the comparison in SQL](examples/compare.sql)
 
 ## What happens when the shopper leaves out their major?
 
@@ -12,21 +32,23 @@ In a pilot with two local models and two cloud APIs, a student asked whether 16 
 
 Each model had 18 trials on three questions. Two GPT replies requested a recommendation with an empty list, excluding one question from all four runs. The pilot supports case review only. [Read the four-model results](docs/pilot.md) · [Replay offline or run your own experiment](docs/cloud.md)
 
+[Help label two follow-ups on GitHub](https://github.com/nickfast2025/CommerceGEO/issues/2). Pick one answer and tell us who can resolve the uncertainty, the buyer or the seller. No installation required.
+
 ## Reproduce the results
 
 From the repository root, run these commands with Python 3.11 or later. Scoring the bundled responses uses only the standard library and works offline.
 
 ```sh
 python -X utf8 -m commercegeo validate
-python -X utf8 -m commercegeo report examples/qwen25-3b.json --out runs/report.html
+python -X utf8 -m commercegeo report examples/openai-full.json examples/deepseek-full.json examples/qwen25-3b.json --out runs/full.html
 python -X utf8 -m unittest discover -s tests -q
 ```
 
-After downloading the repository, open `examples/index.html` for three worked cases. The walkthrough, the full report and the two-model comparison open in English on the first visit. Choose **中文** at the top to read a page in Chinese, even offline. Append `?lang=en` or `?lang=zh` to a page URL to open it in that language. Links between pages carry your choice, and the browser remembers the language you select when local storage is available. [Full report](examples/report.html) · [Two-model comparison](examples/comparison.html)
+After downloading the repository, open `examples/index.html` in a browser. All five pages open in English on the first visit. Choose **中文** at the top to read a page in Chinese, even offline. Append `?lang=en` or `?lang=zh` to a page URL to open it in that language. Links between pages carry your choice, and the browser remembers the language you select when local storage is available. [Qwen2.5 report](https://nickfast2025.github.io/CommerceGEO/report.html?lang=en) · [Two-model comparison](https://nickfast2025.github.io/CommerceGEO/comparison.html?lang=en)
 
-The English view translates the same Chinese experiment. The model receives Chinese questions, the scorer uses the original Chinese records, and the raw JSON export preserves the Chinese text. Custom content without a translation appears in its original language. [Translation files](commercegeo/locales) · [Summary JSON](examples/report.json) · [Recorded responses](examples/qwen25-3b.json)
+The English view translates the same Chinese experiment. The model receives Chinese questions, the scorer uses the original Chinese records, and the raw JSON export preserves the Chinese text. Custom content without a translation appears in its original language. [Translations](commercegeo/locales) · [Summary JSON](examples/full.json) · [GPT responses](examples/openai-full.json) · [DeepSeek responses](examples/deepseek-full.json) · [Qwen responses](examples/qwen25-3b.json)
 
-## What one model did
+## What Qwen2.5 did on its own complete sample
 
 We ran Qwen2.5 3B locally through Ollama. Of 180 responses, 176 met the output format. Dropping each question with an incomplete set of comparisons left 26 questions, each tested with two candidate orders and three listing versions.
 
@@ -61,7 +83,7 @@ These measurements apply to selection within four supplied candidates. Open-web 
 
 ## Try another model
 
-The [OpenAI and DeepSeek pilot guide](docs/cloud.md) runs 18 requests per provider and shows how to resume on the remaining groups without repeating the pilot.
+The [OpenAI and DeepSeek guide](docs/cloud.md) covers offline comparison, an 18-request pilot per provider and how to continue with the other nine groups.
 
 With Ollama serving the named model locally, a pilot on group L01 takes 18 requests.
 
@@ -70,9 +92,9 @@ python -X utf8 -m commercegeo run --model qwen3:4b --base-url http://127.0.0.1:1
 python -X utf8 -m commercegeo report examples/qwen25-3b.json runs/pilot.json --groups L01 --out runs/comparison.html
 ```
 
-The seed controls request order. The server chooses decoding defaults, so fresh samples can differ. For a remote Chat Completions endpoint, supply an HTTPS URL and set `COMMERCEGEO_API_KEY`. To reproduce the bundled two-model comparison offline, substitute `examples/qwen3-4b-L01.json` for `runs/pilot.json` in the report command. The comparison covers one product group. [Recorded comparison](examples/comparison.html)
+The seed controls request order. The server chooses decoding defaults, so fresh samples can differ. For a remote Chat Completions endpoint, supply an HTTPS URL and set `COMMERCEGEO_API_KEY`. To reproduce the bundled two-model comparison offline, substitute `examples/qwen3-4b-L01.json` for `runs/pilot.json` in the report command. The comparison covers one product group. [Recorded comparison](https://nickfast2025.github.io/CommerceGEO/comparison.html?lang=en)
 
-For SQL analysis, add `--sqlite runs/shopping.sqlite` to a report command and choose a fresh database path for each export. The example queries count decisions at the response level and trace individual recommendations back to their catalog rows. [Example queries](examples/questions.sql)
+For SQL analysis, add `--sqlite runs/shopping.sqlite` to the three-model report command and choose a fresh database path for each export. [Compare model decisions](examples/compare.sql) reproduces the summary, identifies exclusions and shows where one model asks a follow-up while another recommends a product. [Trace individual recommendations](examples/questions.sql) to their catalog rows.
 
 ## Related work and contributions
 
