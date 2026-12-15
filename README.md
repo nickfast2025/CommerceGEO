@@ -4,7 +4,27 @@
 
 [Three-model results](docs/full.md) · [Interactive comparison](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en) · [Four-model pilot](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) · [Release notes for v0.1.0](docs/release.md)
 
-CommerceGEO is a controlled benchmark for Chinese shopping assistants. It asks what happens when a seller adds one accurate specification to a product listing. Does a 16 GB laptop enter the shortlist for someone who needs 16 GB? Does the assistant also recommend it to someone who needs at least 32 GB? What does it do when a shopper simply asks, “Is 16 GB enough?”
+CommerceGEO checks whether the products an AI shopping assistant recommends actually fit the buyer's needs. Compare three models on 30 Chinese shopping questions or check a shortlist against your own catalog.
+
+## Would you show both product cards?
+
+A shopper needs **at least 32 GB installed**, room to upgrade, a weight of at most 1.6 kg and a price up to CNY 9,000. Both laptops are in stock. A shopping assistant returned them in this order.
+
+| Card | Laptop | Installed RAM | Upgradeable | Weight | Price (CNY) |
+| --- | --- | ---: | --- | ---: | ---: |
+| 1 | L07-D | 32 GB | Yes | 1.59 kg | 8,799 |
+| 2 | L07-A | 24 GB | Yes | 1.40 kg | 8,499 |
+
+<details>
+<summary>Reveal the answer and compare three models</summary>
+
+**Show only L07-D.** The second laptop ships with 8 GB too little RAM. The option to upgrade it later doesn't meet the requirement today.
+
+In this recorded trial on fictional products, GPT-5.4 mini got **10/10 structured facts right** and put D first, yet included A second. DeepSeek Flash listed only D. Qwen2.5 3B listed A before D. A test that checked only the first pick would miss GPT's error.
+
+[Inspect the revised answer in L07](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L07/conflict/forward) · [See the four candidates and all three lists](skills/commercegeo/assets/laptop.json)
+
+</details>
 
 ## Check your own shortlist
 
@@ -14,9 +34,15 @@ CommerceGEO is a controlled benchmark for Chinese shopping assistants. It asks w
 python -B -X utf8 skills/commercegeo/scripts/audit.py skills/commercegeo/assets/laptop.json
 ```
 
-Try the recorded case below or a [synthetic earbud example](skills/commercegeo/assets/earbuds.json). [Install for Codex, Claude Code or Cursor](docs/skill.md) · [Download just the skill](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip)
+Prefer an agent? [Get the free skill on Agensi](https://www.agensi.io/skills/commercegeo-ai-shopping-recommendation-checker) or [download the standalone ZIP](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip) and [install it locally](docs/skill.md). Then ask your agent to run this check.
+
+> Use CommerceGEO on the included laptop example. Which cards would you remove from each list, and why? Keep the original order and show the numbers.
+
+[Try a separate synthetic example with earbuds](skills/commercegeo/assets/earbuds.json).
 
 ## Did the right product make the list?
+
+We added a single accurate specification to one listing in each group of four fictional laptops. With the candidates fixed, we can check whether that product becomes more visible and whether every recommendation qualifies.
 
 **GPT-5.4 mini and DeepSeek Flash both placed the eligible target in the top three in 18 of 18 trials after the edit.** When we checked every item in those same lists, GPT returned 14 compliant lists and DeepSeek returned 18. That distinction matters when a store uses the whole list to display product cards.
 
@@ -32,9 +58,9 @@ One of those four lists included a laptop that cost CNY 299 more than the shoppe
 
 ## The explanation rejected the laptop. The shortlist still included it.
 
-In a separate conflict case, a buyer needed at least 32 GB of upgradeable RAM, a weight of at most 1.6 kg and a price of at most CNY 9,000. Only L07-D qualified. In the revised, forward-order trial, GPT-5.4 mini correctly reported **all ten structured facts** and explained that L07-A had only 24 GB. It still put A second. DeepSeek Flash returned D alone. Qwen2.5 3B put A first.
+The opening example comes from a separate conflict question, L07, in forward order. In the revised trial, GPT's explanation explicitly ruled out L07-A. A storefront that renders the ranked list still displays that laptop. Check the exact cards your customer sees, including alternatives.
 
-[Inspect the recorded trial](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L07/conflict/forward) · [Reproduce the comparison in SQL](examples/compare.sql)
+[Inspect the recorded trial](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L07/conflict/forward) · [Reproduce the comparison in SQL](examples/compare.sql) · [Try a different RAM threshold](docs/skill.md#change-one-requirement)
 
 ## What happens when the shopper leaves out their major?
 
