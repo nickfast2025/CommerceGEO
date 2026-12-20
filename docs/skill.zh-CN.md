@@ -1,5 +1,7 @@
 # CommerceGEO 导购检查技能 · v0.2.0
 
+使用最新源码时，可查看[商家检查台预览版](merchant.md)，了解 Excel 导入、按 SKU 补资料和详情页核对。下文介绍已发布的 v0.2.0。
+
 [English](skill.md) · [下载独立 ZIP](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip) · [技能源码](../skills/commercegeo/SKILL.md) · [评测项目](../README.zh-CN.md)
 
 导购明明知道一台电脑的内存不够，仍然把它排在第二位。把顾客的硬条件、商品规格和实际推荐顺序交给 CommerceGEO，可以查出哪些商品要撤下、哪些说法要改、哪些规格得找商家核实。

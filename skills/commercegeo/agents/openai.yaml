@@ -1,4 +1,4 @@
 interface:
   display_name: "CommerceGEO"
-  short_description: "Audit shopping recommendations against product facts"
-  default_prompt: "Use $commercegeo to check every product in my shortlist against shopper requirements and flag unsupported claims."
+  short_description: "Check shopping claims, SKU links and prices · 导购核验与优化"
+  default_prompt: "Use $commercegeo to check my catalog and any AI shortlist against the buyer's needs. Flag mixed variants and landing price errors, then prioritize fixes using only the supplied evidence."

@@ -1,5 +1,7 @@
 # CommerceGEO Agent Skill · v0.2.0
 
+The [merchant workbench preview](merchant.md#english) in the source tree adds Excel intake, SKU-specific suggestions and landing checks. This page documents the published v0.2.0 release.
+
 [简体中文](skill.zh-CN.md) · [Download the standalone ZIP](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip) · [Source](../skills/commercegeo/SKILL.md) · [Benchmark](../README.md)
 
 A laptop can appear second even when the answer correctly states that it has too little RAM. Give CommerceGEO a catalog, a buyer's requirements and an ordered answer. It checks which cards to keep, which claims to correct and which facts the seller still needs to confirm.

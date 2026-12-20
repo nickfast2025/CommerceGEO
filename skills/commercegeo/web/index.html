@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommerceGEO · 导购推荐检查</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="/mark.svg" alt="">Commerce<span>GEO</span></div>
+  <div class="spacer"></div><span class="local"><i></i>仅在本机处理</span>
+  <button class="plain help" id="help"><b data-icon="help"></b>填写说明</button>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>检查 AI 导购推荐</h1><p>对照买家需求和商品资料，找出误推的规格、跳错的链接和缺失的参数。</p></div>
+    <div class="controls">
+      <a class="btn" href="/template.xlsx" download><b data-icon="download"></b>下载模板</a>
+      <button class="btn" id="import"><b data-icon="upload"></b>导入 Excel</button>
+      <input id="file" type="file" accept=".xlsx,.csv,.tsv,.json" hidden>
+    </div>
+  </div>
+  <section class="grid">
+    <div class="panel inputs">
+      <div class="panel-head">
+        <h2><b data-icon="edit"></b>检查资料</h2>
+        <select id="example" aria-label="选择示例">
+          <option value="custom">自定义资料</option><option value="rice" selected>电饭煲示例</option>
+          <option value="variants">同款多规格示例</option><option value="earbuds">耳机示例</option>
+          <option value="laptop">笔记本实测</option>
+        </select>
+        <button class="plain muted" id="clear">清空</button>
+      </div>
+      <form id="form" autocomplete="off">
+        <div class="row"><label for="requirements">买家需求</label><label class="toggle"><input type="checkbox" id="unclear">需要追问买家</label></div>
+        <textarea id="requirements" rows="1" placeholder="例如 300 元以内，两个人吃饭用"></textarea>
+        <div class="row"><label for="products">商品目录</label><span>每款 SKU 一行</span></div>
+        <textarea id="products" required rows="4" spellcheck="false" placeholder="粘贴商品资料或 Excel 表格&#10;A，价格 208 元，有货，适用 1-2 人&#10;B，价格 239 元，有货"></textarea>
+        <div class="row"><label for="answers">AI 回答 <small>选填</small></label><span>按推荐顺序粘贴</span></div>
+        <textarea id="answers" rows="3" spellcheck="false" placeholder="推荐 A，价格 208 元，落地 SKU B，落地价 239 元&#10;留空则只检查商品目录"></textarea>
+        <details id="extra"><summary>追踪指定 SKU 的排名</summary>
+          <input id="target" aria-label="追踪指定 SKU" placeholder="输入目录中的 SKU，例如 RC-12">
+        </details>
+        <p id="error" role="alert" hidden></p>
+        <button class="btn primary" type="submit" id="check"><b data-icon="scan"></b><span>检查推荐</span><kbd>Ctrl ↵</kbd></button>
+      </form>
+    </div>
+    <div class="panel results" id="results" aria-label="检查结果">
+      <div class="panel-head"><h2><b data-icon="report"></b>检查结果</h2>
+        <button class="plain" id="export" disabled><b data-icon="download"></b>导出报告</button>
+      </div>
+      <div id="empty" role="status">正在准备示例…</div>
+      <div id="content" hidden>
+        <div id="verdict" role="status"></div>
+        <div id="warnings" hidden></div>
+        <div id="stats"></div>
+        <nav id="tabs" aria-label="查看检查明细">
+          <button data-tab="tips">优化建议</button>
+          <button data-tab="cards">SKU 核对</button>
+          <button data-tab="catalog">商品目录</button>
+        </nav>
+        <div id="detail"></div>
+        <details id="raw"><summary>查看识别的条件和原始数据</summary><pre></pre></details>
+      </div>
+    </div>
+  </section>
+  <footer><span><b data-icon="lock"></b>资料只在本机检查，刷新后不会保留。</span><span>CommerceGEO · 本地预览版</span></footer>
+</main>
+<dialog id="guide">
+  <div class="panel-head"><h2>怎样填写检查资料</h2><button id="close" class="plain" aria-label="关闭"><b data-icon="close"></b></button></div>
+  <div class="inside">
+    <h3>1　先写买家明确提出的条件</h3>
+    <p>例如“预算不超过 9000 元，内存至少 32GB，重量不超过 1.6kg”。需求不清楚时勾选“需要追问买家”。留空只核对库存。</p>
+    <h3>2　提供可核实的商品目录</h3>
+    <p>每行开头写一个唯一 SKU，再写价格、库存和规格。未知项留空。适用人数需有商家确认的区间，不能从升数或广告文案推定。整份资料用同一币种和时间点。</p>
+    <pre>RC-12，价格 208 元，有货，适用 1-2 人
+RC-30，价格 269 元，有货，适用 2-4 人</pre>
+    <h3>3　粘贴 AI 给出的推荐卡</h3>
+    <p>每行一张，保留原始顺序与重复项。点开后记录默认选中的 SKU 和实际价格，未观察就省略。工具不会自动打开商品链接。</p>
+    <pre>推荐 RC-12，价格 208 元，落地 SKU RC-30，落地价 269 元</pre>
+    <h3>表格与复杂回答</h3>
+    <p>可以直接粘贴带表头的 Excel 区域，或导入 .xlsx、UTF-8 CSV / TSV 目录和完整 JSON 案例。文件上限 5 MB。表格内请粘贴数值，保留 SKU 的前导零时将单元格设为文本。</p>
+    <p>本地按规则识别常用表达。复杂说法请按示例分行，或使用结构化 JSON。检查后请展开识别结果，确认条件、单位与原文一致。</p>
+    <a class="btn" href="/template.xlsx" download><b data-icon="download"></b>下载 Excel 模板</a>
+  </div>
+</dialog>
+<div id="drop" hidden>松开文件即可导入</div>
+</body></html>

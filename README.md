@@ -6,6 +6,12 @@
 
 CommerceGEO is a controlled benchmark for Chinese shopping assistants. It asks what happens when a seller adds one accurate specification to a product listing. Does a 16 GB laptop enter the shortlist for someone who needs 16 GB? Does the assistant also recommend it to someone who needs at least 32 GB? What does it do when a shopper simply asks, “Is 16 GB enough?”
 
+## Merchant workbench · local preview
+
+Paste a buyer request, a catalog and optional ranked cards, or import an Excel workbook. Inspect missing evidence, mixed variants and differences between the recommended SKU and the selected option or price you recorded after following its link. The checker runs locally and makes no store requests. The web interface is in Chinese. The CLI also prints reports in English.
+
+Run `python -B -X utf8 skills/commercegeo/scripts/workbench.py --open` with Python 3.11+ or double-click [Start-CommerceGEO.cmd](skills/commercegeo/Start-CommerceGEO.cmd) on Windows. See the [guide](docs/merchant.md#english) for a two-step retest. The published v0.2.0 download predates this preview.
+
 ## Check your own shortlist
 
 **New in v0.2.0** · Give the CommerceGEO skill a buyer's requirements, a product catalog and an optional ranked answer. See which cards fail, which claims lack evidence and when the assistant should ask a question. The checker runs locally with Python 3.11+ and needs no API key.

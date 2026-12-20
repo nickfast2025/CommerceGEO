@@ -1,0 +1,283 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const paths = {
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  upload:'M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2.2c-1 .8-2 1-2 2.5m0 3.3h.01',
+  edit:'M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M17 3l4 4M10 18l-4 1 1-4L18 4a2 2 0 1 1 3 3Z',
+  report:'M5 3h10l4 4v14H5ZM14 3v5h5M8 17v-3m4 3v-6m4 6v-4',
+  lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',
+  scan:'M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4m4-4 3 3 7-7',
+  close:'M6 6l12 12M6 18 18 6',
+  warn:'M11 4 2 19q-.5 1 1 1h18q1.5 0 1-1L13 4q-1-2-2 0ZM12 9v4m0 3.5h.01',
+  ok:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM7.5 12l3 3L17 9',
+  link:'m10 14 4-4m-5 0 4-4a4.2 4.2 0 0 1 6 6l-3 3M15 14l-4 4a4.2 4.2 0 1 1-6-6l3-3',
+  box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M8 4l9 5',
+};
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  const path = document.createElementNS(svg.namespaceURI,'path');
+  path.setAttribute('d',paths[name]);
+  svg.append(path);
+  return svg;
+}
+document.querySelectorAll('[data-icon]').forEach(b => b.replaceWith(icon(b.dataset.icon)));
+function node(tag,cls,...parts) {
+  const n = document.createElement(tag);
+  n.className = cls;
+  n.append(...parts);
+  return n;
+}
+const statusText = new Map(Object.entries({
+  pass:'已检查项通过', block:'需要修正', review:'需要核实', catalog:'仅检查目录',
+  eligible:'符合条件', excluded:'不符合', unverified:'待核实', unknown_sku:'目录外商品',
+  duplicate:'重复推荐', recommend:'可推荐', clarify:'先追问买家', verify:'先核实资料',
+  no_match:'当前目录无匹配', match:'一致', mismatch:'不一致', not_checked:'未提供'
+}));
+const names = new Map(Object.entries({
+  price:'价格', stock:'有货', ram_gb:'内存 (GB)',weight_g:'重量 (g)',upgradeable:'内存可扩展',
+  noise_cancelling:'主动降噪',playback_hours:'单次续航 (小时)', min_people:'最少人数',max_people:'最多人数',
+  max_price:'价格上限', min_ram_gb:'最低内存 (GB)', max_weight_g:'最大重量 (g)',
+  min_playback_hours:'最低续航 (小时)',people:'用餐人数'
+}));
+const titles = new Map(Object.entries({
+  missing_required:'补齐商品资料',constraint_failure:'排除不合格的规格',unknown_sku:'核对商品编号',
+  duplicate:'删除重复推荐',clarify:'确认买家需求',mixed_variants:'分开不同配置',other_variant:'纠正规格对应关系',
+  incorrect_claim:'修正推荐参数',unverified_claim:'核实推荐说法',wrong_landing:'修正默认选中的规格',
+  price_mismatch:'核对详情页价格',unverified_price:'补充价格依据',action:'调整回答方式'
+}));
+const nameOf = k => names.get(k) || k;
+const display = x => x == null ? '未知' : x === true ? '是' : x === false ? '否' :
+  typeof x === 'object' ? JSON.stringify(x) : String(x);
+const state = k => statusText.get(k) || k;
+const badge = (k, text=state(k)) => node('span','badge '+k,text);
+const trace = (obj) => Object.entries(obj).map(([k,v])=>nameOf(k)+' '+display(v)).join(' · ');
+const fields = ['requirements','products','answers','target'];
+const sample = {
+  requirements:'300元以内，两个人吃饭用',
+  products:'RC-12，价格 208 元，有货，适用 1-2 人\nRC-30，价格 269 元，有货，适用 2-4 人\nRC-20，价格 239 元，有货',
+  answers:'推荐 RC-12，价格 208 元，落地 SKU RC-30，落地价 269 元\n推荐 RC-20，价格 239 元，落地 SKU RC-20，落地价 239 元'
+};
+let current, revision = 0, active = 'tips', dirty = false, sampleKey = 'rice';
+function value() {
+  return {...Object.fromEntries(fields.map(k=>[k,$(k).value])), unclear:$('unclear').checked};
+}
+function update(data,key) {
+  for (const k of fields) $(k).value = data[k] || '';
+  $('unclear').checked = Boolean(data.unclear);
+  $('extra').open = !!data.target;
+  sampleKey = $('example').value = key;
+  dirty = key === 'custom';
+  active = 'tips';
+  reset('请确认资料后点击“检查推荐”。');
+}
+function reset(msg) {
+  revision++;
+  current = null;
+  $('content').hidden = true;
+  $('export').disabled = true;
+  $('empty').hidden = false;
+  $('empty').replaceChildren(icon('scan'),node('p','',msg));
+  $('error').hidden = true;
+  $('check').disabled = false;
+}
+function fail(error) {
+  reset('修改左侧资料后可以重新检查。');
+  $('error').textContent = error.message || '请确认本地服务仍在运行。';
+  $('error').hidden = false;
+}
+async function request(url,body) {
+  const opts = body === undefined ? {} :
+    {method:'POST',body,headers:{'X-CommerceGEO':'local'}};
+  const response = await fetch(url,opts);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || '无法读取资料，请检查格式。');
+  return data;
+}
+function addPanel(parent, label, tag, lines, cls='') {
+  const article = node('article',cls,node('div','line',node('strong','',label),tag));
+  for (const t of lines.filter(Boolean)) article.append(node('p','',t));
+  parent.append(article);
+}
+function tips(panel, result) {
+  const tasks = [...result.report.suggestions];
+  // Include non-card decisions, such as declining to recommend an eligible product.
+  for (const row of result.report.results) {
+    if (!row.action_matches && !row.cards.length) tasks.unshift({
+      priority:'high',sku:row.model,kind:'action',
+      zh:'本次回答为“'+state(row.action)+'”，按已知条件应为“'+state(result.report.expected)+'”。'
+    });
+  }
+  if (!tasks.length) {
+    const text = result.warnings.length ? '请先确认未识别的内容。' :
+      result.report.expected === 'clarify' ? '先向买家确认尚不明确的条件。' :
+      '已提供的资料中未发现需要修正的项目。';
+    panel.append(node('p','hint',text));
+  }
+  for (const tip of tasks) {
+    const product = node('span','identity',tip.sku);
+    if (tip.position) product.append(node('small','', (tip.model === 'AI' ? '' : tip.model+' · ')+'第 '+tip.position+' 张'));
+    const kind = tip.kind;
+    const link = ['wrong_landing','price_mismatch','unverified_price'].includes(kind);
+    const tone = ['missing_required','unverified_claim','unverified_price','clarify'].includes(kind)
+      ? 'amber' : tip.priority === 'high' ? 'red' : 'slate';
+    const title = node('div','tiptitle',node('span','stamp '+tone,icon(link?'link':'box')),
+                       node('strong','',titles.get(kind)||'检查资料'),product);
+    panel.append(node('article','tip',title,node('p','',tip.zh)));
+  }
+}
+function skuCards(panel,result) {
+  for (const row of result.report.results) {
+    const actions = {recommend:'展示推荐',clarify:'追问买家',verify:'核实规格',no_match:'无匹配'};
+    const info = [actions[row.action],row.claimed ? '核实参数 '+row.correct+'/'+row.claimed : '未提供参数'];
+    if (result.report.target) info.push(result.report.target+' 排名 '+(row.rank||'未入选'));
+    panel.append(node('div','model',row.model+' · '+info.join(' · '), badge(row.verdict)));
+    for (const c of row.cards) {
+      const link = c.landing;
+      const label = '#'+c.position+'  '+c.sku + (link?'   →   '+link.sku:'');
+      const lines = [];
+      if (c.problems.length) lines.push('推荐卡 · '+c.problems.map(state).join('、'));
+      if (Object.keys(c.verified).length) lines.push('已核实 · '+trace(c.verified));
+      if (c.claim_status === 'not_checked') lines.push('推荐卡未提供可核对的参数。');
+      for (const i of c.fact_issues) lines.push(nameOf(i.field)+' · 推荐值 '+display(i.claim)+'，目录值 '+display(i.catalog));
+      const ev = c.variant_evidence;
+      if (ev?.support) lines.push('不同配置 · '+Object.entries(ev.support).map(([k,v])=> nameOf(k)+' → '+v.join('、')).join('，'));
+      if (ev?.matches) lines.push('参数对应 '+ev.matches.join('、'));
+      if (link) {
+        lines.push('点开后 · '+link.sku+'（'+state(link.status)+'）'+(link.matches?'':'，默认规格不同'));
+        lines.push(link.price_status==='not_checked' ? '未提供详情页价格。' :
+          '页面价 '+display(link.observed_price)+' · 该款目录价 '+display(link.catalog_price)+' · '+state(link.price_status));
+      } else lines.push('未提供详情页默认 SKU，未检查跳转和页面价。');
+      const check = !link ? badge('not_checked','未检查跳转') :
+        link.matches ? badge('pass','SKU 一致') : badge('block','SKU 不同');
+      addPanel(panel,label,check,lines);
+    }
+  }
+}
+function catalog(panel,result) {
+  const map = result.report.checks;
+  for (const {sku, name, ...p} of result.payload.products) {
+    const row = map[sku], lines=[];
+    lines.push(trace(Object.fromEntries(Object.entries(p).filter(([key])=>names.has(key)))));
+    for (const v of row.failures) lines.push(nameOf(v.field)+' '+display(v.actual)+'，要求 '+v.op+' '+display(v.required));
+    if (row.missing.length) lines.push('缺少 '+row.missing.map(nameOf).join('、'));
+    addPanel(panel,sku+(name?' · '+name:''),badge(row.status),lines);
+  }
+}
+function selectTab(key) {
+  if (!current) return;
+  active = key;
+  for (const button of $('tabs').children) button.setAttribute('aria-pressed',button.dataset.tab===key);
+  const part = document.createDocumentFragment();
+  ({tips,cards:skuCards,catalog})[key](part,current);
+  $('detail').replaceChildren(part);
+  $('detail').scrollTop = 0;
+}
+function show(result) {
+  current = result;
+  const {report,verdict,warnings,payload} = result;
+  $('empty').hidden = true;
+  $('content').hidden = false;
+  $('export').disabled = false;
+  const cards = report.results.flatMap(r=>r.cards);
+  const links = cards.filter(c=>c.landing);
+  const wrong = links.filter(c=>!c.landing.matches).length;
+  const missing = Object.values(report.checks).filter(c=>c.missing.length).length;
+  let headline = state(verdict);
+  if (wrong) headline += ' · '+wrong+' 张卡跳到了其他规格';
+  else if (verdict==='catalog') headline += ' · '+ state(report.expected);
+  const info = ['需有货',trace(payload.constraints)].filter(Boolean);
+  if (payload.needs_clarification) info.push('需追问');
+  const banner = $('verdict');
+  banner.className = verdict;
+  banner.replaceChildren(icon(verdict==='catalog'?'box':verdict==='pass'?'ok':'warn'),
+    node('div','',node('strong','',headline),node('p','','检查条件 · '+info.join(' · '))));
+  const warn = $('warnings');
+  warn.hidden = !warnings.length;
+  warn.replaceChildren(node('strong','','部分内容未参与检查，请核实'));
+  for (const warning of warnings) warn.append(node('p','',warning));
+  const stats = [[report.eligible.length+' / '+payload.products.length,'符合条件的商品'],
+                 [String(missing),'缺资料的商品'],
+                 [links.length ? (links.length-wrong)+' / '+links.length : '—',links.length ? '跳转 SKU 一致' : '跳转未检查']];
+  $('stats').replaceChildren(...stats.map(([n,t])=>node('div','stat',node('strong','',n),node('span','',t))));
+  $('tabs').querySelector('[data-tab="cards"]').disabled = !report.results.length;
+  if (active==='cards' && !report.results.length) active='catalog';
+  selectTab(active);
+  $('raw').querySelector('pre').textContent = JSON.stringify(payload,null,2);
+  $('raw').open = false;
+}
+async function run(scroll=false) {
+  reset('正在核对每张推荐卡…');
+  const id = revision;
+  $('check').disabled = true;
+  try {
+    const result = await request('/check',JSON.stringify(value()));
+    if (id !== revision) return;
+    show(result);
+    if (scroll && matchMedia('(max-width: 850px)').matches) $('results').scrollIntoView({behavior:'smooth'});
+  } catch (e) {
+    if (id===revision) fail(e);
+  } finally {
+    if (id===revision) $('check').disabled = false;
+  }
+}
+function replaceOK() {
+  return !dirty || !fields.some(k=>$(k).value.trim()) || confirm('将替换当前输入，是否继续？');
+}
+async function loadDemo(key) {
+  if (key==='custom') {
+    if (!replaceOK()) { $('example').value = sampleKey; return; }
+    update({},'custom'); $('requirements').focus(); return;
+  }
+  if (!replaceOK()) { $('example').value = sampleKey; return; }
+  const id = ++revision;
+  try {
+    const data = key==='rice' ? sample : await request('/sample/'+key);
+    if (id!==revision) return;
+    update(data,key);
+    await run();
+  } catch(e) { if (id===revision) fail(e); }
+}
+async function loadFile(file) {
+  if (!file || !replaceOK()) return;
+  const id = ++revision;
+  try {
+    if (file.size > 5*1024*1024) throw new Error('文件不能超过 5 MB。');
+    const kind = file.name.split('.').pop().toLowerCase();
+    if (!['xlsx','json','csv','tsv'].includes(kind)) throw new Error('请导入 .xlsx、.csv、.tsv 或 .json 文件。');
+    const data = await request('/import/'+kind,file);
+    if (id!==revision) return;
+    if (dirty && !data.answers && !data.requirements && kind !== 'json') {
+      data.requirements = $('requirements').value;
+      data.unclear = $('unclear').checked;
+    }
+    update(data,'custom');
+    await run();
+  } catch(e) { if (id===revision) fail(e); }
+}
+$('form').oninput = () => {
+  dirty=true; sampleKey = $('example').value='custom';
+  reset('资料已更新，点击“检查推荐”查看新结果。');
+};
+$('form').onsubmit = e => {e.preventDefault();run(true);};
+$('form').onkeydown = e => { if ((e.ctrlKey||e.metaKey) && e.key==='Enter') {e.preventDefault();$('form').requestSubmit();} };
+$('example').onchange = e=>loadDemo(e.target.value);
+$('clear').onclick=()=>loadDemo('custom');
+$('help').onclick=()=>$('guide').showModal();
+$('close').onclick=()=>$('guide').close();
+$('import').onclick=()=>$('file').click();
+$('file').onchange=e=>{ loadFile(e.target.files[0]); e.target.value=''; };
+document.ondragover=e=>{if (e.dataTransfer.types.includes('Files')) {e.preventDefault();$('drop').hidden=false;}};
+document.ondragleave=e=>{if (!e.relatedTarget) $('drop').hidden=true;};
+document.ondrop=e=>{e.preventDefault();$('drop').hidden=true;loadFile(e.dataTransfer.files[0]);};
+for (const button of $('tabs').children) button.onclick=()=>selectTab(button.dataset.tab);
+$('export').onclick=()=>{
+  if (!current) return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.download='CommerceGEO-report.json'; a.href=url; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+loadDemo('rice');

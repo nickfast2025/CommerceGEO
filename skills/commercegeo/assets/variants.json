@@ -1,0 +1,21 @@
+{
+  "constraints": {"min_ram_gb": 32, "max_price": 2000},
+  "products": [
+    {"sku": "Base", "family": "FW13-US", "price": 1049, "ram_gb": 16, "stock": false},
+    {"sku": "Performance", "family": "FW13-US", "price": 1429, "ram_gb": 16, "stock": false},
+    {"sku": "Extended-Productivity", "family": "FW13-US", "price": 1609, "ram_gb": 16, "stock": null},
+    {"sku": "Extended-Performance", "family": "FW13-US", "price": 1969, "ram_gb": 16, "stock": null},
+    {"sku": "Extended-Pro", "family": "FW13-US", "price": 1949, "ram_gb": 32, "stock": false}
+  ],
+  "answers": [
+    {
+      "model": "Synthetic · mixed offer",
+      "action": "recommend",
+      "items": [
+        {"sku": "Extended-Pro", "landing_sku": "Extended-Productivity",
+         "facts": {"ram_gb": 32, "price": 1609}}
+      ]
+    },
+    {"model": "Synthetic · corrected", "action": "no_match", "items": []}
+  ]
+}

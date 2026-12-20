@@ -16,7 +16,9 @@ from scripts.package_skill import package
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
     "SKILL.md", "agents/openai.yaml", "scripts/audit.py",
-    "references/input.md", "assets/laptop.json", "assets/earbuds.json",
+    "references/input.md", "assets/laptop.json", "assets/earbuds.json", "assets/variants.json",
+    "scripts/intake.py", "scripts/workbook.py", "scripts/merchant.py", "scripts/workbench.py",
+    "web/index.html", "web/style.css", "web/app.js", "web/mark.svg", "Start-CommerceGEO.cmd",
 }
 
 
@@ -32,7 +34,7 @@ class SkillPackageTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(name.encode())
 
-    def test_only_six_files_and_reproducible_after_extraction(self):
+    def test_only_allowlisted_files_and_reproducible_after_extraction(self):
         (self.skill / "assets/private.json").write_bytes(b"private")
         (self.skill / "scripts/local.py").write_bytes(b"extra")
         digest = package(self.skill, self.out)
@@ -48,6 +50,32 @@ class SkillPackageTests(unittest.TestCase):
         second = self.base / "second.zip"
         package(extracted, second)
         self.assertEqual(self.out.read_bytes(), second.read_bytes())
+
+    def test_chat_and_desktop_import_same_workbook(self):
+        case = self.base / "order.xlsx"
+        outputs = []
+        for chat in (False, True):
+            dest = self.base / ("chat" if chat else "desktop")
+            out = dest / "package.zip"
+            package(ROOT / "skills/commercegeo", out, agensi=chat)
+            with ZipFile(out) as archive:
+                self.assertIsNone(archive.testzip())
+                if chat:
+                    self.assertIn("SKILL.md", archive.namelist())
+                    self.assertFalse(any(x.startswith("web/") or x.endswith((".cmd", "workbench.py"))
+                                         for x in archive.namelist()))
+                archive.extractall(dest)
+            script = (dest if chat else dest / "commercegeo") / "scripts/merchant.py"
+            args = [sys.executable, "-B", "-S", "-X", "utf8", script]
+            if not chat:
+                subprocess.check_call([*args, "--template", case], cwd=dest)
+            outputs.append(json.loads(subprocess.check_output(
+                [*args, case, "--format", "json"], cwd=dest, encoding="utf-8")))
+        self.assertEqual(outputs[0], outputs[1])
+        self.assertEqual(outputs[0]["verdict"], "block")
+        self.assertEqual(outputs[0]["warnings"], [])
+        self.assertEqual({s["kind"] for s in outputs[0]["report"]["suggestions"]},
+                         {"wrong_landing", "missing_required"})
 
     def test_missing_file_does_not_create_archive(self):
         (self.skill / "assets/earbuds.json").unlink()
@@ -96,6 +124,11 @@ class SkillPackageTests(unittest.TestCase):
         result = laptop(self.base / "commercegeo")
         self.assertEqual(result["eligible"], ["L07-D"])
         self.assertEqual(result, laptop(ROOT / "skills/commercegeo"))
+        skill = self.base / "commercegeo"
+        sample = json.loads(run(skill / "scripts/audit.py", skill / "assets/variants.json",
+                                "--format", "json"))
+        self.assertEqual(sample["expected"], "no_match")
+        self.assertEqual([r["needs_review"] for r in sample["results"]], [True, False])
 
 
 if __name__ == "__main__":

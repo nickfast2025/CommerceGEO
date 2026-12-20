@@ -8,13 +8,25 @@ from zipfile import ZipFile, ZipInfo
 
 
 SKILL = Path(__file__).resolve().parents[1] / "skills" / "commercegeo"
-FILES = (
+CHAT_FILES = (
     "SKILL.md",
-    "agents/openai.yaml",
     "scripts/audit.py",
+    "scripts/intake.py",
+    "scripts/workbook.py",
+    "scripts/merchant.py",
     "references/input.md",
     "assets/laptop.json",
     "assets/earbuds.json",
+    "assets/variants.json",
+)
+FILES = CHAT_FILES + (
+    "agents/openai.yaml",
+    "scripts/workbench.py",
+    "web/index.html",
+    "web/style.css",
+    "web/app.js",
+    "web/mark.svg",
+    "Start-CommerceGEO.cmd",
 )
 
 
@@ -24,23 +36,26 @@ def check_path(path):
         raise ValueError(f"Refusing a link or parent traversal: {path}")
 
 
-def package(skill, out):
+def package(skill, out, *, agensi=False):
     """Write only the published skill files, returning the archive's SHA-256."""
     if out.suffix.lower() != ".zip":
         raise ValueError("Output must end in .zip")
     check_path(out)
     buffer = io.BytesIO()
     with ZipFile(buffer, "w") as archive:
-        for name in FILES:
+        for name in CHAT_FILES if agensi else FILES:
             source = skill / name
             check_path(source)
             if not source.is_file():
                 raise ValueError(f"Missing required skill file: {source}")
             # ZipInfo defaults to a fixed 1980 timestamp and uncompressed data.
-            entry = ZipInfo(f"commercegeo/{name}")
+            entry = ZipInfo(name if agensi else f"commercegeo/{name}")
             entry.create_system = 3  # Unix permissions on every platform
             entry.external_attr = 0o100644 << 16
-            archive.writestr(entry, source.read_bytes())
+            content = source.read_bytes()
+            if name.endswith(".cmd"):
+                content = content.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+            archive.writestr(entry, content)
 
     data = buffer.getvalue()
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -56,9 +71,11 @@ def package(skill, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="Destination ZIP path")
+    parser.add_argument("--agensi", action="store_true",
+                        help="Place SKILL.md at the ZIP root and omit local desktop UI assets")
     args = parser.parse_args()
     try:
-        digest = package(SKILL, args.out)
+        digest = package(SKILL, args.out, agensi=args.agensi)
     except (OSError, ValueError, RuntimeError) as error:
         parser.error(str(error))
     print(f"{digest}  {args.out}")
