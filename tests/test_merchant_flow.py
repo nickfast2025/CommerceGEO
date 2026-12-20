@@ -1,6 +1,7 @@
 """Exercise the browser's exact transport and check that Excel, CLI and paste agree."""
 
 import http.client
+import io
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from zipfile import ZipFile
 
 from skills.commercegeo.scripts import merchant, workbench
 
@@ -77,6 +79,37 @@ class MerchantFlowTests(unittest.TestCase):
         self.assertEqual(result["verdict"], "review")
         self.assertEqual(result["report"]["results"][0]["verdict"], "review")
         self.call("/import/json", result, 400)
+
+    def test_retest_and_worklist_export_from_editor(self):
+        original = self.call("/import/xlsx", self.call("/template.xlsx"))
+        fixed = dict(original,
+                     products=original["products"].rstrip() + "\t1\t3",
+                     answers=original["answers"].replace("RC-30", "RC-12").replace("269", "208"))
+        data = {"current": fixed, "baseline": original, "pair": ["RC-20", "RC-12"]}
+        result = self.call("/review", data)
+        self.assertEqual(result["verdict"], "pass")
+        self.assertEqual(result["rivals"]["target"], "RC-20")
+        self.assertEqual(result["rivals"]["rival"], "RC-12")
+        self.assertIn(("269", "208"), [(r["before"], r["after"]) for r in result["comparison"]["rows"]])
+        with ZipFile(io.BytesIO(self.call("/rectification.xlsx", data))) as archive:
+            manifest = archive.read("xl/workbook.xml").decode()
+            for title in ("整改清单", "前后对比", "竞品对比"):
+                self.assertIn(title, manifest)
+        self.call("/review", {**data, "pair": ["RC-20", "RC-20"]}, 400)
+        self.call("/rectification.xlsx", {**data, "pair": [None, "RC-12"]}, 400)
+        self.call("/rectification.xlsx", {**data, "report": {"verdict": "pass"}}, 400)
+        self.call("/review", data, 403, **{"X-CommerceGEO": ""})
+
+    def test_reimport_cannot_hide_a_difference_in_observed_currency(self):
+        old = self.call("/review", {"current": {"products": "A 208元 有货"}})
+        self.assertEqual(old["currency"], "CNY")
+        saved = self.call("/import/json", old)
+        data = {"current": {"products": "A 208USD 有货"}, "baseline": saved}
+        result = self.call("/review", data)
+        self.assertEqual(result["currency"], "USD")
+        self.assertEqual(result["comparison"]["rows"], [])
+        self.assertIn("币种", result["comparison"]["notes"][0])
+        self.call("/review", {"current": dict(saved, answers="推荐 A 208USD")}, 400)
 
     def test_local_only_and_malformed_input(self):
         self.assertIn("CommerceGEO".encode(), self.call("/"))

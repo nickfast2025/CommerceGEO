@@ -11,6 +11,7 @@ SKILL = Path(__file__).resolve().parents[1] / "skills" / "commercegeo"
 CHAT_FILES = (
     "SKILL.md",
     "scripts/audit.py",
+    "scripts/compare.py",
     "scripts/intake.py",
     "scripts/workbook.py",
     "scripts/merchant.py",

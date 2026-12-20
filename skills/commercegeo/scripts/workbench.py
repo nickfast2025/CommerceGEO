@@ -68,11 +68,20 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": "Local requests only"}, 403)
         try:
             size = int(self.headers.get("Content-Length", "-1"))
-            if not 0 <= size <= merchant.MAX_BYTES:
-                return self._json({"error": "请提供不超过 5 MB 的资料。"}, 413)
+            # The editor sends two snapshots as escaped JSON for a retest.
+            limit = merchant.MAX_BYTES * 4 if self.path in ("/review", "/rectification.xlsx") else merchant.MAX_BYTES
+            if not 0 <= size <= limit:
+                return self._json({"error": "资料较大，请分批检查。每个导入文件最多 5 MB。"}, 413)
             raw = self.rfile.read(size)
             if self.path == "/check":
                 result = merchant.check(merchant.load_json(raw))
+            elif self.path in ("/review", "/rectification.xlsx"):
+                result = merchant.review(merchant.load_json(raw))
+                if self.path.endswith(".xlsx"):
+                    return self._send(
+                        merchant.workbook.rectification(result, result.get("comparison")),
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        download="CommerceGEO-actions.xlsx")
             elif self.path.startswith("/import/"):
                 result = merchant.import_data(raw, self.path[len("/import/"):])
             else:

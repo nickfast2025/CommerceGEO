@@ -1,10 +1,33 @@
 # CommerceGEO
 
-**中文 AI 导购评测 · 0.2.0**　[English](README.md) · [安装 Agent Skill](docs/skill.zh-CN.md) · [中文在线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh) · [下载 v0.2.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.2.0) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
+**AI 导购推荐诊断与优化**　[English](README.md) · [商家试用指南](docs/merchant.md) · [安装 Agent Skill](docs/skill.zh-CN.md) · [三模型实测](docs/full.md#中文说明) · [交互报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh)
 
-[三模型实测](docs/full.md#中文说明) · [交互报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh) · [四模型试点](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [发布说明](docs/release.md#中文发布说明) · [复测与公开数据](docs/evidence.zh-CN.md)
+**AI 推荐 208 元的电饭煲，顾客点开却是 269 元的另一款。** 两款都在预算内，也都适合两个人。只看价格和库存，就会漏掉默认规格选错的问题。
 
-CommerceGEO 检查 AI 导购推荐的商品是否符合顾客需求。你可以对比三个模型在 30 道中文购物题上的表现，也可以用自己的商品目录核对推荐清单。
+**[在线试一遍，修正这两张推荐卡 →](https://nickfast2025.github.io/CommerceGEO/?lang=zh#merchant)**　[下载本地版源码 ZIP](https://github.com/nickfast2025/CommerceGEO/archive/refs/heads/main.zip)
+
+| 电饭煲演示 | 修改前 | 模拟修正后 |
+| --- | --- | --- |
+| 第一张卡推荐 RC-12 | 点开选中 RC-30，269 元 | 点开选中 RC-12，208 元 |
+| 第二张卡推荐 RC-20 | 缺少适用人数 | 假设已核实适合 1–3 人 |
+| 能确认适合两人、且不超过 300 元的推荐款 | 1 / 2 | 2 / 2 |
+
+这是虚构示例。也试试把 RC-20 的人数改为 3–4 人，看看为什么资料补全后仍应撤下这张卡。演示保留原推荐顺序。
+
+## 用自己的商品复测
+
+解压源码，用 Python 3.11 或更高版本运行。Windows 可双击 [Start-CommerceGEO.cmd](skills/commercegeo/Start-CommerceGEO.cmd)。也可在项目根目录运行下面的命令。
+
+```sh
+python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
+```
+
+1. **粘贴或导入 Excel**。提供买家条件、每款 SKU 的事实、AI 回答和点开链接时看到的默认规格与价格。检查台仅在本机处理资料。
+2. **查看优化建议和竞品诊断**。选两款商品对照价格、规格、硬性要求和实际推荐顺位，找出值得核实的差异。
+3. **导出整改清单 Excel**。按优先级分配问题，登记负责人和复测结果。
+4. **前后对比**。保存修改前的检查，补充新资料并录入复测回答。排名来自提供的清单，单次变化无法证明修改带来了更多推荐或订单。
+
+[中文在线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh) · [四模型试点](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [发布说明](docs/release.md#中文发布说明) · [复测与公开数据](docs/evidence.zh-CN.md) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
 
 ## 这两张商品卡，你会都展示吗？
 
@@ -26,19 +49,11 @@ CommerceGEO 检查 AI 导购推荐的商品是否符合顾客需求。你可以�
 
 </details>
 
-## 商家检查台 · 本地预览版
+## 使用已发布的 Agent Skill
 
-在 Windows 上双击 [Start-CommerceGEO.cmd](skills/commercegeo/Start-CommerceGEO.cmd)，或在项目根目录执行下方命令。需要 Python 3.11 及以上版本。网页只在本机运行。
+**v0.2.0** 适合直接在对话里检查清单。上面的商家检查台功能请使用最新源码。
 
-```sh
-python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
-```
-
-粘贴买家需求、商品资料和 AI 推荐卡，或导入 Excel。以电饭煲示例为例，页面会分别指出哪款缺少适用人数、哪张卡点开后选错规格，以及应该核实什么。详情页规格与价格由操作者提供。打开[试用指南](docs/merchant.md)查看示例、复测步骤与导出说明。已发布的 v0.2.0 下载包保留原有功能。
-
-## 检查自己的推荐清单
-
-**v0.2.0 新增 Agent Skill**。提供买家要求和商品目录，也可以附上实际推荐清单。检查哪些商品不合格、哪些说法缺少证据，以及是否应该先向买家追问。检查器只需 Python 3.11 或更高版本，无需 API 密钥。
+提供买家要求和商品目录，也可以附上实际推荐清单。检查哪些商品不合格、哪些说法缺少证据，以及是否应该先向买家追问。检查器只需 Python 3.11 或更高版本，无需 API 密钥。
 
 ```sh
 python -B -X utf8 skills/commercegeo/scripts/audit.py skills/commercegeo/assets/laptop.json --lang zh

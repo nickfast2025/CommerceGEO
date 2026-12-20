@@ -1,10 +1,33 @@
 # CommerceGEO
 
-[简体中文](README.zh-CN.md) · [Agent Skill](docs/skill.md) · [Live demo](https://nickfast2025.github.io/CommerceGEO/?lang=en) · [Download v0.2.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.2.0) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+**Audit AI shopping recommendations and retest fixes.** [简体中文](README.zh-CN.md) · [Merchant guide](docs/merchant.md#english) · [Agent Skill](docs/skill.md) · [Three-model results](docs/full.md) · [Interactive report](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en)
 
-[Three-model results](docs/full.md) · [Interactive comparison](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en) · [Four-model pilot](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) · [Release notes for v0.1.0](docs/release.md)
+**The assistant recommends a ¥208 rice cooker. The link selects a different one for ¥269.** Both fit the buyer’s ¥300 budget and serve two. Checking only price and stock would miss the wrong variant.
 
-CommerceGEO checks whether the products an AI shopping assistant recommends actually fit the buyer's needs. Compare three models on 30 Chinese shopping questions or check a shortlist against your own catalog.
+**[Try fixing both cards in your browser →](https://nickfast2025.github.io/CommerceGEO/?lang=en#merchant)**　[Download the local workbench source ZIP](https://github.com/nickfast2025/CommerceGEO/archive/refs/heads/main.zip)
+
+| Rice cooker demo | Before | Simulated retest |
+| --- | --- | --- |
+| First card recommends RC-12 | Opens RC-30 at ¥269 | Opens RC-12 at ¥208 |
+| Second card recommends RC-20 | Serving range unknown | Assume verified for 1–3 people |
+| Recommended SKUs verified for two within ¥300 | 1 / 2 | 2 / 2 |
+
+This fictional demo holds the original ranking fixed. Try the 3–4 person range as well. A complete listing can reveal that a product should leave the shortlist.
+
+## Check your own catalog
+
+Extract the source ZIP and use Python 3.11+ with no extra dependencies. On Windows, double-click [Start-CommerceGEO.cmd](skills/commercegeo/Start-CommerceGEO.cmd). Or run this from the repository root.
+
+```sh
+python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
+```
+
+1. **Paste or import Excel.** Supply buyer constraints, one row per SKU, the ranked answer and the default SKU and price you saw after following each link. Inputs stay on your machine.
+2. **Compare products.** Pick two SKUs to inspect evidence gaps, actual prices and observed ranks under the same requirements.
+3. **Export the Excel worklist.** Assign an owner, prioritize fixes and record retest results.
+4. **Retest.** Save the first check, then enter verified changes and a fresh capture. A difference in observed ranks alone cannot establish a cause or a sales gain.
+
+The local interface, comparison tables and worklist are in Chinese. The [CLI](docs/merchant.md#english) also prints an English audit. [Live demo](https://nickfast2025.github.io/CommerceGEO/?lang=en) · [Four-model pilot](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) · [Release notes for v0.1.0](docs/release.md) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 ## Would you show both product cards?
 
@@ -26,15 +49,11 @@ In this recorded trial on fictional products, GPT-5.4 mini got **10/10 structure
 
 </details>
 
-## Merchant workbench · local preview
+## Check a shortlist with the published Agent Skill
 
-Paste a buyer request, a catalog and optional ranked cards, or import an Excel workbook. Inspect missing evidence, mixed variants and differences between the recommended SKU and the selected option or price you recorded after following its link. The checker runs locally and makes no store requests. The web interface is in Chinese. The CLI also prints reports in English.
+**v0.2.0** supports chat-based audits. Use the latest source above for the merchant workbench.
 
-Run `python -B -X utf8 skills/commercegeo/scripts/workbench.py --open` with Python 3.11+ or double-click [Start-CommerceGEO.cmd](skills/commercegeo/Start-CommerceGEO.cmd) on Windows. See the [guide](docs/merchant.md#english) for a two-step retest. The published v0.2.0 download predates this preview.
-
-## Check your own shortlist
-
-**New in v0.2.0** · Give the CommerceGEO skill a buyer's requirements, a product catalog and an optional ranked answer. See which cards fail, which claims lack evidence and when the assistant should ask a question. The checker runs locally with Python 3.11+ and needs no API key.
+Give the CommerceGEO skill a buyer's requirements, a product catalog and an optional ranked answer. See which cards fail, which claims lack evidence and when the assistant should ask a question. The checker runs locally with Python 3.11+ and needs no API key.
 
 ```sh
 python -B -X utf8 skills/commercegeo/scripts/audit.py skills/commercegeo/assets/laptop.json

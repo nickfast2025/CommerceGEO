@@ -77,6 +77,12 @@ Follow `suggestions` in priority order. Verify missing catalog fields at the nam
 
 Use `--lang zh` for Chinese text or `--format json` for stable keys. Both CLIs normally exit 0 for a completed audit and 2 on input errors. With `--fail-on-issue`, a block or review exits 1. Without answers this flag exits 2 for `audit.py` and 1 for `merchant.py`.
 
+## Retests and competing SKUs · 复测与竞品
+
+`merchant.py after.xlsx --before before.xlsx --compare-skus RC-20 RC-12 --worklist actions.xlsx --format json` checks the second capture, compares it with the first and writes a new Excel worklist. Each flag is optional. The older file can be a clean JSON report or the same input format as the new one. Use a new filename to preserve existing assignments.
+
+`comparison.rows` aligns earlier and current records by SKU and answer label. In `rivals.rows`, the two columns show the selected `target` and `rival` in the current catalog. Read `notes` even when no rows are available. First appearances determine rank. A missing answer cannot establish an omission, and unchanged answers cannot establish a fresh observation. Verify comparable market, price terms, currency, candidate order and model settings yourself. The optional `currency` field preserves a recognized CNY or USD unit in a saved merchant report.
+
 Use `-` to read from stdin, for example in a POSIX shell from the skill directory.
 
 ```sh

@@ -143,6 +143,38 @@ html:lang(en) .chart h3{min-height:3.2em}
 .case-study h2{margin:12px 0;font-size:clamp(30px,3.2vw,45px)}
 @media(max-width:900px){.full-layout{grid-template-columns:1fr;gap:20px;padding:26px 0}.full-layout h1{margin:12px 0}.full-layout .lead{max-width:48em}.full-layout .actions{margin-top:14px}}
 @media(max-width:520px){.comparison-card{padding:14px 12px}.comparison-card table{font-size:12px}.comparison-card thead th{font-size:11px}.comparison-card th:first-child{width:25%}.comparison-card td{white-space:normal}.case-study h2{margin:8px 0}}
+#merchant{padding:38px 0;border-bottom:0}
+#merchant h2{margin:6px 0}
+#merchant .shopper{font-size:17px;color:var(--sub)}
+.merchant-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:5%;margin:22px 0 16px;align-items:start}
+.merchant-grid h3{font-size:16px}
+.merchant-grid .tabset{margin:12px 0 15px}
+.merchant-grid .tabset button{padding:9px 5px;font-weight:600}
+.merchant-grid .tabset [aria-pressed=true]{color:var(--teal);border-color:#98c4b9}
+.merchant-grid .hint{margin-top:6px;font-size:15px;color:var(--sub)}
+.merchant-grid .actions{margin-top:14px;gap:10px}
+.merchant-grid .actions button{font-size:14px;font-weight:600;padding:8px 14px;background:#fff;color:var(--teal);border:1px solid #80afa6;border-radius:8px}
+.merchant-grid .actions button:hover{background:var(--pale)}
+.merchant-grid .actions button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.merchant-grid .actions button[aria-pressed=true]::before{content:"✓ ";font-weight:bold}
+.merchant-grid .card{box-shadow:none;border-radius:12px;padding:15px 20px;background:#fafcfb}
+.merchant-grid .row button{color:var(--teal);border:none;background:transparent;font-weight:600;font-size:14px;padding:4px}
+.merchant-grid .row button:hover{text-decoration:underline}
+.merchant-grid table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4;margin:6px 0 10px;table-layout:fixed}
+.merchant-grid th,.merchant-grid td{padding:8px 4px;text-align:right}
+.merchant-grid th:first-child{text-align:left;width:38%}
+.merchant-grid th{font-weight:500;color:var(--sub)}
+.merchant-grid tbody tr{border-top:1px solid var(--line)}
+.merchant-grid td:last-child{font-weight:650}
+.merchant-grid td.edited{color:var(--teal);background:var(--pale)}
+.merchant-grid td.failed{color:var(--red);background:#fce8e1}
+.merchant-grid .review{background:#fff4d6;color:#795106}
+@media(max-width:880px){.merchant-grid{gap:3%;grid-template-columns:.9fr 1.1fr}.merchant-grid .card{padding:14px}}
+@media(max-width:760px){
+  #merchant{padding:25px 0}.merchant-grid{grid-template-columns:1fr;gap:18px;margin:18px 0 10px}
+  .merchant-grid .actions button{padding:8px 12px}.merchant-grid table{font-size:13px}
+  .merchant-grid th:first-child{width:34%}.merchant-grid .card{padding:12px}.merchant-grid .tabset{margin:8px 0 12px}
+}
 </style>
 </head>
 <body>
@@ -161,7 +193,11 @@ html:lang(en) .chart h3{min-height:3.2em}
       <div class="kicker"><b data-en="CHINESE SHOPPING BENCHMARK">中文 AI 导购评测</b></div>
       <h1><span data-en="How do three models">三个模型</span><br><em data-en="choose a laptop?">会怎样选电脑？</em></h1>
       <p class="lead" id="fullScope"></p>
-      <div class="actions"><a class="primary" href="full.html" data-en="Explore the three-model report →">查看三模型完整对照 →</a><a href="#case-study" data-en="Inspect a Qwen decision ↓">复核一条 Qwen 推荐 ↓</a></div>
+      <div class="actions">
+        <a class="primary" href="#merchant" data-en="Try the merchant demo ↓">免安装体验商家检查台 ↓</a>
+        <a href="full.html" data-en="Three-model report →">三模型完整对照 →</a>
+        <a href="#case-study" data-en="Inspect a Qwen decision ↓">复核一条 Qwen 推荐 ↓</a>
+      </div>
       <p class="meta"><a href="https://github.com/nickfast2025/CommerceGEO/blob/main/docs/skill.md" id="skillGuide" data-en="Try the agent skill on your own shortlist ↗">用 Agent Skill 检查自己的清单 ↗</a></p>
     </div>
     <article class="card comparison-card" aria-labelledby="comparisonTitle">
@@ -186,6 +222,51 @@ html:lang(en) .chart h3{min-height:3.2em}
       </div>
     </article>
   </section>
+  <section class="band" id="merchant" aria-labelledby="merchantTitle"><div class="wrap">
+    <div class="kicker" data-en="MERCHANT DEMO · FICTIONAL EXAMPLE">商家体验 · 虚构案例</div>
+    <h2 id="merchantTitle" data-en="Will the buyer get the ¥208 rice cooker?">推荐的电饭煲是 208 元，点开还是这款吗？</h2>
+    <p class="shopper" data-en="“I need a rice cooker for two. My budget is ¥300.”">“想买个电饭煲，300 元以内，两个人吃饭用。”</p>
+    <div class="merchant-grid">
+      <div>
+        <h3 data-en="Pick an AI recommendation to check">选一张 AI 推荐卡进行核对</h3>
+        <div class="tabset" role="group" aria-label="两张推荐卡" data-aria-en="Recommended products">
+          <button data-card="link" aria-pressed="true">RC-12 · ¥208</button>
+          <button data-card="listing" aria-pressed="false">RC-20 · ¥239</button>
+        </div>
+        <div id="linkProblem">
+          <strong data-en="The original link opens a different model for ¥61 more.">原链接默认选中了贵 61 元的另一款。</strong>
+          <p class="hint" data-en="RC-12 serves 1–2 people. The link opens RC-30, which serves 2–4 and costs ¥269. Both fit the request. Only RC-12 matches the card.">RC-12 适合 1–2 人。点开链接，默认选中的却是 269 元的 RC-30，适合 2–4 人。两款都符合需求，但只有 RC-12 和推荐卡一致。</p>
+          <div class="actions"><button id="fixLink" aria-pressed="false" data-en="Open RC-12 by default">改为默认选中 RC-12</button></div>
+          <p class="small" style="margin-top:12px" data-en="Check RC-20 next to test the missing specification.">再选 RC-20，试着补上缺失的参数。</p>
+        </div>
+        <div id="listingProblem" hidden>
+          <strong data-en="Can this cooker serve two people?">这款适合两个人吃吗？</strong>
+          <p class="hint" data-en="The link opens RC-20 at ¥239. The original listing omits the serving range. Test two fictional manual entries below. Use verified values for real listings.">链接打开的确实是 239 元的 RC-20。原目录缺少适用人数。试试下方两种模拟的说明书记录，看看核对结果如何变化。实际商品只能填写已核实的值。</p>
+          <div class="actions" role="group" aria-label="模拟说明书记录" data-aria-en="Simulated manual evidence">
+            <button data-evidence="fits" aria-pressed="false" data-en="Serves 1–3">适用 1–3 人</button>
+            <button data-evidence="outside" aria-pressed="false" data-en="Serves 3–4">适用 3–4 人</button>
+          </div>
+          <p class="small" style="margin-top:12px" data-en="Select RC-12 to test the first link.">选择 RC-12 可以检查第一张卡的链接。</p>
+        </div>
+      </div>
+      <article class="card" aria-labelledby="recheckTitle">
+        <div class="row">
+          <h3 id="recheckTitle" data-en="Check both cards">两张卡的核对结果</h3>
+          <button id="resetMerchant" data-en="Reset">重置示例</button>
+        </div>
+        <table aria-labelledby="recheckTitle">
+          <thead><tr>
+            <th scope="col" data-en="Check">核对项</th>
+            <th scope="col" data-en="Before">修改前</th>
+            <th scope="col" data-en="Your test">模拟修改后</th>
+          </tr></thead>
+          <tbody id="merchantRows"></tbody>
+        </table>
+        <p class="result" id="merchantStatus" role="status"></p>
+      </article>
+    </div>
+    <p class="small" data-en="This exercise keeps both AI cards in their original order. It checks product and link details locally. Measuring a ranking change requires a new answer.">模拟只核对商品资料和链接。两张推荐卡的顺序保持不变，判断排名变化需要重新采集 AI 回答。</p>
+  </div></section>
   <section class="wrap hero case-study" id="case-study">
     <div>
       <div class="kicker"><b data-en="SINGLE MODEL · QWEN2.5 3B">单模型案例 · QWEN2.5 3B</b> <span id="version"></span></div>
@@ -392,6 +473,54 @@ function drawCase(){
 }
 for(const b of document.querySelectorAll("[data-key]")) b.onclick=()=>{version=b.dataset.key;drawCase()};
 el("next").onclick=()=>{index=(index+1)%data.cases.length;version="revised";drawCase()};
+const demo={card:"link",link:"original",evidence:"unknown"};
+function drawMerchant(){
+  const before=data.merchant.original.unknown;
+  const now=data.merchant[demo.link][demo.evidence];
+  for(const button of document.querySelectorAll("[data-card]")){
+    button.setAttribute("aria-pressed",String(button.dataset.card===demo.card));
+  }
+  el("linkProblem").hidden=demo.card!=="link";
+  el("listingProblem").hidden=demo.card!=="listing";
+  el("fixLink").setAttribute("aria-pressed",String(demo.link==="fixed"));
+  for(const button of document.querySelectorAll("[data-evidence]")){
+    button.setAttribute("aria-pressed",String(button.dataset.evidence===demo.evidence));
+  }
+  const rows=el("merchantRows");
+  rows.replaceChildren();
+  function compare(label,value,failed=false){
+    const row=rows.insertRow();
+    const title=document.createElement("th");
+    title.scope="row";
+    title.textContent=label;
+    row.append(title);
+    row.insertCell().textContent=value(before);
+    const after=row.insertCell();
+    after.textContent=value(now);
+    if(failed)after.className="failed";
+    else if(value(before)!==value(now))after.className="edited";
+  }
+  compare(bi("首张卡点开后","First card opens"),s=>s.destination+" · ¥"+s.price);
+  compare(bi("RC-20 适用人数","RC-20 serves"),s=>s.people?s.people.join("–")+bi(" 人",""):bi("未知","Unknown"),demo.evidence==="outside");
+  compare(bi("确认符合需求","Verified fit"),s=>s.qualified+" / 2");
+  compare(bi("链接选对规格","Matching links"),s=>s.matched+" / 2");
+  const notes=[];
+  if(now.matched<2) notes.push(bi("第一张卡打开了 RC-30。","Card 1 opens RC-30."));
+  if(!now.people) notes.push(bi("第二张卡缺少适用人数。","Card 2 lacks a serving range."));
+  if(demo.evidence==="outside") notes.push(bi("RC-20 不适合两人，应移出清单。","RC-20 does not serve two. Remove it from this list."));
+  if(now.verdict==="pass") notes.push(bi("两张卡都符合需求，链接和价格也一致。","Both cards fit the request. Both links and prices match."));
+  const status=el("merchantStatus");
+  status.className="result"+({block:" wrong",review:" review",pass:""})[now.verdict];
+  const outcome=document.createElement("b");
+  outcome.textContent={block:bi("需要修正","Fix required"),review:bi("需要核实","Verify details"),pass:bi("模拟核对通过","Checks passed")}[now.verdict];
+  status.replaceChildren(outcome,notes.join(bi(""," ")));
+}
+for(const b of document.querySelectorAll("[data-card]")) b.onclick=()=>{demo.card=b.dataset.card;drawMerchant()};
+for(const b of document.querySelectorAll("[data-evidence]")){
+  b.onclick=()=>{demo.evidence=demo.evidence===b.dataset.evidence?"unknown":b.dataset.evidence;drawMerchant()};
+}
+el("fixLink").onclick=()=>{demo.link=demo.link==="fixed"?"original":"fixed";drawMerchant()};
+el("resetMerchant").onclick=()=>{Object.assign(demo,{card:"link",link:"original",evidence:"unknown"});drawMerchant()};
 function drawPage(){
   const guide=el("skillGuide");
   guide.href=new URL(bi("skill.zh-CN.md","skill.md"),guide.href).href;
@@ -410,6 +539,7 @@ function drawPage(){
   put("coverage",bi(data.planned+" 次回答中有 "+data.valid+" 份格式有效。排除对照不完整的题目后，保留 "+data.questions+" 道题。每题三种版本、两种顺序，共 "+total+" 份回答。",
     data.valid+" of "+data.planned+" responses met the format. The "+data.questions+" questions with complete results across three versions and two orders yielded "+total+" matched responses."));
   drawFull();
+  drawMerchant();
   drawCase();
   drawChecks();
   el("chart").replaceChildren();

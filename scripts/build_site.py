@@ -1,6 +1,7 @@
 """Build an offline demo from the captures and the E-GEO aggregate."""
 
 import argparse
+from copy import deepcopy
 import json
 import sys
 from pathlib import Path
@@ -12,6 +13,7 @@ from commercegeo import __version__
 from commercegeo.report import render, render_page
 from commercegeo.runner import read_run, save
 from commercegeo.scoring import evaluate
+from skills.commercegeo.scripts import audit, intake, workbook
 
 
 EXAMPLES = ROOT / "examples"
@@ -78,6 +80,36 @@ def demo_data(report):
     }
 
 
+def merchant_demo():
+    """Score fictional edits to the workbook sample without inventing new AI answers."""
+    fields = workbook.read_workbook(workbook.template())
+    baseline, warnings = intake.parse_case(fields["requirements"], fields["products"], fields["answers"])
+    if warnings:
+        raise ValueError(f"Unexpected warnings in merchant demo: {warnings}")
+    snapshots = {}
+    for link in ("original", "fixed"):
+        snapshots[link] = {}
+        for evidence, people in (("unknown", None), ("fits", (1, 3)), ("outside", (3, 4))):
+            case = deepcopy(baseline)
+            products = {p["sku"]: p for p in case["products"]}
+            first, second = case["answers"][0]["items"]
+            if link == "fixed":
+                first.update(landing_sku=first["sku"], landing_price=products[first["sku"]]["price"])
+            if people:
+                products[second["sku"]].update(min_people=people[0], max_people=people[1])
+            report = audit.audit(case)
+            result = report["results"][0]
+            cards = result["cards"]
+            snapshots[link][evidence] = {
+                "verdict": result["verdict"],
+                "destination": first["landing_sku"], "price": first["landing_price"],
+                "people": people,
+                "qualified": sum(card["sku"] in report["eligible"] for card in cards),
+                "matched": sum(card["landing"]["matches"] for card in cards),
+            }
+    return snapshots
+
+
 def assemble():
     first = EXAMPLES / "qwen25-3b.json"
     other = EXAMPLES / "qwen3-4b-L01.json"
@@ -90,6 +122,7 @@ def assemble():
         EXAMPLES / "openai-full.json", EXAMPLES / "deepseek-full.json", first
     )])
     data = demo_data(main)
+    data["merchant"] = merchant_demo()
     data["full"] = {
         "k": full["k"], "data_hash": full["data_hash"],
         "excluded_questions": full["excluded_questions"],

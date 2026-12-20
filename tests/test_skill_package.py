@@ -15,7 +15,7 @@ from scripts.package_skill import package
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
-    "SKILL.md", "agents/openai.yaml", "scripts/audit.py",
+    "SKILL.md", "agents/openai.yaml", "scripts/audit.py", "scripts/compare.py",
     "references/input.md", "assets/laptop.json", "assets/earbuds.json", "assets/variants.json",
     "scripts/intake.py", "scripts/workbook.py", "scripts/merchant.py", "scripts/workbench.py",
     "web/index.html", "web/style.css", "web/app.js", "web/mark.svg", "Start-CommerceGEO.cmd",
@@ -71,6 +71,17 @@ class SkillPackageTests(unittest.TestCase):
                 subprocess.check_call([*args, "--template", case], cwd=dest)
             outputs.append(json.loads(subprocess.check_output(
                 [*args, case, "--format", "json"], cwd=dest, encoding="utf-8")))
+            actions = dest / "actions.xlsx"
+            compare_args = [*args, case, "--before", case, "--compare-skus", "RC-20", "RC-12",
+                            "--worklist", actions, "--format", "json"]
+            result = json.loads(subprocess.check_output(compare_args, cwd=dest, encoding="utf-8"))
+            self.assertTrue(result["comparison"]["notes"])
+            self.assertEqual(result["rivals"]["target"], "RC-20")
+            with ZipFile(actions) as workbook:
+                self.assertIn("xl/worksheets/sheet3.xml", workbook.namelist())
+            saved = actions.read_bytes()
+            self.assertEqual(subprocess.run(compare_args, cwd=dest, capture_output=True).returncode, 2)
+            self.assertEqual(actions.read_bytes(), saved)
         self.assertEqual(outputs[0], outputs[1])
         self.assertEqual(outputs[0]["verdict"], "block")
         self.assertEqual(outputs[0]["warnings"], [])

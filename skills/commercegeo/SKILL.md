@@ -34,7 +34,10 @@ Both distributions include the merchant importer. Create a sample at a new path 
 ```sh
 python -B -X utf8 scripts/merchant.py --template example.xlsx
 python -B -X utf8 scripts/merchant.py order.xlsx --format json
+python -B -X utf8 scripts/merchant.py after.xlsx --before before.xlsx --compare-skus RC-20 RC-12 --worklist actions.xlsx --format json
 ```
+
+For a merchant retest, use two supplied snapshots with the same buyer question, candidates, model labels, market, currency and promotion rules. Omit optional flags for unavailable evidence. Compare the requested pair with `--compare-skus` and export a new Excel worklist with `--worklist` if requested. Explain missing observations. Never infer a change in recommendations from catalog edits alone, or claim to know a model's motive. Comparison labels and the workbook are in Chinese.
 
 Only the full local ZIP includes the browser console. On the user's computer, `python -B -X utf8 scripts/workbench.py --open` starts it on loopback. The Agensi chat package uses the scripts directly. 聊天中可直接粘贴资料或上传表格。需要本地浏览器界面时，请使用完整本地版。
 

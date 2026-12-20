@@ -333,7 +333,7 @@ def _section(text, answer, notes):
     return [{"model": "AI", "action": "recommend", "items": items}]
 
 
-def parse_case(requirements: str, products: str, answers: str) -> tuple[dict, list[str]]:
+def parse_case(requirements: str, products: str, answers: str, *, metadata=None) -> tuple[dict, list[str]]:
     """Return an audit payload and messages about evidence left out of the check."""
     if not all(isinstance(s, str) for s in (requirements, products, answers)):
         raise ValueError("需求、商品和回答都应为文本")
@@ -349,5 +349,7 @@ def parse_case(requirements: str, products: str, answers: str) -> tuple[dict, li
     rows = _section(products, False, notes)
     if not rows:
         raise ValueError("请至少填写一条商品记录")
-    return {"constraints": limits, "products": rows,
-            "answers": _section(answers, True, notes)}, notes.warnings
+    captures = _section(answers, True, notes)
+    if metadata is not None and notes.currencies:
+        metadata["currency"] = next(iter(notes.currencies))
+    return {"constraints": limits, "products": rows, "answers": captures}, notes.warnings

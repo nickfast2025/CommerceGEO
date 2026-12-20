@@ -61,16 +61,19 @@ const sample = {
   answers:'推荐 RC-12，价格 208 元，落地 SKU RC-30，落地价 269 元\n推荐 RC-20，价格 239 元，落地 SKU RC-20，落地价 239 元'
 };
 let current, revision = 0, active = 'tips', dirty = false, sampleKey = 'rice';
+let baseline = null, currency, pair, pairRevision = 0;
 function value() {
-  return {...Object.fromEntries(fields.map(k=>[k,$(k).value])), unclear:$('unclear').checked};
+  return {...Object.fromEntries(fields.map(k=>[k,$(k).value])), unclear:$('unclear').checked, currency};
 }
 function update(data,key) {
+  currency = data.currency;
+  if (!baseline) pair = null;
   for (const k of fields) $(k).value = data[k] || '';
   $('unclear').checked = Boolean(data.unclear);
   $('extra').open = !!data.target;
   sampleKey = $('example').value = key;
   dirty = key === 'custom';
-  active = 'tips';
+  active = baseline ? 'changes' : 'tips';
   reset('请确认资料后点击“检查推荐”。');
 }
 function reset(msg) {
@@ -78,6 +81,8 @@ function reset(msg) {
   current = null;
   $('content').hidden = true;
   $('export').disabled = true;
+  $('worklist').disabled = true;
+  $('outputError').hidden = true;
   $('empty').hidden = false;
   $('empty').replaceChildren(icon('scan'),node('p','',msg));
   $('error').hidden = true;
@@ -88,10 +93,11 @@ function fail(error) {
   $('error').textContent = error.message || '请确认本地服务仍在运行。';
   $('error').hidden = false;
 }
-async function request(url,body) {
+async function request(url,body,binary=false) {
   const opts = body === undefined ? {} :
     {method:'POST',body,headers:{'X-CommerceGEO':'local'}};
   const response = await fetch(url,opts);
+  if (binary && response.ok) return response.blob();
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || '无法读取资料，请检查格式。');
   return data;
@@ -166,12 +172,113 @@ function catalog(panel,result) {
     addPanel(panel,sku+(name?' · '+name:''),badge(row.status),lines);
   }
 }
+function drawTable(panel, table, left, right, isRetest) {
+  if (table.rows.length) {
+    const body = node('tbody','');
+    const heading = node('tr','',...['核对项',left,right].map(t=>node('th','',t)));
+    for (const row of table.rows) {
+      const label = node('th','',row.field);
+      if (row.sku && isRetest) label.append(node('small','',row.sku));
+      body.append(node('tr','',label,node('td','',row.before),
+        node('td',isRetest && row.before!==row.after?'changed':'',row.after)));
+    }
+    panel.append(node('table','diff',node('thead','',heading),body));
+  }
+  for (const note of table.notes) panel.append(node('p','footnote',note));
+}
+function remember(before, count) {
+  if (!before && !current && $('check').disabled) {
+    reset('已移除对照，请点击“检查推荐”重新检查。');
+  }
+  baseline = before;
+  $('baseline').hidden = !before;
+  $('baselineInfo').textContent = before ? '对照已保留 · 修改前 '+count+' 款商品，本页有效' : '';
+  if (!before && current) delete current.comparison;
+}
+function changes(panel,result) {
+  if (baseline && result.comparison) {
+    drawTable(panel,result.comparison,'修改前','本次',true);
+    return;
+  }
+  const ready = !!baseline;
+  const choices = node('div','choices');
+  const box = node('div','how',
+    node('h3','',ready ? '修改前的检查已保存' : '同一个买家需求，改完后有什么变化？'),
+    node('p','',ready ? '更新商品资料，粘贴复测时实际收到的新回答，再点击「检查推荐」。也可直接导入第二份表格或报告。'
+      : '先保存当前检查，再核对修改后的资料和新回答。请保持买家需求、候选顺序和价格口径一致。'),choices);
+  panel.append(box);
+  if (result.warnings.length) {
+    choices.append(node('p','footnote','请先处理未识别的内容，再保存修改前的记录。'));
+    return;
+  }
+  if (!ready) {
+    const pin = node('button','btn accent','保存为修改前');
+    pin.onclick = () => {
+      remember(value(), result.payload.products.length);
+      selectTab('changes');
+    };
+    choices.append(pin);
+  }
+  if (sampleKey === 'rice') {
+    const tryFix = node('button','btn','试试修正示例');
+    tryFix.onclick = () => {
+      if (!ready) remember(value(),result.payload.products.length);
+      // These are explicit synthetic observations. Never edit an imported catalog.
+      update({...sample, products:sample.products+'，适用 1-3 人',
+        answers:sample.answers.replace('RC-30，落地价 269','RC-12，落地价 208')},'custom');
+      dirty=false;
+      run(true);
+    };
+    choices.append(tryFix);
+    box.append(node('p','footnote','虚构示例会把 RC-12 的链接改回 208 元款，并为 RC-20 补入经核实的 1–3 人范围。推荐顺序保持不变。'));
+  }
+}
+function rivals(panel,result) {
+  const skus = result.payload.products.map(p=>p.sku);
+  if (skus.length < 2) {
+    panel.append(node('p','hint','请在商品目录中提供两款或更多可比较的商品。'));
+    return;
+  }
+  if (!pair || !pair.every(s=>skus.includes(s))) {
+    const target = result.report.target || skus.find(s=>result.report.checks[s].missing.length) || skus[0];
+    pair = [target, result.report.eligible.find(s=>s!==target) || skus.find(s=>s!==target)];
+  }
+  const selects = pair.map((sku,i)=>{
+    const select=node('select','',...skus.map(s=>new Option(s,s)));
+    select.value=sku;
+    select.onchange=()=>{
+      if (select.value===pair[1-i]) pair[1-i]=pair[i];
+      pair[i]=select.value;
+      selects[1-i].value=pair[1-i];
+      comparePair();
+    };
+    return select;
+  });
+  const out = node('div','');
+  out.setAttribute('aria-live','polite');
+  panel.append(node('div','pair',node('label','','我的商品',selects[0]),node('label','','对照商品',selects[1])),out);
+  async function comparePair() {
+    const index=++pairRevision;
+    delete result.rivals;
+    out.textContent='正在对照两款商品…';
+    try {
+      const data=await request('/review',JSON.stringify({current:value(),pair}));
+      if (index!==pairRevision || current!==result) return;
+      result.rivals=data.rivals;
+      out.replaceChildren();
+      drawTable(out,data.rivals,pair[0],pair[1],false);
+    } catch(e) {
+      if (index===pairRevision) out.textContent=e.message;
+    }
+  }
+  comparePair();
+}
 function selectTab(key) {
   if (!current) return;
   active = key;
   for (const button of $('tabs').children) button.setAttribute('aria-pressed',button.dataset.tab===key);
   const part = document.createDocumentFragment();
-  ({tips,cards:skuCards,catalog})[key](part,current);
+  ({tips,cards:skuCards,catalog,changes,rivals})[key](part,current);
   $('detail').replaceChildren(part);
   $('detail').scrollTop = 0;
 }
@@ -181,6 +288,7 @@ function show(result) {
   $('empty').hidden = true;
   $('content').hidden = false;
   $('export').disabled = false;
+  $('worklist').disabled = false;
   const cards = report.results.flatMap(r=>r.cards);
   const links = cards.filter(c=>c.landing);
   const wrong = links.filter(c=>!c.landing.matches).length;
@@ -189,6 +297,7 @@ function show(result) {
   if (wrong) headline += ' · '+wrong+' 张卡跳到了其他规格';
   else if (verdict==='catalog') headline += ' · '+ state(report.expected);
   const info = ['需有货',trace(payload.constraints)].filter(Boolean);
+  if (result.currency) info.push(result.currency);
   if (payload.needs_clarification) info.push('需追问');
   const banner = $('verdict');
   banner.className = verdict;
@@ -213,7 +322,7 @@ async function run(scroll=false) {
   const id = revision;
   $('check').disabled = true;
   try {
-    const result = await request('/check',JSON.stringify(value()));
+    const result = await request('/review',JSON.stringify({current:value(),baseline}));
     if (id !== revision) return;
     show(result);
     if (scroll && matchMedia('(max-width: 850px)').matches) $('results').scrollIntoView({behavior:'smooth'});
@@ -236,6 +345,7 @@ async function loadDemo(key) {
   try {
     const data = key==='rice' ? sample : await request('/sample/'+key);
     if (id!==revision) return;
+    remember(null);
     update(data,key);
     await run();
   } catch(e) { if (id===revision) fail(e); }
@@ -252,6 +362,7 @@ async function loadFile(file) {
     if (dirty && !data.answers && !data.requirements && kind !== 'json') {
       data.requirements = $('requirements').value;
       data.unclear = $('unclear').checked;
+      data.currency = currency;
     }
     update(data,'custom');
     await run();
@@ -273,11 +384,35 @@ document.ondragover=e=>{if (e.dataTransfer.types.includes('Files')) {e.preventDe
 document.ondragleave=e=>{if (!e.relatedTarget) $('drop').hidden=true;};
 document.ondrop=e=>{e.preventDefault();$('drop').hidden=true;loadFile(e.dataTransfer.files[0]);};
 for (const button of $('tabs').children) button.onclick=()=>selectTab(button.dataset.tab);
-$('export').onclick=()=>{
-  if (!current) return;
-  const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));
+$('unpin').onclick=()=>{
+  remember(null);
+  if (current) selectTab('changes');
+};
+function download(blob, name) {
+  const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
-  a.download='CommerceGEO-report.json'; a.href=url; a.click();
+  a.download=name; a.href=url; a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('export').onclick=()=>{
+  if (current) download(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}),'CommerceGEO-report.json');
+};
+$('worklist').onclick=async()=>{
+  if (!current) return;
+  const id = revision;
+  $('worklist').disabled=true;
+  $('outputError').hidden=true;
+  try {
+    const chosen=current.rivals ? [current.rivals.target,current.rivals.rival] : null;
+    const blob=await request('/rectification.xlsx', JSON.stringify({current:value(),baseline,pair:chosen}), true);
+    if (revision===id) download(blob,'CommerceGEO-actions.xlsx');
+  } catch(e) {
+    if (id===revision) {
+      $('outputError').textContent='无法生成整改清单。'+e.message;
+      $('outputError').hidden=false;
+    }
+  } finally {
+    if (id===revision) $('worklist').disabled=false;
+  }
 };
 loadDemo('rice');

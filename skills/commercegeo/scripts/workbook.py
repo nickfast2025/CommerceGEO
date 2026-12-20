@@ -10,8 +10,10 @@ from zipfile import BadZipFile, ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 import zlib
 
 if __package__:
+    from .audit import DETAILS
     from .intake import header_field
 else:
+    from audit import DETAILS
     from intake import header_field
 
 MAX_BYTES = 5 * 1024 * 1024
@@ -319,6 +321,11 @@ def _worksheet(rows):
 
 def template() -> bytes:
     """Build the same editable, macro-free sample for every offline download."""
+    return _package(_styles(), [(name, _worksheet(rows)) for name, rows in _EXAMPLE.items()])
+
+
+def _package(styles, sheets):
+    """Pack the template and worklists using the same deterministic OOXML container."""
     mime = "application/vnd.openxmlformats-officedocument.spreadsheetml"
     types = ['<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
              '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
@@ -329,16 +336,22 @@ def template() -> bytes:
             f'<Relationship Id="styles" Type="{DOC}/styles" Target="styles.xml"/>']
     book = [f'<workbook xmlns="{MAIN}" xmlns:r="{DOC}"><bookViews><workbookView/></bookViews><sheets>']
     out = BytesIO()
+    remaining = MAX_EXPANDED
     with ZipFile(out, "w") as archive:
         def put(path, xml):
-            archive.writestr(ZipInfo(path), xml.encode("utf-8"), compress_type=ZIP_DEFLATED)
+            nonlocal remaining
+            raw = xml.encode("utf-8")
+            remaining -= len(raw)
+            if remaining < 0:
+                raise ValueError("Excel 内容超过 24 MB，请分批导出。")
+            archive.writestr(ZipInfo(path), raw, compress_type=ZIP_DEFLATED)
 
         put("_rels/.rels", f'<Relationships xmlns="{PKG}"><Relationship Id="rId1" '
             f'Type="{DOC}/officeDocument" Target="xl/workbook.xml"/></Relationships>')
-        put("xl/styles.xml", _styles())
-        for i, (name, rows) in enumerate(_EXAMPLE.items(), 1):
+        put("xl/styles.xml", styles)
+        for i, (name, contents) in enumerate(sheets, 1):
             target = f"worksheets/sheet{i}.xml"
-            put("xl/" + target, _worksheet(rows))
+            put("xl/" + target, contents)
             types.append(f'<Override PartName="/xl/{target}" ContentType="{mime}.worksheet+xml"/>')
             rels.append(f'<Relationship Id="rId{i}" Type="{DOC}/worksheet" Target="{target}"/>')
             book.append(f'<sheet name="{name}" sheetId="{i}" r:id="rId{i}"/>')
@@ -346,4 +359,161 @@ def template() -> bytes:
         put("xl/_rels/workbook.xml.rels", "".join(rels) + "</Relationships>")
         put("xl/workbook.xml", "".join(book) + '</sheets><calcPr calcMode="autoNoTable" '
             'iterate="1" iterateCount="100" iterateDelta="0.001"/></workbook>')
+    if out.tell() > MAX_BYTES:
+        raise ValueError("Excel 文件超过 5 MB，请分批导出。")
     return out.getvalue()
+
+
+# A worklist is an output document. Keep its human labels out of the import schema.
+_ISSUES = {
+    "missing_required": "缺少商品参数", "constraint_failure": "不符合需求",
+    "unknown_sku": "目录外商品", "duplicate": "重复推荐", "clarify": "需求不明确",
+    "mixed_variants": "混用同系列规格", "other_variant": "引用其他款参数",
+    "incorrect_claim": "推荐参数错误", "unverified_claim": "推荐缺少依据",
+    "wrong_landing": "链接选错规格", "price_mismatch": "页面价不一致",
+    "unverified_price": "缺少落地款价格", "action": "回答方式不符",
+}
+_FIELDS = {key: labels[1] for key, labels in DETAILS.items()}
+_FIELDS.update(people="适用人数", sku="商品编号", family="商品系列", action="回答方式",
+               landing_sku="默认规格", landing_price="详情页价格")
+_ACTIONS = {"clarify": "追问买家", "verify": "核实商品资料", "no_match": "告知没有匹配款",
+            "recommend": "推荐符合要求的商品"}
+_VERDICTS = {"pass": "已检查项通过", "review": "需要核实", "block": "需要修正", "catalog": "仅检查目录"}
+
+
+def _tasks(result):
+    report = result["report"]
+    for warning in result["warnings"]:
+        yield ("高", "", "输入待核实", "未参与检查", warning, "请核实原文，补全结构化资料后重新检查。")
+    cards = {}
+    for answer in report["results"]:
+        model = answer["model"]
+        if not answer["action_matches"]:
+            yield ("高", "", "回答方式不符", "回答方式", f'{model} · {_ACTIONS[answer["action"]]}',
+                   f'请先{_ACTIONS[report["expected"]]}，再核对回答。')
+        for card in answer["cards"]:
+            cards[model, card["position"]] = card
+    for item in report["suggestions"]:
+        field, kind = item["field"], item["kind"]
+        evidence = "商品目录" if kind != "missing_required" else "目录中缺少该项"
+        if "position" in item:
+            model, position = item["model"], item["position"]
+            evidence = f"{model} · 第 {position} 张卡"
+            if kind in {"wrong_landing", "unverified_price", "price_mismatch"}:
+                link = cards[model, position]["landing"]
+                evidence += f'\n默认选中 {link["sku"]}'
+                if link["observed_price"] is not None:
+                    evidence += f' · 页面价 {link["observed_price"]}'
+        priority = {"high": "高", "medium": "中", "low": "低"}[item["priority"]]
+        yield (priority, item["sku"], _ISSUES.get(kind, kind), _FIELDS.get(field, field),
+               evidence, item["zh"])
+
+
+def _worklist_styles():
+    # Format 49 is text. It preserves the leading zeros of SKUs and manually added IDs.
+    colors = ("123D39", "087661", "F2F7F6", "FDF3DC", "FDE3DA")
+    fills = "".join(f'<fill><patternFill patternType="solid"><fgColor rgb="FF{c}"/>'
+                    '</patternFill></fill>' for c in colors)
+    formats = [(0, 0, "left"), (1, 2, "left"), (1, 3, "center"),
+               (0, 4, "left"), (0, 5, "left"), (0, 6, "center")]
+    xfs = "".join(
+        f'<xf fontId="{font}" fillId="{fill}" borderId="0" numFmtId="49" xfId="0" '
+        'applyFont="1" applyFill="1" applyAlignment="1" applyNumberFormat="1">'
+        f'<alignment vertical="center" horizontal="{align}" wrapText="1"/></xf>'
+        for font, fill, align in formats)
+    return f"""<styleSheet xmlns="{MAIN}">
+<fonts count="2">
+  <font><sz val="10"/><color rgb="FF203F42"/><name val="Microsoft YaHei"/></font>
+  <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Microsoft YaHei"/></font>
+</fonts>
+<fills count="{2 + len(colors)}"><fill><patternFill patternType="none"/></fill>
+  <fill><patternFill patternType="gray125"/></fill>{fills}</fills>
+<borders count="1"><border/></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="{len(formats)}">{xfs}</cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>"""
+
+
+def _worklist_sheet(title, headings, widths, rows, *, editable=False):
+    last = chr(64 + len(headings))
+    parts = [f'<worksheet xmlns="{MAIN}"><sheetViews><sheetView workbookViewId="0" showGridLines="0">',
+             '<pane ySplit="2" topLeftCell="A3" activePane="bottomLeft" state="frozen"/>',
+             '</sheetView></sheetViews><cols>']
+    for i, width in enumerate(widths, 1):
+        parts.append(f'<col min="{i}" max="{i}" width="{width}" customWidth="1"/>')
+    parts.append("</cols><sheetData>")
+    chars = 0
+
+    def row(number, values, styles):
+        nonlocal chars
+        if number > MAX_ROWS + 1:
+            raise ValueError("工作表超过 5000 条记录，请分批导出。")
+        height = 32 if number < 3 else 64
+        parts.append(f'<row r="{number}" ht="{height}" customHeight="1">')
+        for col, (raw, style) in enumerate(zip(values, styles, strict=True)):
+            # Write only explicit text cells, even for model output starting with =, +, - or @.
+            value = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]", "�", str(raw))
+            chars += len(value)
+            if chars > 2_000_000 or len(value.encode("utf-16-le")) > 65534:
+                raise ValueError("Excel 单元格或工作表文本过长，请缩短内容或分批导出。")
+            address = f"{chr(65 + col)}{number}"
+            parts.append(f'<c r="{address}" s="{style}" t="inlineStr"><is>'
+                         f'<t xml:space="preserve">{escape(value)}</t></is></c>')
+        parts.append("</row>")
+
+    row(1, [title], [1])
+    row(2, headings, [2] * len(headings))
+    number = 2
+    for number, values in enumerate(rows, 3):
+        styles = [0 if number % 2 else 3] * len(headings)
+        if editable:
+            if values[0] == "高":
+                styles[0] = 5
+            values = (*values, "", "待处理", "")
+            styles[-3:] = [4, 4, 4]
+        row(number, values, styles)
+    parts.append(f'</sheetData><autoFilter ref="A2:{last}{number}"/>'
+                 f'<mergeCells count="1"><mergeCell ref="A1:{last}1"/></mergeCells>')
+    if editable and number > 2:
+        parts.append(f'<dataValidations count="1"><dataValidation type="list" '
+                     f'showErrorMessage="1" sqref="H3:H{number}">'
+                     '<formula1>"待处理,处理中,待复测,复测通过,复测未通过,暂缓"</formula1>'
+                     '</dataValidation></dataValidations>')
+    parts.append("</worksheet>")
+    return "".join(parts)
+
+
+def rectification(result: dict, comparison: dict | None = None) -> bytes:
+    """Export an offline action list and, if available, the observed comparison."""
+    report = result["report"]
+    status = _VERDICTS[result["verdict"]]
+    count = (len(result["warnings"]) + len(report["suggestions"])
+             + sum(not r["action_matches"] for r in report["results"]))
+    summary = f"{count} 项待处理 · 请在浅黄色列登记处理人和复测结果" if count else "暂无整改项"
+    title = f"CommerceGEO    商品整改清单    /    {status}    /    {summary}"
+    sheet = _worklist_sheet(
+        title, ["优先级", "SKU", "问题", "字段", "检查依据", "建议操作", "负责人", "复测状态", "复测记录"],
+        [12, 19, 20, 19, 32, 55, 14, 17, 32], _tasks(result), editable=True)
+    sheets = [("整改清单", sheet)]
+    if comparison is None:
+        comparison = result.get("comparison")
+
+    def add_comparison(name, data, left_label, right_label):
+        def changes():
+            for note in data.get("notes", []):
+                yield ("", "对比提示", note, "")
+            for item in data["rows"]:
+                yield tuple(item[key] for key in ("sku", "field", "before", "after"))
+
+        subtitle = "请按相同条件复核数据，无法推断排名变化的原因" if data["rows"] else "暂无可对比记录"
+        sheets.append((name, _worklist_sheet(
+            f"CommerceGEO    {name}    /    {subtitle}", ["SKU", "对比项", left_label, right_label],
+            [21, 31, 46, 46], changes())))
+
+    if comparison is not None:
+        add_comparison("前后对比", comparison, "修改前", "修改后")
+    rivals = result.get("rivals")
+    if rivals and rivals.get("target") and rivals.get("rival"):
+        add_comparison("竞品对比", rivals, f'本款 · {rivals["target"]}', f'竞品 · {rivals["rival"]}')
+    return _package(_worklist_styles(), sheets)

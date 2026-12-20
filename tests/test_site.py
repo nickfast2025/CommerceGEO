@@ -84,6 +84,27 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(case["query"], row["query"])
             self.assertEqual(case["versions"], row["versions"])
 
+    def test_merchant_demo_checks_the_same_two_cards_after_each_edit(self):
+        build(self.out)
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="#merchant"', html)
+        self.assertEqual(html.count('id="merchant"'), 1)
+        self.assertEqual(re.findall(r'data-card="(\w+)"', html), ["link", "listing"])
+        self.assertEqual(re.findall(r'data-evidence="(\w+)"', html), ["fits", "outside"])
+        demo = json.loads(html.split('id="payload">')[1].split("</script>")[0])["merchant"]
+        original, fixed = demo["original"], demo["fixed"]
+        self.assertEqual(original["unknown"], {
+            "destination": "RC-30", "price": 269, "people": None,
+            "matched": 1, "qualified": 1, "verdict": "block",
+        })
+        for evidence, people, qualified, verdict in (
+            ("unknown", None, 1, "review"), ("fits", [1, 3], 2, "pass"), ("outside", [3, 4], 1, "block")
+        ):
+            with self.subTest(evidence=evidence):
+                self.assertEqual(original[evidence], dict(original["unknown"], people=people, qualified=qualified))
+                self.assertEqual(fixed[evidence], dict(original[evidence], destination="RC-12",
+                                                       price=208, matched=2, verdict=verdict))
+
     def test_build_rejects_extra_files_without_removing_them(self):
         self.out.mkdir()
         local = self.out / "private.json"
@@ -111,8 +132,11 @@ class SiteTests(unittest.TestCase):
                             self.assertEqual(url.query, "lang=zh", link)
                         if url.fragment:
                             text = (EXAMPLES / page).read_text(encoding="utf-8")
-                            data = json.loads(text.split('id="data">')[1].split("</script>")[0])
-                            self.assertIn(url.fragment, {r["id"] for r in data["runs"][0]["rows"]}, link)
+                            if page == "index.html":
+                                self.assertIn(url.fragment, re.findall(r'<section [^>]*\bid="([^"]+)"', text), link)
+                            else:
+                                data = json.loads(text.split('id="data">')[1].split("</script>")[0])
+                                self.assertIn(url.fragment, {r["id"] for r in data["runs"][0]["rows"]}, link)
                         continue
                     if not link.startswith(("https://", "#")):
                         # A translation directory is also a valid repository link.

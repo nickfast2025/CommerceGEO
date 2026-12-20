@@ -53,7 +53,31 @@ details[open] summary{margin-bottom:9px}
 .primary{position:relative;background:var(--teal);border:1px solid var(--teal);color:white;font-size:15px;height:46px;width:100%;margin-top:18px}
 .primary:hover{background:#085540}
 kbd{position:absolute;right:14px;font-family:inherit;line-height:20px;font-size:11px;font-weight:400;border:1px solid #ffffff56;border-radius:5px;padding:0 6px;color:#e7fbf4}
-#export{color:var(--teal);font-weight:600}
+#worklist{color:var(--teal);font-weight:600}
+#export{color:var(--muted)}
+.results .panel-head{flex-wrap:wrap}
+#outputError{color:var(--red);margin:12px 20px}
+#baseline,.pair,.choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#baseline{justify-content:space-between;font-size:13px;padding:9px 24px;background:#edf5f2;color:var(--teal)}
+#baseline .plain{text-decoration:underline;text-underline-offset:3px}
+#baseline span{flex:1;overflow-wrap:anywhere}
+.how{padding:18px 0 14px}
+.how p,.footnote{line-height:1.75;font-size:13px}
+.footnote{margin:8px 0 11px}
+.choices{margin-top:14px}
+.choices .btn{font-size:13px;padding:6px 11px}
+.choices .accent{color:#fff;background:var(--teal);border-color:var(--teal)}
+.choices .btn.accent:hover{background:#0c5645;color:#fff}
+.pair{padding-top:14px}
+.pair label{flex:1;min-width:80px;font-size:12px;color:var(--muted)}
+.pair select{display:block;width:100%;max-width:100%;margin-top:4px;color:var(--ink)}
+.diff{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px;text-align:left;margin:10px 0 14px}
+.diff td,.diff th{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.diff thead{background:var(--soft);color:#405957}
+.diff tbody th{font-weight:500}
+.diff th:first-child{width:40%}
+.diff small{display:block;font-size:11px}
+.diff td.changed{color:var(--teal);font-weight:600}
 #verdict{margin:20px 24px 0;border-radius:11px;padding:15px 16px;display:flex;gap:12px;align-items:flex-start;color:var(--teal);background:#e8f6ef}
 #verdict svg{height:22px;width:22px;margin-top:2px}
 #verdict.block{color:var(--red);background:#fff2ed}
@@ -65,7 +89,7 @@ kbd{position:absolute;right:14px;font-family:inherit;line-height:20px;font-size:
 .stat+.stat{border-left:1px solid var(--line)}
 .stat strong{font-size:23px;font-weight:650;line-height:1.25;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--muted)}
-#tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);padding:0 24px}
+#tabs{display:flex;gap:clamp(12px,1.6vw,24px);border-bottom:1px solid var(--line);padding:0 24px;flex-wrap:wrap}
 #tabs button{padding:9px 0 11px;color:var(--muted);font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
 #tabs [aria-pressed=true]{color:var(--teal);border-color:var(--teal)}
 #detail{padding:0 24px;max-height:450px;overflow-y:auto;overscroll-behavior:contain;min-height:214px}
@@ -125,7 +149,9 @@ h3{font-size:15px;margin-bottom:5px}
   .wrap{width:92%}.bar{gap:8px}.local{display:none}.help{border:none}
   .panel-head{gap:10px;min-height:56px;padding:12px 15px}
   h2{font-size:16px;gap:6px}.controls{gap:9px}.btn{padding:8px 13px}.brand{font-size:19px}
-  #tabs{gap:20px}#stats{padding:19px 7px}.stat span{font-size:12px}.stat strong{font-size:20px}
+  #tabs{gap:0 12px;font-size:13px}#stats{padding:19px 7px}.stat span{font-size:12px}.stat strong{font-size:20px}
+  #baseline{padding:8px 15px}.results .plain{font-size:12px;gap:4px}
+  #tabs button{font-size:12px}.results .panel-head{gap:9px}.diff td,.diff th{padding:7px 4px}
   .tip p{margin:8px 0 0}.tiptitle{gap:7px}.tiptitle strong{font-size:14px}
   .tiptitle .identity{font-size:12px}.tiptitle .identity small{display:none}
   footer span+span{display:none}select{max-width:43%}#verdict strong{font-size:15px}
