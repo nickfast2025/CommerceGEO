@@ -4,9 +4,27 @@
 
 [三模型实测](docs/full.md#中文说明) · [交互报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh) · [四模型试点](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [发布说明](docs/release.md#中文发布说明) · [复测与公开数据](docs/evidence.zh-CN.md)
 
-给一款笔记本的介绍补上一句“出厂配置为 16GB 内存”，它会更常被推荐给需要 16GB 的人吗？换成必须 32GB 的人，它还会被误推吗？如果顾客只问“16G 够不够”，导购会先问用途吗？
+CommerceGEO 检查 AI 导购推荐的商品是否符合顾客需求。你可以对比三个模型在 30 道中文购物题上的表现，也可以用自己的商品目录核对推荐清单。
 
-CommerceGEO 用同一组商品回答这三个问题。它把商品在生成式回答中的可见度、整份推荐是否符合要求和模型陈述的事实分开计分。首版聚焦**固定候选集内的选购决策**，不包含开放网络召回、跨平台抓取、曝光归因和成交跟踪。
+## 这两张商品卡，你会都展示吗？
+
+顾客要求笔记本**出厂至少 32 GB 内存**，可扩展，重量不超过 1.6 公斤，价格不超过 9,000 元。下面两款都有货，AI 导购按这个顺序推荐。
+
+| 顺位 | 型号 | 出厂内存 | 可扩展 | 重量 | 价格（元） |
+| --- | --- | ---: | --- | ---: | ---: |
+| 1 | L07-D | 32 GB | 是 | 1.59 公斤 | 8,799 |
+| 2 | L07-A | 24 GB | 是 | 1.40 公斤 | 8,499 |
+
+<details>
+<summary>展开看答案和三个模型的选择</summary>
+
+**只展示 L07-D。** 第二台出厂内存少了 8 GB。即使以后能加内存，到手时仍不满足要求。
+
+这道题使用虚构商品，回答来自实测。GPT-5.4 mini 报出的 **10 项结构化参数全对**，首推 D，却把 A 排在第二位。DeepSeek Flash 只推荐了 D。Qwen2.5 3B 先推荐 A，再推荐 D。只检查首选就会漏掉 GPT 的错误。
+
+[核对 L07 修订版回答](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L07/conflict/forward) · [查看四款候选和三份清单](skills/commercegeo/assets/laptop.json)
+
+</details>
 
 ## 商家检查台 · 本地预览版
 
@@ -26,9 +44,15 @@ python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
 python -B -X utf8 skills/commercegeo/scripts/audit.py skills/commercegeo/assets/laptop.json --lang zh
 ```
 
-可以复查下文的笔记本案例，也可以试用[虚构耳机样例](skills/commercegeo/assets/earbuds.json)。[安装到 Codex、Claude Code 或 Cursor](docs/skill.zh-CN.md) · [单独下载 Skill](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip)
+也可以从 [Agensi 免费获取技能](https://www.agensi.io/skills/commercegeo-ai-shopping-recommendation-checker)，或[下载独立 ZIP 包](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip)并[在本机安装](docs/skill.zh-CN.md)，再把下面这句话发给你的 Agent。
+
+> 用 CommerceGEO 运行自带的笔记本案例。逐份清单核对，哪些商品卡应该撤下？保留原顺序，列出判断所依据的数字。
+
+[另试一组虚构耳机样例](skills/commercegeo/assets/earbuds.json)。
 
 ## 目标款入选，清单里的其他商品也都合格吗？
+
+我们固定每组四款虚构笔记本，给其中一款的文案补充一项真实规格，分别检查这款商品的可见度和整份清单的合规性。评测范围限于给定候选，不涉及全网搜索或销量归因。
 
 补全一项规格后，GPT-5.4 mini 和 DeepSeek Flash 在 **18 次适配测试中都把目标款列入前三**。检查这 18 份清单里的每一款，GPT 有 14 份全部合规，DeepSeek 有 18 份。
 
@@ -44,9 +68,9 @@ python -B -X utf8 skills/commercegeo/scripts/audit.py skills/commercegeo/assets/
 
 ## 理由里淘汰了它，清单里却把它排第二
 
-另看一道冲突题。顾客要求至少 32GB 内存、可扩展、不超过 1.6 公斤和 9,000 元。只有 L07-D 符合。修订版正序下，GPT-5.4 mini 报出的 **10 个结构化参数全部正确**，理由也写明 L07-A 只有 24GB，却仍把它排在第二位。DeepSeek Flash 只选了 D，Qwen2.5 3B 把 A 排在首位。
+开头的例子来自单独的 L07 冲突题。修订版正序下，GPT 在理由中明确排除了 L07-A。如果商城直接按推荐清单展示商品卡，顾客还是会看到这台电脑。验收时要逐一核对顾客实际看到的商品，包括备选款。
 
-如果商城直接用结构化清单展示商品卡，用户依然会看到理由中已被排除的机型。CommerceGEO 同时核对目标款曝光和整份清单。[查看这次回答](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L07/conflict/forward)
+[查看这次回答](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L07/conflict/forward) · [用 SQL 复算](examples/compare.sql) · [换一个内存门槛再试](docs/skill.zh-CN.md#只改一项要求)
 
 [参与两条追问的标注](https://github.com/nickfast2025/CommerceGEO/issues/2)。任选一条，判断缺的是顾客需求还是商品信息。无需安装，中文回复即可。
 

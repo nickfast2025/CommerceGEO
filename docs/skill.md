@@ -25,6 +25,16 @@ The first example replays [one recorded decision](https://nickfast2025.github.io
 
 The second example is synthetic. With active noise cancellation, a buyer needs eight hours per charge. Buds-A lasts six hours. Buds-B meets both limits exactly. Buds-C lacks a comparable battery measurement. Confirm that measurement with the seller before claiming nine hours.
 
+## Change one requirement
+
+What if the shopper accepts **24 GB**? Make a copy of `assets/laptop.json` called `try-24.json` next to `SKILL.md`. Change only `constraints.min_ram_gb` from `32` to `24`. Keep the products, their order and the recorded answers intact.
+
+```sh
+python -B -X utf8 scripts/audit.py try-24.json
+```
+
+L07-A and L07-D now qualify, so all three saved lists pass. GPT's verified facts stay at 10/10. You changed the acceptance rule and rescored the same answers. This exercise cannot tell you how a model would respond to a different question.
+
 ## Install in an agent
 
 Copy the entire extracted `commercegeo` folder to **one** location for your client. The folder should contain `SKILL.md` directly. From a source checkout, copy [skills/commercegeo](../skills/commercegeo), which is separate from the benchmark's Python package.

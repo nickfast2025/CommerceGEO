@@ -25,6 +25,16 @@ python -B -X utf8 scripts/audit.py assets/earbuds.json --lang zh
 
 第二条命令使用虚构耳机样例。客户要求开启主动降噪后单次连续播放至少 8 小时。Buds-A 只能播放 6 小时，Buds-B 刚好达到续航和价格边界。Buds-C 缺少同等条件下的续航数据，需向商家核实后才能声称它能播放 9 小时。
 
+## 只改一项要求
+
+如果顾客接受 **24 GB** 呢？将 `assets/laptop.json` 复制到 `SKILL.md` 所在目录，命名为 `try-24.json`。只把 `constraints.min_ram_gb` 从 `32` 改为 `24`，保留原商品、顺序和回答。
+
+```sh
+python -B -X utf8 scripts/audit.py try-24.json --lang zh
+```
+
+此时 L07-A 和 L07-D 都合格，三份清单全部通过。GPT 核实正确的参数仍是 10/10。这里用新门槛复评原记录，无法据此推断模型面对新问题时会怎样回答。
+
 ## 安装到 Agent
 
 将解压后的整个 `commercegeo` 文件夹复制到所用客户端对应的一个目录下。打开该文件夹应能直接看到 `SKILL.md`。下载了完整源码的用户，请复制 [skills/commercegeo](../skills/commercegeo)，仓库根目录下的同名文件夹是评测程序。
