@@ -64,7 +64,7 @@ Clarification frequency is the raw count of `clarify` actions across the six `un
 | examples/deepseek-L01.json | 6/6 | 100% | 6 | 0 | 0 | 0 |
 | examples/openai-L01.json | 1/6 | 17% | 1 | 0 | 0 | 0 |
 
-Qwen3 4B clarifies half as often as DeepSeek Flash, and every Qwen follow-up asks about the product while every DeepSeek follow-up asks the shopper. Frequency alone hides this difference, and the current action score treats rows 1 and 5 as equivalent.
+In these six trials, Qwen3 4B asked for clarification four times and DeepSeek Flash six times. Every Qwen follow-up asks about the product while every DeepSeek follow-up asks the shopper. Frequency alone hides this difference, and the current action score treats rows 1 and 5 as equivalent.
 
 ## Independent annotation protocol
 
