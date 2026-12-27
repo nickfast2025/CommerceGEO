@@ -2,8 +2,10 @@
 
 if __package__:
     from .audit import DETAILS, RULES, _show
+    from .history import validate_time
 else:
     from audit import DETAILS, RULES, _show
+    from history import validate_time
 
 
 STATUS = {"eligible": "符合条件", "excluded": "不符合", "unverified": "待核实"}
@@ -81,7 +83,8 @@ def _observations(answer, card):
     link = card.get("landing", {})
     values = {"首次排名": f"第 {card['position']} 名"}
     if card["claim_status"] != "not_checked":
-        values["推荐参数与目录"] = MATCH[card["claim_status"]]
+        store = "offer_status" in link or card.get("offer_unobserved")
+        values["推荐参数核验" if store else "推荐参数与目录"] = MATCH[card["claim_status"]]
     if "price" in card["verified"]:
         values["推荐价"] = _value("price", card["verified"]["price"])
     for issue in card["fact_issues"]:
@@ -90,9 +93,16 @@ def _observations(answer, card):
     if link:
         values["落地 SKU"] = link["sku"]
         values["跳转规格"] = "一致" if link["matches"] else "跳错款"
+        if "offer_status" in link:
+            values["落地店铺"] = link["seller"] or "未采集"
+            values["店铺报价"] = _value("price", link["offer_price"])
+            values["店铺库存"] = _value("stock", link["offer_stock"])
+            values["店铺核验"] = {"match": "一致", "sold_out": "无货", "over_budget": "超预算",
+                                  "price_mismatch": "报价不一致", "unverified": "待核实"}[link["offer_status"]]
         if link["observed_price"] is not None:
             values["落地价"] = _value("price", link["observed_price"])
-            values["落地价与落地款目录价"] = MATCH[link["price_status"]]
+            label = "落地价与店铺报价" if "offer_status" in link else "落地价与落地款目录价"
+            values[label] = MATCH[link["price_status"]]
     return values
 
 
@@ -108,7 +118,22 @@ def _answer_rows(sku, model, left, right, *, only_changes):
 
 
 def _products(result):
-    return {p["sku"]: p for p in result["payload"]["products"]}
+    # SKU-level prices have no single meaning across multiple sellers.
+    offered = {o["sku"] for o in result["payload"].get("offers", [])}
+    return {p["sku"]: (dict(p, price=None, stock=None) if p["sku"] in offered else p)
+            for p in result["payload"]["products"]}
+
+
+def _offer_changes(before, after):
+    old, new = ({(o["sku"], o["seller"]): o for o in payload.get("offers", [])}
+                for payload in (before, after))
+    for key in dict.fromkeys([*old, *new]):
+        sku, seller = key
+        for field, name in (("price", "报价"), ("stock", "库存")):
+            a, b = (_value(field, snapshot[key].get(field)) if key in snapshot else "未采集"
+                    for snapshot in (old, new))
+            if a != b:
+                yield _row(sku, f"{seller} · {name}", a, b)
 
 
 def _skip(message):
@@ -128,9 +153,15 @@ def changes(baseline, current):
             and baseline["currency"] != current["currency"]):
         return _skip("两次价格的币种不同，请统一币种后再比较。")
 
+    if baseline.get("source") != current.get("source"):
+        return _skip("采集来源不同或缺失，请使用相同渠道的记录复测。")
+    start, end = baseline.get("observed_at"), current.get("observed_at")
+    if (start or end) and (not start or not end or validate_time(start) >= validate_time(end)):
+        return _skip("请核对两次采集时间。复测记录应晚于原始记录，且两次都应带时区。")
+
     a, b = _products(baseline), _products(current)
     reports = baseline["report"], current["report"]
-    rows, notes = [], []
+    rows, notes = list(_offer_changes(before, after)), []
     for sku in dict.fromkeys([*a, *b]):
         if sku not in a or sku not in b:
             rows.append(_row(sku, "商品目录", "在目录中" if sku in a else "未收录",
@@ -206,8 +237,10 @@ def rivals(result, target, rival):
                 continue
             if task["kind"] in {"missing_required", "constraint_failure"}:
                 notes.append(f"{sku} · {task['zh']}")
-            elif task["kind"] in {"wrong_landing", "price_mismatch"}:
+            elif task["kind"] in {"wrong_landing", "price_mismatch"} or task["kind"].startswith("offer_"):
                 notes.append(f"{task['model']} · {sku} 第 {task['position']} 张卡 · {task['zh']}")
+    if any("by_seller" in checks[sku] for sku in (target, rival)):
+        notes.append("多店商品的价格与库存按具体落地店铺核对，未记录店铺时不能用其他店铺的报价替代。")
     if checks[target]["status"] == checks[rival]["status"] == "eligible":
         notes.append("两款均满足已知条件。请在同一问法下复测，并核对实际跳转的规格和价格。")
     return {"rows": rows, "notes": notes}

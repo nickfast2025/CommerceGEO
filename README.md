@@ -6,6 +6,8 @@
 
 **[Try fixing both cards in your browser →](https://nickfast2025.github.io/CommerceGEO/?lang=en#merchant)**　[Download the local workbench source ZIP](https://github.com/nickfast2025/CommerceGEO/archive/refs/heads/main.zip)
 
+**[Same SKU, three stores →](https://nickfast2025.github.io/CommerceGEO/?lang=en#offers)** The AI quotes ¥208. One store can deliver at that price, one charges ¥229 and one is sold out. Switch stores to see which links pass. [Sample JSON](skills/commercegeo/assets/offers.json) · [Save a local retest](docs/merchant.md#seller-offers-and-history)
+
 | Rice cooker demo | Before | Simulated retest |
 | --- | --- | --- |
 | First card recommends RC-12 | Opens RC-30 at ¥269 | Opens RC-12 at ¥208 |

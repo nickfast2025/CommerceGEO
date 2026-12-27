@@ -110,6 +110,28 @@ def merchant_demo():
     return snapshots
 
 
+def offer_demo():
+    """Keep the recommendation fixed and check each fictional landing page."""
+    sample = ROOT / "skills" / "commercegeo" / "assets" / "offers.json"
+    baseline = json.loads(sample.read_text(encoding="utf-8"))
+    destinations = {}
+    for page in [*baseline["offers"], {"price": 208}]:
+        case = deepcopy(baseline)
+        card = case["answers"][0]["items"][0]
+        card["landing_price"] = page["price"]
+        if "seller" in page:
+            card["landing_seller"] = page["seller"]
+        else:
+            card.pop("landing_seller", None)
+        result = audit.audit(case)["results"][0]
+        link = result["cards"][0]["landing"]
+        destinations[page.get("seller", "unknown")] = {
+            "verdict": result["verdict"], "status": link["offer_status"],
+            "quoted": link["quoted_price"], "price": link["observed_price"], "stock": link["offer_stock"],
+        }
+    return destinations
+
+
 def assemble():
     first = EXAMPLES / "qwen25-3b.json"
     other = EXAMPLES / "qwen3-4b-L01.json"
@@ -123,6 +145,7 @@ def assemble():
     )])
     data = demo_data(main)
     data["merchant"] = merchant_demo()
+    data["offers"] = offer_demo()
     data["full"] = {
         "k": full["k"], "data_hash": full["data_hash"],
         "excluded_questions": full["excluded_questions"],

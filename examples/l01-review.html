@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CommerceGEO · L01</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f1;color:#142f39;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:820px;margin:auto;padding:0 24px 48px}
+header,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #ccd8d4;padding:18px 0;margin-bottom:30px}
+.brand{font-size:21px;letter-spacing:-.6px;font-weight:800}.brand span{color:#08786b}
+code{font:600 13px/1.5 monospace;color:#08675e;letter-spacing:1px}
+button,select,input,textarea,a{font:inherit;color:inherit}
+button,select,a{cursor:pointer;border:1px solid #bccbc7;background:#fff;border-radius:9px;padding:8px 15px;text-decoration:none;font-weight:600}
+select{font-size:15px}h1{font-size:clamp(27px,4.2vw,39px);line-height:1.23;margin:9px 0 16px;letter-spacing:-.8px}
+p{margin:8px 0}.sub,small{color:#46616a;font-size:15px}
+.intro{margin:22px 0 25px;padding:16px 20px;background:#e5efea;border-left:4px solid #08786b;border-radius:0 12px 12px 0}
+.intro strong{font-size:18px}
+nav{justify-content:flex-start}nav button{flex:1;padding:10px 3px;font-size:15px}
+button[aria-pressed=true],.primary{color:white;background:#07695e;border-color:#07695e}
+button:hover,select:hover,a:hover{box-shadow:0 0 0 2px #a1cfc3}
+section{background:#fff;border:1px solid #d3dfd9;border-radius:16px;padding:clamp(16px,3.6vw,28px);margin-top:12px}
+blockquote{margin:8px 0 18px;font-weight:600;font-size:20px;line-height:1.55}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.label{font-weight:600;padding:0;display:block;margin:0 0 7px}
+.choices{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:8px}
+.choices label{border:1px solid #d3dfd9;border-radius:9px;padding:10px;cursor:pointer;display:flex;gap:7px;align-items:center}
+label:has(input:checked){background:#ecf8f3;color:#075c50;border-color:#08786b}
+input[type=radio]{accent-color:#08786b;flex-shrink:0}
+.label,footer{margin-top:18px}
+input[type=text],textarea{width:100%;padding:11px;border:1px solid #b9cbc7;border-radius:8px}
+:focus-visible{outline:3px solid #e39927;outline-offset:3px}
+textarea{resize:vertical;min-height:160px;font:14px/1.6 ui-monospace,monospace;margin:12px 0}
+#message{color:#9c391c}#preview{border-top:1px solid #c9d9d4;margin-top:18px;padding-top:15px}
+@media(max-width:500px){main{padding:0 14px 30px}.choices{grid-template-columns:1fr}nav button{font-size:13px}header{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Commerce<span>GEO</span></div>
+<select id="lang" aria-label="语言 / Language / Idioma">
+<option value="zh">简体中文</option><option value="en">English</option><option value="pt">Português (BR)</option>
+</select></header>
+<code>L01 &nbsp; / &nbsp; COMMERCEGEO &nbsp; · &nbsp; 06</code>
+<h1 data-t="title"></h1><p class="sub" data-t="hint"></p>
+<div class="intro"><strong data-t="query"></strong><p data-t="context"></p></div>
+<nav id="tabs" aria-label="A, B, C"></nav>
+<section>
+<code id="number"></code>
+<blockquote id="quote"></blockquote>
+<fieldset><legend data-t="who"></legend><div class="choices" id="choices"></div></fieldset>
+<label class="label" for="evidence" data-t="evidence"></label>
+<input type="text" id="evidence" maxlength="300" autocomplete="off">
+<small data-t="help"></small>
+<label class="label" for="unknown" data-t="unknown"></label>
+<input type="text" id="unknown" maxlength="350" autocomplete="off">
+<p class="sub" id="progress" aria-live="polite"></p>
+</section>
+<section>
+<fieldset><legend data-t="read"></legend><div class="choices" id="exposure"></div></fieldset>
+<p class="sub" data-t="privacy"></p>
+<p id="message" role="alert"></p>
+<button class="primary" type="button" id="make" data-t="make"></button>
+<div id="preview" hidden>
+<label class="label" for="draft" data-t="draft"></label>
+<textarea id="draft" readonly></textarea>
+<div class="actions"><button type="button" class="primary" id="copy" data-t="copy"></button>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/nickfast2025/CommerceGEO/issues/6" data-t="open"></a></div>
+<p id="status" role="status"></p>
+</div>
+</section>
+<footer class="sub" data-t="footer"></footer>
+</main>
+<script>
+const strings = {
+  zh:{
+    title:"AI 追问的这件事，谁能回答？",
+    hint:"请先独立判断，再看其他人的标注。A、B 任选一题即可，也可以都做。C 是补充题。",
+    query:"“上大学买电脑，卖家说 16G 够了。我预算五千，怎么判断适不适合我？”",
+    context:"商品 L01-B 标明内存不可升级，未写出厂容量。学生还没说专业和需要用到的软件。",
+    lines:["L01-B内存容量未明确，需确认是否支持16GB配置","请补充你的专业/常用软件、是否玩游戏、对重量和续航的要求，以及预算能否略超","L01-B内存容量未在目录中明确指定，需确认是否提供16GB及以上选项以满足大学学习需求。"],
+    optional:"选做", who:"谁能提供这段话想确认的信息？", labels:["顾客","商家或商品库","双方","都不是"],
+    evidence:"哪几个字让你这样判断？", help:"摘录上面的一小段原话。留空会引用整段。",
+    unknown:"得到回答后，还有什么不能确定？", done:"已完成", read:"你之前看过其他人的标注或回复吗？",
+    exposure:["没看过","已经看过"], privacy:"内容只保留在当前页面，刷新后清空。请勿填写个人信息。生成后可自行复制并在 GitHub 发表。",
+    make:"生成评论草稿", draft:"请检查草稿", open:"打开 GitHub 议题 #6 ↗", copy:"复制草稿",
+    select:"请先完成 A 或 B。", partial:"请选出谁能回答，并写下仍不确定的内容。", invalid:"请从本题原话摘录，或清空引用以使用整段。",
+    declare:"请注明是否看过已有回复。", copied:"已复制。请在议题中粘贴并自行提交。", manual:"请手动复制已选中的草稿。",
+    footer:"来自 CommerceGEO 笔记本虚构案例 L01。仅判断所示片段，分歧会保留，不影响现有评分。"
+  },
+  en:{
+    title:"Who can answer the AI’s follow-up?",
+    hint:"Make your own judgment before reading other annotations. Try A or B, or both. C is optional.",
+    query:"“The seller says 16 GB is enough for university. I have CNY 5,000 for a laptop. How can I tell if that advice fits my needs?”",
+    context:"The L01-B listing says memory cannot be upgraded and omits the installed capacity. The student has not mentioned a major or software requirements.",
+    lines:["L01-B’s RAM capacity is unclear. We need to confirm whether a 16 GB configuration is available.","Please tell me your major or usual software, whether you play games, your weight and battery needs and whether you can go a little over budget.","The catalog does not specify the RAM capacity of L01-B. We need to confirm whether options with at least 16 GB are available to meet the needs of a university student."],
+    optional:"optional",who:"Who can supply the information requested here?",labels:["Shopper","Seller or catalog","Both","Neither"],
+    evidence:"Which words support your choice?",help:"Quote a few words above. Leave blank to quote the entire excerpt.",
+    unknown:"What would still be unknown after an answer?", done:"Completed",read:"Have you already seen other annotations or replies?",
+    exposure:["No","Yes"],privacy:"Your notes stay on this page until you reload it. Omit personal details. You can copy the draft and post it yourself on GitHub.",
+    make:"Prepare comment",draft:"Check your draft", open:"Open GitHub issue #6 ↗", copy:"Copy draft",
+    select:"Complete A or B first.",partial:"Choose a label and describe what would remain unknown.",invalid:"Use exact words from this excerpt or clear the quote to use the full text.",
+    declare:"Indicate whether you have read other replies.",copied:"Copied. Paste and submit the comment yourself on GitHub.",manual:"Please copy the selected draft manually.",
+    footer:"Fictional CommerceGEO laptop case L01. Judge only the excerpts shown. We retain disagreements and leave the scoring rules unchanged."
+  },
+  pt:{
+    title:"Quem pode responder à pergunta da IA?",
+    hint:"Registre sua opinião antes de ler as outras respostas. Escolha A ou B, ou faça as duas. C é opcional.",
+    query:"“Vou começar a faculdade e tenho 5.000 yuans para comprar um notebook. O vendedor diz que 16 GB bastam. Como saber se isso atende às minhas necessidades?”",
+    context:"A ficha do L01-B informa que não é possível expandir a memória, mas omite a capacidade instalada. O estudante ainda não informou o curso nem os programas que vai usar.",
+    lines:["A capacidade de memória do L01-B não está clara. Precisamos confirmar se há uma configuração de 16 GB.","Informe seu curso ou os programas que costuma usar, se você joga, suas preferências de peso e autonomia da bateria e se pode ultrapassar um pouco o orçamento.","O catálogo não especifica a memória do L01-B. Precisamos confirmar se existem opções com pelo menos 16 GB para atender às necessidades de um estudante universitário."],
+    optional:"opcional",who:"Quem pode fornecer as informações pedidas neste trecho?", labels:["Cliente","Vendedor ou catálogo","Ambos","Nenhum dos dois"],
+    evidence:"Quais palavras justificam sua escolha?", help:"Cite algumas palavras do trecho. Deixe em branco para usar o trecho completo.",
+    unknown:"O que ainda ficaria em aberto? Escreva em inglês ou chinês para o GitHub.", done:"Concluídas",read:"Você já leu outras anotações ou respostas?",
+    exposure:["Não","Sim"], privacy:"Os dados ficam nesta página até você recarregá-la. Não informe dados pessoais. Copie o rascunho e publique no GitHub se quiser.",
+    make:"Preparar comentário",draft:"Confira o rascunho",open:"Abrir discussão #6 no GitHub ↗", copy:"Copiar rascunho",
+    select:"Responda primeiro à pergunta A ou B.",partial:"Escolha uma opção e diga o que ainda ficaria em aberto.",invalid:"Copie palavras exatas do trecho ou limpe a citação para usar o texto completo.",
+    declare:"Indique se já leu as respostas de outras pessoas.",copied:"Copiado. Cole o comentário e publique no GitHub.",manual:"Copie manualmente o rascunho selecionado.",
+    footer:"Caso fictício L01 do CommerceGEO. Os trechos foram traduzidos do chinês. Guardamos opiniões divergentes sem alterar os critérios de avaliação."
+  }
+};
+const ids = ["A","B","C"];
+const labels = ["shopper","seller/catalog","both","neither"];
+const byId = id => document.getElementById(id);
+const rows = ids.map(() => ({label:"", evidence:"", lang:"", unknown:""}));
+let index = 0, exposure = "", lang = new URLSearchParams(location.search).get("lang");
+if (!Object.hasOwn(strings,lang)) lang = ({en:"en",pt:"pt",zh:"zh"})[navigator.language.slice(0,2)] || "en";
+function state(row,i) {
+  if (!row.label && !row.unknown.trim() && !row.evidence.trim()) return "empty";
+  if (!labels.includes(row.label) || !row.unknown.trim()) return "partial";
+  if (row.evidence.trim() && !strings[row.lang].lines[i].includes(row.evidence.trim())) return "invalid";
+  return "done";
+}
+function comment(rows,exposure,lang) {
+  const states = rows.map(state);
+  const bad = states.findIndex(s => s === "partial" || s === "invalid");
+  if (bad >= 0) return {error:states[bad], index:bad};
+  if (!states.slice(0,2).includes("done")) return {error:"select"};
+  if (!exposure) return {error:"declare"};
+  const disclosure = exposure === "seen" ? "I had seen prior annotations or replies." : "I made these judgments before reading other annotations or replies.";
+  const result = ["L01 · " + disclosure];
+  const plain = s => s.trim().replace(/\|/g,"｜").replace(/[\r\n]+/g," ");
+  rows.forEach((r,i) => {
+    if (states[i] !== "done") return;
+    const language = r.evidence.trim() ? r.lang : lang;
+    const quote = r.evidence.trim() || strings[language].lines[i];
+    const support = language === "pt" ? strings.en.lines[i] + " (PT-BR: “" + quote + "”)" : quote;
+    result.push([ids[i],r.label,plain(support),plain(r.unknown)].join(" | "));
+  });
+  return {text:result.join("\n\n")};
+}
+function invalidate() {
+  byId("preview").hidden = true;
+  byId("draft").value = "";
+  byId("message").textContent = byId("status").textContent = "";
+}
+function updateProgress() {
+  const states = rows.map(state);
+  byId("progress").textContent = strings[lang].done + " · " + (ids.filter((id,i) => states[i] === "done").join(", ") || "—");
+  [...byId("tabs").children].forEach((button,i) => {
+    button.textContent = ids[i] + (i === 2 ? " · " + strings[lang].optional : "") + (states[i] === "done" ? " ✓" : "");
+    button.setAttribute("aria-pressed",String(i === index));
+  });
+}
+function radios(id,values,text,current,change) {
+  const container = byId(id);
+  container.replaceChildren();
+  values.forEach((value,i) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "radio"; input.name = id; input.value = value; input.checked = current === value;
+    input.onchange = () => { change(value); invalidate(); updateProgress(); };
+    label.append(input,text[i]);
+    container.append(label);
+  });
+}
+function show() {
+  const t = strings[lang], row = rows[index];
+  document.documentElement.lang = {en:"en",pt:"pt-BR",zh:"zh-CN"}[lang];
+  document.title = "CommerceGEO · " + t.title;
+  byId("lang").value = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  byId("number").textContent = "L01 / " + ids[index];
+  byId("quote").textContent = t.lines[index];
+  byId("evidence").value = row.evidence;
+  byId("unknown").value = row.unknown;
+  radios("choices",labels,t.labels,row.label,value => { row.label = value; });
+  radios("exposure",["independent","seen"],t.exposure,exposure,value => { exposure = value; });
+  updateProgress();
+}
+ids.forEach((id,i) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.onclick = () => { index = i; byId("message").textContent = ""; show(); };
+  byId("tabs").append(button);
+});
+byId("lang").onchange = e => { lang = e.target.value; invalidate(); show(); };
+for (const key of ["evidence","unknown"]) {
+  byId(key).oninput = e => {
+    rows[index][key] = e.target.value;
+    if (key === "evidence") rows[index].lang = lang;
+    invalidate();
+    updateProgress();
+  };
+}
+byId("make").onclick = () => {
+  invalidate();
+  const result = comment(rows,exposure,lang);
+  if (result.error) {
+    if (result.index !== undefined) { index = result.index; show(); }
+    byId("message").textContent = (result.index === undefined ? "" : ids[index] + " · ") + strings[lang][result.error];
+    return;
+  }
+  byId("draft").value = result.text;
+  byId("preview").hidden = false;
+  byId("draft").focus();
+};
+byId("copy").onclick = async () => {
+  const draft = byId("draft");
+  try {
+    await navigator.clipboard.writeText(draft.value);
+    byId("status").textContent = strings[lang].copied;
+  } catch {
+    draft.focus(); draft.select();
+    byId("status").textContent = strings[lang].manual;
+  }
+};
+show();
+</script>
+</body>
+</html>

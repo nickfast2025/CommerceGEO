@@ -29,7 +29,8 @@
         <h2><b data-icon="edit"></b>检查资料</h2>
         <select id="example" aria-label="选择示例">
           <option value="custom">自定义资料</option><option value="rice" selected>电饭煲示例</option>
-          <option value="variants">同款多规格示例</option><option value="earbuds">耳机示例</option>
+          <option value="variants">同款多规格示例</option><option value="offers">同款多店报价示例</option>
+          <option value="earbuds">耳机示例</option>
           <option value="laptop">笔记本实测</option>
         </select>
         <button class="plain muted" id="clear">清空</button>
@@ -41,6 +42,15 @@
         <textarea id="products" required rows="4" spellcheck="false" placeholder="粘贴商品资料或 Excel 表格&#10;A，价格 208 元，有货，适用 1-2 人&#10;B，价格 239 元，有货"></textarea>
         <div class="row"><label for="answers">AI 回答 <small>选填</small></label><span>按推荐顺序粘贴</span></div>
         <textarea id="answers" rows="3" spellcheck="false" placeholder="推荐 A，价格 208 元，落地 SKU B，落地价 239 元&#10;留空则只检查商品目录"></textarea>
+        <details id="offerInfo"><summary>店铺报价 <small>选填</small></summary>
+          <div class="row"><label for="offers">每款 SKU 每店一行</label><span>粘贴带表头的 Excel 区域或 JSON 数组</span></div>
+          <textarea id="offers" rows="3" spellcheck="false" aria-describedby="offerHint" placeholder="SKU&#9;店铺&#9;价格&#9;库存&#10;RC-12&#9;一店&#9;208&#9;有货&#10;RC-12&#9;二店&#9;199&#9;缺货"></textarea>
+          <p id="offerHint">在 AI 回答中补上实际看到的店铺，例如「落地 SKU RC-12，落地店铺 一店，落地价 208 元」。</p>
+          <div class="observation">
+            <label>采集时间 <small>选填，含时区</small><input id="observed_at" type="text" spellcheck="false" placeholder="2026-01-15T10:30:00+08:00"></label>
+            <label>来源 <small>选填</small><input id="source" type="text" placeholder="渠道或平台名称"></label>
+          </div>
+        </details>
         <details id="extra"><summary>追踪指定 SKU 的排名</summary>
           <input id="target" aria-label="追踪指定 SKU" placeholder="输入目录中的 SKU，例如 RC-12">
         </details>
@@ -89,6 +99,14 @@ RC-30，价格 269 元，有货，适用 2-4 人</pre>
     <h3>3　粘贴 AI 给出的推荐卡</h3>
     <p>每行一张，保留原始顺序与重复项。点开后记录默认选中的 SKU 和实际价格，未观察就省略。工具不会自动打开商品链接。</p>
     <pre>推荐 RC-12，价格 208 元，落地 SKU RC-30，落地价 269 元</pre>
+    <h3>同款有多家店铺报价时</h3>
+    <p>展开「店铺报价」，粘贴用制表符分隔的四列数据，保留表头。也可以粘贴 JSON 数组，每条记录使用 sku、seller、price、stock 字段。</p>
+    <pre>SKU&#9;店铺&#9;价格&#9;库存
+RC-12&#9;一店&#9;208&#9;有货
+RC-12&#9;二店&#9;199&#9;缺货</pre>
+    <p>在 AI 回答里记录点开后默认选中的店铺。工具会按实际 SKU 和店铺核对页面价、库存和预算。未看到的内容留空。</p>
+    <pre>推荐 RC-12，价格 208 元，落地 SKU RC-12，落地店铺 一店，落地价 208 元</pre>
+    <p>可选填采集时间与来源。时间需带时区，例如 2026-01-15T10:30:00+08:00 或 2026-01-15T02:30:00Z。来源填写渠道或平台名称，请勿填写网址。</p>
     <h3>表格与复杂回答</h3>
     <p>可以直接粘贴带表头的 Excel 区域，或导入 .xlsx、UTF-8 CSV / TSV 目录和完整 JSON 案例。文件上限 5 MB。表格内请粘贴数值，保留 SKU 的前导零时将单元格设为文本。</p>
     <p>本地按规则识别常用表达。复杂说法请按示例分行，或使用结构化 JSON。检查后请展开识别结果，确认条件、单位与原文一致。</p>

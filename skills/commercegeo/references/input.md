@@ -8,6 +8,7 @@ In chat, send the buyer requirement, catalog and optional observed answer separa
 | --- | --- |
 | 商品目录 / Products | One row per SKU. Use headers such as 商品SKU, 商品系列, 价格, 是否有货, 最少人数, 最多人数. Store IDs as text. |
 | 买家需求 / Requirements | One cell, e.g. `300元以内，两个人吃饭用`. Blank means stock only. |
+| 店铺报价 / Offers | Optional. Enter SKU, 店铺, 价格, 库存 once per SKU and seller. In AI回答, add 落地店铺 alongside 落地页SKU and 落地页价格. |
 | AI回答 / AI Answers | Optional. One recommendation per row in displayed order. Use 推荐SKU, 推荐价格, 落地页SKU, 落地页价格. Leave unobserved cells blank. |
 
 Use a values-only `.xlsx` up to 5 MB. A single catalog sheet also works. Omit macros, external data links, passwords and formulas. For other formats, supply a UTF-8 CSV or TSV catalog and optionally override the requirement or answer.
@@ -76,6 +77,14 @@ Limits include equality. Boolean flags require exact values. A known violation e
 Follow `suggestions` in priority order. Verify missing catalog fields at the named source and correct conflicting cards using the supplied values. Merchant JSON wraps the audit in `report` with `payload`, `warnings` and an overall `verdict`. Warnings require review unless already blocked. A clean catalog alone receives `catalog`.
 
 Use `--lang zh` for Chinese text or `--format json` for stable keys. Both CLIs normally exit 0 for a completed audit and 2 on input errors. With `--fail-on-issue`, a block or review exits 1. Without answers this flag exits 2 for `audit.py` and 1 for `merchant.py`.
+
+## Seller offers · 同款多店
+
+The [sample](../assets/offers.json) supplies `offers` as a list of objects with `sku`, `seller`, optional numeric `price` and optional Boolean `stock`. A SKU may qualify through any single seller satisfying all the requirements. A recommendation must be checked against the actual destination. Provide `landing_seller` with `landing_sku` and the observed `landing_price` on each answer item. Leave unknowns out. The audit never borrows missing values from another store or from the base product for a SKU with offers.
+
+Inspect `checks[sku].by_seller` for eligibility and `results[].cards[].landing.offer_status` for the link. A sold-out offer, an over-budget offer or conflicting prices blocks the card. Incomplete evidence requires review. Without a recorded destination, look for `offer_unobserved` on the card.
+
+Only `merchant.py` accepts optional top-level `source` and `observed_at` metadata. To keep a full local report, run `python -B -X utf8 scripts/merchant.py assets/offers.json --source Demo --observed-at 2026-12-27T12:00:00+08:00 --history demo.sqlite`. Use `python -B -X utf8 scripts/history.py demo.sqlite` to list observations or add `--id 1` to export a report to stdout. Keep the database private. The first write requires a local filesystem with hard-link support.
 
 ## Retests and competing SKUs · 复测与竞品
 

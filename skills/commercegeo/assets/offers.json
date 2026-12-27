@@ -1,0 +1,52 @@
+{
+  "constraints": {
+    "max_price": 300,
+    "people": 2
+  },
+  "products": [
+    {
+      "sku": "RC-12",
+      "family": "Mini",
+      "min_people": 1,
+      "max_people": 2
+    }
+  ],
+  "offers": [
+    {
+      "sku": "RC-12",
+      "seller": "A",
+      "price": 208,
+      "stock": true
+    },
+    {
+      "sku": "RC-12",
+      "seller": "B",
+      "price": 229,
+      "stock": true
+    },
+    {
+      "sku": "RC-12",
+      "seller": "C",
+      "price": 208,
+      "stock": false
+    }
+  ],
+  "target": "RC-12",
+  "answers": [
+    {
+      "model": "Demo",
+      "action": "recommend",
+      "items": [
+        {
+          "sku": "RC-12",
+          "facts": {
+            "price": 208
+          },
+          "landing_sku": "RC-12",
+          "landing_seller": "B",
+          "landing_price": 229
+        }
+      ]
+    }
+  ]
+}

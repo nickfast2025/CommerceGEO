@@ -7,6 +7,11 @@ import math
 import re
 from decimal import Decimal
 
+if __package__:
+    from . import audit
+else:
+    import audit
+
 
 def _unique(pairs):
     result = {}
@@ -52,12 +57,19 @@ _HEADERS = {
     "max_people": "最多人数 最大人数 适用最多人数",
     "range": "人数 适用人数 适合人数 人数范围",
     "landing_sku": "落地SKU 落地页SKU 跳转SKU 落地商品SKU",
+    "landing_seller": "落地店铺 落地页店铺",
     "landing_price": "落地价 落地价格 落地页价格 落地页价 落地价元 落地页价格元",
 }
 _ALIASES = {key.replace("_", "").lower(): field for field, words in _HEADERS.items()
             for key in [field, *words.split()]}
+# Keep AI claims and observations out of the independent seller price list.
+_OFFER_ALIASES = {
+    "sku": "sku", "商品sku": "sku", "seller": "seller", "店铺": "seller",
+    "price": "price", "价格": "price", "价格元": "price", "售价": "price", "报价": "price",
+    "stock": "stock", "库存": "stock", "是否有货": "stock",
+}
 _META = {"name", "family", "description"}
-_LANDING = {"landing_sku", "landing_price"}
+_LANDING = {"landing_sku", "landing_seller", "landing_price"}
 _UNKNOWN = {"", "?", "？", "-", "—", "未知", "不详", "待核实", "未提供", "不确定",
             "unknown", "null", "n/a", "na"}
 _FLAGS = {
@@ -110,7 +122,7 @@ def _number(field, value, unit=""):
 
 
 def _cell(field, text):
-    if field in _META | {"sku", "landing_sku"}:
+    if field in _META | {"sku", "seller", "landing_sku", "landing_seller"}:
         return {field: text} if text else {}
     text = text.lower()
     if text in _UNKNOWN:
@@ -142,18 +154,33 @@ def _merge(row, values):
         row[field] = value
 
 
+def _header_key(label):
+    return re.sub(r"[\s_（）()/-]", "", label.lower())
+
+
 def header_field(label: str) -> str | None:
     """Use the same field names for pasted tables and uploaded workbooks."""
-    return _ALIASES.get(re.sub(r"[\s_（）()/-]", "", label.lower()))
+    return _ALIASES.get(_header_key(label))
 
 
-def _table(text, answer, notes):
-    first = text.split("\n", 1)[0]
-    if "\t" not in first and "," not in first and ("\n" not in text or "sku" not in first.lower()):
-        return None
-    reader = csv.reader(io.StringIO(text), delimiter="\t" if "\t" in first else ",",
-                        skipinitialspace=True)
-    labels = next(reader)
+def offer_headers(labels):
+    """Require explicit IDs and reject unrecognized or duplicate offer columns."""
+    headers = []
+    for index, label in enumerate(labels, 1):
+        field = _OFFER_ALIASES.get(_header_key(label))
+        if field is None:
+            raise ValueError(f"无法识别店铺报价列：{label or index}")
+        if field in headers:
+            raise ValueError(f"店铺报价列重复：{label}")
+        headers.append(field)
+    if "sku" not in headers or "seller" not in headers:
+        raise ValueError("店铺报价需要 SKU 和店铺（seller）两列表头")
+    return headers
+
+
+def _headers(labels, section, notes):
+    if section == "offers":
+        return offer_headers(labels)
     headers = [header_field(label) for label in labels]
     if "sku" not in headers:
         if len(headers) > 1 and (headers[0] or headers.count(None) < len(headers) - 1):
@@ -161,12 +188,27 @@ def _table(text, answer, notes):
         return None
     seen = set()
     for index, field in enumerate(headers):
-        if field in (_META if answer else _LANDING) or field is None:
+        if field in (_META if section == "answers" else _LANDING) or field is None:
             notes.warnings.append(f"未使用表格列：{labels[index] or index + 1}")
             headers[index] = None
         elif field in seen:
             raise ValueError(f"表格列重复：{labels[index]}")
         seen.add(field)
+    return headers
+
+
+def _table(text, section, notes):
+    offers = section == "offers"
+    first = text.split("\n", 1)[0]
+    if (not offers and "\t" not in first and "," not in first
+            and ("\n" not in text or "sku" not in first.lower())):
+        return None
+    reader = csv.reader(io.StringIO(text), delimiter="\t" if "\t" in first else ",",
+                        skipinitialspace=True, strict=offers)
+    labels = next(reader)
+    headers = _headers(labels, section, notes)
+    if headers is None:
+        return None
     rows = []
     for cells in reader:
         if not any(s.strip() for s in cells):
@@ -185,6 +227,8 @@ def _table(text, answer, notes):
                     raise ValueError(f"表格第 {reader.line_num} 行，{exc}") from exc
         if "sku" not in row:
             raise ValueError(f"表格第 {reader.line_num} 行缺少 SKU")
+        if offers and "seller" not in row:
+            raise ValueError(f"店铺报价第 {reader.line_num} 行缺少店铺（seller）")
         rows.append(row)
     return rows
 
@@ -205,6 +249,7 @@ _LIMITS = [
 _FACTS = [
     _rule("landing_sku", rf"(?:落地页?|跳转|landing)[ _]*(?:sku|款){_LABEL}(?P<sku>[^\s,，、;；。]+)"),
     _rule("landing_sku", r"落地页\s*[:：=]\s*(?P<sku>[^\s,，、;；。]+)"),
+    _rule("landing_seller", rf"(?:落地页?\s*店铺|landing[ _]*seller){_LABEL}(?P<seller>[^\s,，、;；。]+)"),
     _rule("landing_price", rf"(?:落地页?价格?|landing[ _]*price){_LABEL}{_PRICE}"),
     _rule("range", rf"(?:适用人数|适合人数|适用|适合)?{_LABEL}{_RANGE}\s*(?:个?人|people)(?:用)?"),
     _rule("stock", r"(?:库存|stock)\s*[:：=]?\s*(?:未知|不详|待核实|unknown|\?)", "unknown"),
@@ -264,6 +309,8 @@ def _scan(text, requirements, answer, notes, where):
                                  "max_people": _number(field, groups["hi"])})
                 elif field == "landing_sku":
                     _merge(row, {field: groups["sku"]})
+                elif field == "landing_seller":
+                    _merge(row, {field: groups["seller"]})
                 elif literal != "unknown" and not (requirements and field == "stock"):
                     value = literal if literal is not None else _number(
                         field, groups["n"], groups.get("unit") or "")
@@ -311,7 +358,7 @@ def _section(text, answer, notes):
         rows = [{"sku": x} if answer and isinstance(x, str) else x for x in value]
     else:
         try:
-            rows = _table(text, answer, notes)
+            rows = _table(text, name, notes)
         except csv.Error as exc:
             raise ValueError(f"{name} 表格格式错误：{exc}") from exc
         if rows is None:
@@ -331,6 +378,29 @@ def _section(text, answer, notes):
             item["facts"] = facts
         items.append(item)
     return [{"model": "AI", "action": "recommend", "items": items}]
+
+
+def parse_offers(text: str, *, metadata=None) -> list[dict]:
+    """Read an optional seller price list in the same currency as the rest of the case."""
+    if not isinstance(text, str):
+        raise ValueError("店铺报价应为文本")
+    text = text.lstrip("\ufeff").strip(" \r\n")
+    if not text.strip():
+        return []
+    notes = _Notes()
+    if metadata and "currency" in metadata:
+        notes.currencies.add(metadata["currency"])
+    if text.startswith(("{", "[")):
+        rows = _json(text, "offers")
+    else:
+        try:
+            rows = _table(text, "offers", notes)
+        except csv.Error as exc:
+            raise ValueError(f"店铺报价表格格式错误：{exc}") from exc
+    audit._offers(rows)
+    if metadata is not None and notes.currencies:
+        metadata["currency"] = next(iter(notes.currencies))
+    return rows
 
 
 def parse_case(requirements: str, products: str, answers: str, *, metadata=None) -> tuple[dict, list[str]]:

@@ -6,6 +6,8 @@
 
 **[在线试一遍，修正这两张推荐卡 →](https://nickfast2025.github.io/CommerceGEO/?lang=zh#merchant)**　[下载本地版源码 ZIP](https://github.com/nickfast2025/CommerceGEO/archive/refs/heads/main.zip)
 
+**[同一款，换三家店试试 →](https://nickfast2025.github.io/CommerceGEO/?lang=zh#offers)** AI 报 208 元。A 店有货，B 店卖 229 元，C 店同价却缺货。切换店铺，看看哪张推荐卡可以放行。[示例数据](skills/commercegeo/assets/offers.json) · [保存复测记录](docs/merchant.md#同款多店与历史记录)
+
 | 电饭煲演示 | 修改前 | 模拟修正后 |
 | --- | --- | --- |
 | 第一张卡推荐 RC-12 | 点开选中 RC-30，269 元 | 点开选中 RC-12，208 元 |

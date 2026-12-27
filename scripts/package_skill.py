@@ -14,11 +14,11 @@ CHAT_FILES = (
     "scripts/compare.py",
     "scripts/intake.py",
     "scripts/workbook.py",
-    "scripts/merchant.py",
+    "scripts/merchant.py", "scripts/history.py",
     "references/input.md",
     "assets/laptop.json",
     "assets/earbuds.json",
-    "assets/variants.json",
+    "assets/variants.json", "assets/offers.json",
 )
 FILES = CHAT_FILES + (
     "agents/openai.yaml",

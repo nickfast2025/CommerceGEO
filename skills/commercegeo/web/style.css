@@ -42,7 +42,7 @@ form{padding:19px 24px 23px}
 label{font-size:14px;font-weight:600}
 .toggle{color:var(--muted);gap:6px}
 input[type=checkbox]{margin:0;accent-color:var(--teal);width:14px;height:14px}
-textarea,#target{display:block;border:1px solid #ccd9d6;border-radius:9px;background:#fcfdfd;width:100%;padding:10px 13px;line-height:1.85;resize:vertical;tab-size:6;min-height:46px}
+textarea,#target,.observation input{display:block;border:1px solid #ccd9d6;border-radius:9px;background:#fcfdfd;width:100%;padding:10px 13px;line-height:1.85;resize:vertical;tab-size:6;min-height:46px}
 textarea{margin-bottom:17px;font-variant-numeric:tabular-nums}
 #requirements{line-height:1.7}
 #answers{margin-bottom:11px;min-height:110px}
@@ -50,6 +50,11 @@ textarea{margin-bottom:17px;font-variant-numeric:tabular-nums}
 summary{font-size:13px;user-select:none}
 summary:hover{color:var(--teal)}
 details[open] summary{margin-bottom:9px}
+#offerInfo{margin-bottom:8px}
+#offers{margin-bottom:6px}
+#offerHint{font-size:13px}
+.observation{display:grid;grid-template-columns:minmax(222px,3fr) minmax(0,2fr);gap:12px;margin:12px 0 15px}
+.observation input{margin-top:5px;font-weight:400;font-size:13px;padding:7px 10px;min-height:40px}
 .primary{position:relative;background:var(--teal);border:1px solid var(--teal);color:white;font-size:15px;height:46px;width:100%;margin-top:18px}
 .primary:hover{background:#085540}
 kbd{position:absolute;right:14px;font-family:inherit;line-height:20px;font-size:11px;font-weight:400;border:1px solid #ffffff56;border-radius:5px;padding:0 6px;color:#e7fbf4}
@@ -97,6 +102,7 @@ article{padding:17px 0}
 article+article,.model:not(:first-child){border-top:1px solid #e8eeeb}
 article p{margin-top:5px;color:#4c6266;line-height:1.75;font-size:14px}
 .line,.tiptitle,.model{gap:9px;flex-wrap:wrap}
+.offer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .line,.model{justify-content:space-between}
 .line strong,.tiptitle strong{font-size:15px}
 .tiptitle .identity{margin-left:auto;color:#354c52;font-size:13px;font-weight:600;overflow-wrap:anywhere;max-width:100%}
@@ -156,4 +162,5 @@ h3{font-size:15px;margin-bottom:5px}
   .tiptitle .identity{font-size:12px}.tiptitle .identity small{display:none}
   footer span+span{display:none}select{max-width:43%}#verdict strong{font-size:15px}
   textarea{padding:10px;font-size:14px}#answers{min-height:136px}#products{min-height:144px}
+  .observation{grid-template-columns:minmax(0,1fr)}
 }

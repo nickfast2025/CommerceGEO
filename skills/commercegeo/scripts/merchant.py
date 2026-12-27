@@ -6,10 +6,11 @@ from pathlib import Path
 import sys
 
 if __package__:
-    from . import audit, compare, intake, workbook
+    from . import audit, compare, history, intake, workbook
 else:
     import audit
     import compare
+    import history
     import intake
     import workbook
 
@@ -27,13 +28,17 @@ def sections(data):
     if not isinstance(data, dict):
         raise ValueError("请导入一个完整的 JSON 案例。")
     metadata = {}
+    data = dict(data)
+    for key in ("observed_at", "source", "currency"):
+        if key in data:
+            metadata[key] = data.pop(key)
     if "payload" in data and "report" in data:
         if data.get("warnings"):
             raise ValueError("这份报告有待确认的输入，请修改原始输入后再检查。")
-        if data.get("currency") in ("CNY", "USD"):
-            metadata["currency"] = data["currency"]
         data = data["payload"]
     audit.audit(data)
+    if data.get("offers"):
+        metadata["offers"] = json.dumps(data["offers"], ensure_ascii=False, indent=2)
     products = ",\n".join(json.dumps(p, ensure_ascii=False) for p in data["products"])
     return {**metadata, "requirements": json.dumps(data["constraints"], ensure_ascii=False),
             "products": "[\n" + products + "\n]",
@@ -56,7 +61,7 @@ def import_data(raw, kind):
 
 def check(fields):
     if not isinstance(fields, dict) or set(fields) - {
-        "requirements", "products", "answers", "target", "unclear", "currency"
+        "requirements", "products", "answers", "target", "unclear", "currency", "offers", "source", "observed_at"
     }:
         raise ValueError("检查资料的字段不正确。")
     args = [fields.get(k, "") for k in ("requirements", "products", "answers", "target")]
@@ -66,6 +71,14 @@ def check(fields):
         raise ValueError("请先粘贴商品目录，或导入 Excel。")
     metadata = {}
     payload, warnings = intake.parse_case(*args[:3], metadata=metadata)
+    offers = intake.parse_offers(fields.get("offers", ""), metadata=metadata)
+    if offers:
+        payload["offers"] = offers
+    if fields.get("observed_at") != "" and "observed_at" in fields:
+        history.validate_time(fields["observed_at"])
+        metadata["observed_at"] = fields["observed_at"]
+    if fields.get("source") != "" and "source" in fields:
+        metadata["source"] = audit._label(fields["source"], "source")
     unit = fields.get("currency")
     if unit is not None:
         if unit not in ("CNY", "USD") or metadata.get("currency", unit) != unit:
@@ -130,6 +143,9 @@ def main():
     cli.add_argument("--before", type=Path, help="Compare with an earlier catalog or saved report")
     cli.add_argument("--compare-skus", nargs=2, metavar=("MY_SKU", "RIVAL_SKU"),
                      help="Compare two observed SKUs under the same constraints")
+    cli.add_argument("--history", type=Path, help="Record the dated check in a local SQLite history")
+    cli.add_argument("--source", help="Source or channel of this observation")
+    cli.add_argument("--observed-at", help="Observation time with UTC offset, e.g. 2026-12-27T12:00:00+08:00")
     cli.add_argument("--worklist", type=Path, help="Write a new .xlsx action list (Chinese)")
     cli.add_argument("--requirements", help="Override the buyer requirements")
     cli.add_argument("--answers", type=Path, help="Read a UTF-8 answer text/table separately")
@@ -139,7 +155,8 @@ def main():
     args = cli.parse_args()
     try:
         if args.template:
-            if args.file or args.before or args.compare_skus or args.worklist or args.template.suffix.lower() != ".xlsx":
+            if (args.file or args.before or args.compare_skus or args.worklist or args.history
+                    or args.source or args.observed_at or args.template.suffix.lower() != ".xlsx"):
                 cli.error("Use --template with a new .xlsx path and no input file")
             content = workbook.template()
             with args.template.open("xb") as f:
@@ -148,6 +165,10 @@ def main():
         if not args.file:
             cli.error("Supply a file or --template")
         fields = _file(args.file)
+        if args.source is not None:
+            fields["source"] = args.source
+        if args.observed_at is not None:
+            fields["observed_at"] = args.observed_at
         if args.requirements is not None:
             fields["requirements"] = args.requirements
         if args.answers:
@@ -158,15 +179,24 @@ def main():
             fields["answers"] = raw.decode("utf-8-sig")
         result = review({"current": fields, "pair": args.compare_skus,
                          "baseline": _file(args.before) if args.before else None})
+        if args.history:
+            if args.history.suffix.lower() not in {".sqlite", ".sqlite3", ".db"}:
+                cli.error("Use a .sqlite, .sqlite3 or .db file for --history")
+            if not result.get("source") or not result.get("observed_at"):
+                cli.error("--history requires source and observed_at (input or --source and --observed-at)")
         if args.worklist:
             if args.worklist.suffix.lower() != ".xlsx":
                 cli.error("Use a new .xlsx path for --worklist")
             content = workbook.rectification(result, result.get("comparison"))
             with args.worklist.open("xb") as f:
                 f.write(content)
+        if args.history:
+            result["observation_id"] = history.record(args.history, result)
         if args.format == "json":
             print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
         else:
+            if args.history:
+                print(f"History #{result['observation_id']} · {result['observed_at']} · {result['source']}")
             for warning in result["warnings"]:
                 print("[!]", warning)
             print(audit.render(result["report"], args.lang))

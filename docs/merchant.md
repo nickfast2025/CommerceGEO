@@ -36,6 +36,28 @@ python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
 
 两次采集请保持买家问法、商品顺序、模型、地区、币种和促销口径一致。比较时按 SKU 和回答标签匹配，重复卡只记录首次排名。未采集回答时只核对商品。两次候选集合不同就不比较排名。程序能检查已识别的条件和币种差异，其他条件需手动核实。
 
+### 同款多店与历史记录
+
+在检查台选「同款多店报价示例」。[同一台 RC-12](../skills/commercegeo/assets/offers.json) 在 A 店 208 元有货，B 店 229 元有货，C 店 208 元缺货。AI 报 208 元，点开 B 店时规格正确，价格仍相差 21 元。若没有采集到店铺，请保留未知。
+
+商品目录中每个 SKU 只填一行。可在 Excel 另加「店铺报价」表，或在检查台展开「店铺报价」粘贴以下四列。「AI回答」表新增「落地店铺」列，与落地 SKU、页面价一起填写。某款有分店报价后，核对这款的价格和库存只用对应店铺的数据。
+
+| SKU | 店铺 | 价格 | 库存 |
+| --- | --- | ---: | --- |
+| RC-12 | A | 208 | 有货 |
+| RC-12 | B | 229 | 有货 |
+| RC-12 | C | 208 | 无货 |
+
+网页不会自动存档。命令行可用 `--history` 把完整输入和报告保存到本地 SQLite 文件。以下是虚构记录，请在支持硬链接的本地磁盘上运行。最后一条命令按编号输出一份 JSON 报告。
+
+```sh
+python -B -X utf8 skills/commercegeo/scripts/merchant.py skills/commercegeo/assets/offers.json --source Demo --observed-at 2026-12-27T12:00:00+08:00 --history demo.sqlite
+python -B -X utf8 skills/commercegeo/scripts/history.py demo.sqlite
+python -B -X utf8 skills/commercegeo/scripts/history.py demo.sqlite --id 1
+```
+
+保存历史需要来源和带时区的实际采集时间。重复保存完全相同的报告会复用编号。复测时两次的来源要一致，第二次采集时间要更晚。请自行核对币种、地区和优惠条件，并妥善保存含商家资料的本地文件。
+
 ### 换成自己的商品
 
 用一行表示一个具体规格。纯文本先写 SKU，再写确定的事实。商品系列有多种配置时，建议用 Excel 的「商品系列」列标出哪些 SKU 可以互相对照。把每张推荐卡的顺序、重复项和未知 SKU 都保留下来。
@@ -78,6 +100,12 @@ python -B -X utf8 skills/commercegeo/scripts/merchant.py after.xlsx --before bef
 ```
 
 Use a new output filename for each Excel worklist. It includes suggested actions, owners, retest status and notes, with extra sheets for the selected comparisons. The comparison labels and worklist are in Chinese. You can reuse an exported JSON report with no input warnings as the earlier snapshot.
+
+### Seller offers and history
+
+[Switch between three sellers](https://nickfast2025.github.io/CommerceGEO/?lang=en#offers) or load the [sample](../skills/commercegeo/assets/offers.json). Keep one product per SKU. Optionally add an `Offers` worksheet with `sku`, `seller`, `price`, `stock` and include `landing_seller` alongside `landing_sku` and `landing_price` in the answer. For SKUs with offers, only the selected seller can verify the destination price and stock.
+
+The browser does not save history automatically. Run the [three sample commands](#同款多店与历史记录) on a local disk that supports hard links. The optional `--history` file contains the entire merchant report, including its inputs. Keep it private. Supply a source and a timestamp with a UTC offset. Identical reports reuse their ID. For dated comparisons, use the same source and a later capture time.
 
 See [input and output fields](../skills/commercegeo/references/input.md). The local archive contains the browser interface. The Agensi candidate contains the offline audit scripts and samples for clients that can run Python and access sibling files.
 

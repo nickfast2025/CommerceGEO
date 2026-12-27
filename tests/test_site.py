@@ -105,6 +105,20 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(fixed[evidence], dict(original[evidence], destination="RC-12",
                                                        price=208, matched=2, verdict=verdict))
 
+    def test_store_switch_keeps_the_quote_and_checks_destination_price_and_stock(self):
+        build(self.out)
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="#offers"', html)
+        self.assertEqual(html.count('id="offers"'), 1)
+        offers = json.loads(html.split('id="payload">')[1].split("</script>")[0])["offers"]
+        self.assertEqual(re.findall(r'data-seller="(\w+)"', html), list(offers))
+        self.assertEqual(offers, {
+            "A": dict(quoted=208, price=208, stock=True, status="match", verdict="pass"),
+            "B": dict(quoted=208, price=229, stock=True, status="price_mismatch", verdict="block"),
+            "C": dict(quoted=208, price=208, stock=False, status="sold_out", verdict="block"),
+            "unknown": dict(quoted=208, price=208, stock=None, status="unverified", verdict="review"),
+        })
+
     def test_build_rejects_extra_files_without_removing_them(self):
         self.out.mkdir()
         local = self.out / "private.json"

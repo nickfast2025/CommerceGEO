@@ -111,6 +111,21 @@ class FullReleaseTests(unittest.TestCase):
         self.assertEqual(len(differences), len(disagreement) * len(self.runs))
         self.assertIn(("L01", "unclear", "forward"), disagreement)
 
+    def test_order_stability_separates_target_hits_from_clean_lists(self):
+        queries = (EXAMPLES / "order-stability.sql").read_text(encoding="utf-8").strip().rstrip(";").split(";")
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "full.sqlite"
+            export_sqlite(self.report, database)
+            with closing(sqlite3.connect(database)) as db:
+                orders, repeat, flagged = [db.execute(sql).fetchall() for sql in queries]
+        self.assertEqual(orders, [("original", 27, 11, 7, 4), ("repeat", 27, 9, 7, 3),
+                                  ("revised", 27, 2, 24, 17)])
+        self.assertEqual(repeat, [(54, 6)])
+        self.assertEqual(len(flagged), orders[2][3] - orders[2][4])
+        self.assertEqual(len({(model, group) for model, group, *_ in flagged}), 7)
+        self.assertTrue(any(group == "L04" and first == "[]" and "299" in second
+                            for _, group, _, first, second in flagged))
+
     def test_published_cloud_records_only_contain_approved_fields(self):
         for filename, run in zip(FULL_FILES[:2], self.runs[:2], strict=True):
             self.assertTrue(set(run) == {"schema", "meta", "data", "responses", "started"}, filename)

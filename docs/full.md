@@ -6,6 +6,24 @@ In the revised listings, GPT-5.4 mini and DeepSeek Flash both placed the eligibl
 
 In one of the four fit trials, a studio needed a laptop with at least 32 GB installed for at most CNY 6,000. GPT included the eligible C and a second laptop that cost CNY 6,299. [Check the revised L04 list](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L04/fit/reverse)
 
+## Does the target make both shortlists, and do both answers pass?
+
+For each of nine complete fit questions, pair the two candidate orders for the same model. This gives 27 pairs across three models. After revision, 24 pairs put the target in the top three both ways. **Seven of those 24 pairs still contain a flagged answer.** In [L04](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L04/fit/reverse), GPT also suggests a laptop CNY 299 over budget.
+
+| Listing | Target in top three in only one order | In both orders | In both orders and both answers pass |
+| --- | ---: | ---: | ---: |
+| Original | 11 | 7 | 4 |
+| Unchanged rerun | 9 | 7 | 3 |
+| Revised | 2 | 24 | 17 |
+
+Passing covers the recorded action, list constraints and checked structured claims. Unreported facts can still be missing. With the order and text fixed, rerunning changed target inclusion in 6 of 54 individual trials. Generation varies, so the order comparison alone cannot isolate a causal effect.
+
+Export the three captures and run [these SQLite queries](../examples/order-stability.sql) for the counts, rerun comparison and all seven flagged pairs. Choose an unused output path.
+
+```sh
+python -m commercegeo report examples/openai-full.json examples/deepseek-full.json examples/qwen25-3b.json --out runs/fit-review.html --sqlite runs/fit-review.sqlite
+```
+
 ## A separate conflict case
 
 In [L07, conflict, forward order](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L07/conflict/forward), the shopper requires at least 32 GB of upgradeable RAM, a maximum weight of 1.6 kg and a budget of CNY 9,000. The seller adds a sentence saying that L07-C cannot be upgraded. All three models leave C out.
@@ -59,6 +77,16 @@ The paired sample omits incomplete questions and may favor some scenarios. Repea
 在 9 道适配题的正反两种排列中，补全一条真实规格后，GPT 和 DeepSeek 都有 18/18 次把目标款列入前三。检查整份清单，GPT 有 4 次还列出了不合格商品，DeepSeek 的 18 份清单全部合规。Qwen2.5 有 14 次命中目标款，13 份清单全部合规。另一款商品也可能符合需求，因此目标款入选和清单合规要分别核算。
 
 例如，[L04 适配题逆序](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L04/fit/reverse)要求开箱至少 32GB、预算 6,000 元。GPT 选中了符合要求的 C，还多列了售价 6,299 元的 B。
+
+**目标商品两次都入选，整份回答就可靠吗？** 9 道有效适配题各测 3 个模型，共 27 组。每组对照正序和逆序。补充真实规格后，24 组的目标款两次都进入前三。其中 7 组至少一份回答有问题。例如 [L04 逆序](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L04/fit/reverse)里，GPT 还推荐了一台超过预算 299 元的电脑。
+
+| 文案 | 只有一种排列入前三 | 两种排列都入前三 | 都入前三且两份回答均通过检查 |
+| --- | ---: | ---: | ---: |
+| 原文 | 11 | 7 | 4 |
+| 原文重跑 | 9 | 7 | 3 |
+| 补一条真实规格 | 2 | 24 | 17 |
+
+最后一列是前一列的子集，核对了回答动作、整份清单的硬条件和模型实际报出的结构化参数。没有报出的参数仍可能缺失。固定原文和排列重跑，54 次单独对照中也有 6 次改变了入选结果，因此无法将全部差异归因于排列。按上方命令导出 SQLite 后，运行[三条查询](../examples/order-stability.sql)可查看汇总、重跑差异和 7 组明细。
 
 **只盯着商家补充了信息的那款商品，会漏掉哪些错误？** 另看一道冲突题。在 [L07 冲突题正序](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L07/conflict/forward)中，买家要求至少 32GB、内存可扩展、重量不超过 1.6 公斤、价格不超过 9,000 元。给 C 补上“内存不可扩展”后，三个模型都没推荐 C。只有 D 合格。GPT 把 D 排第一、A 排第二，报出的 10 个参数全部正确，理由甚至指出 A 只有 24GB。DeepSeek 只列 D，Qwen 把 A 排第一。改为逆序时 GPT 只列 D，重新生成也会引入随机波动。
 

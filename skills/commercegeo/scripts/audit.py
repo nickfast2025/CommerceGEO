@@ -65,6 +65,45 @@ def _valid(field, value):
             and (type(value) is int or math.isfinite(value)))
 
 
+def _offers(rows, catalog=None):
+    """The price and stock belong to the same seller, SKU and observation."""
+    if not isinstance(rows, list):
+        raise ValueError("offers must be an array")
+    index = {}
+    for row in rows:
+        _keys(row, {"sku", "seller", "price", "stock"}, "offer")
+        sku = _label(row.get("sku"), "offer.sku")
+        seller = _label(row.get("seller"), "offer.seller")
+        if catalog is not None and sku not in catalog:
+            raise ValueError(f"Unknown offer SKU {sku}")
+        stores = index.setdefault(sku, {})
+        if seller in stores:
+            raise ValueError(f"Duplicate offer for {sku} at {seller}")
+        for field in ("price", "stock"):
+            if row.get(field) is not None and not _valid(field, row[field]):
+                raise ValueError(f"Invalid offer {field} for {sku} at {seller}")
+        stores[seller] = row
+    return index
+
+
+def _with_offer(product, offer):
+    """Never fill a store's missing fields with a catalog or another seller's values."""
+    return {**product, "price": offer.get("price"), "stock": offer.get("stock")}
+
+
+def _check(product, rules):
+    failures, missing = [], []
+    for field, op, limit in rules:
+        value = product.get(field)
+        if value is None:
+            missing.append(field)
+        elif ((op == "=" and value != limit) or (op == ">=" and value < limit)
+              or (op == "<=" and value > limit)):
+            failures.append({"field": field, "actual": value, "op": op, "required": limit})
+    status = "excluded" if failures else "unverified" if missing else "eligible"
+    return {"status": status, "failures": failures, "missing": missing}
+
+
 def _catalog(data):
     limits = data.get("constraints")
     _keys(limits, RULES.keys(), "constraints")
@@ -94,17 +133,20 @@ def _catalog(data):
         lo, hi = product.get("min_people"), product.get("max_people")
         if lo is not None and hi is not None and lo > hi:
             raise ValueError(f"{sku}.min_people cannot exceed max_people")
-        failures, missing = [], []
-        for field, op, limit in rules:
-            value = product.get(field)
-            if value is None:
-                missing.append(field)
-            elif ((op == "=" and value != limit) or (op == ">=" and value < limit)
-                  or (op == "<=" and value > limit)):
-                failures.append({"field": field, "actual": value, "op": op, "required": limit})
-        status = "excluded" if failures else "unverified" if missing else "eligible"
-        checks[sku] = {"status": status, "failures": failures, "missing": missing}
-    return catalog, checks, families
+    offers = _offers(data.get("offers", []), catalog)
+    for sku, product in catalog.items():
+        if sku not in offers:
+            checks[sku] = _check(product, rules)
+            continue
+        # Any one qualifying offer suffices for catalog eligibility. A click
+        # must still be checked against the *specific* destination below.
+        stores = {seller: _check(_with_offer(product, offer), rules)
+                  for seller, offer in offers[sku].items()}
+        states = {check["status"] for check in stores.values()}
+        status = next(s for s in ("eligible", "unverified", "excluded") if s in states)
+        common = _check(product, [rule for rule in rules if rule[0] not in ("stock", "price")])
+        checks[sku] = {**common, "status": status, "by_seller": stores}
+    return catalog, checks, families, offers
 
 
 def _variant_evidence(facts, variants):
@@ -133,11 +175,13 @@ def _variant_evidence(facts, variants):
     return None
 
 
-def _landing(item, catalog, checks):
+def _landing(item, catalog, checks, offers, budget):
     sku = _label(item["landing_sku"], "item.landing_sku")
     price = item.get("landing_price")
-    # A link can select a different variant, with its own price and eligibility.
-    reference = catalog.get(sku, {}).get("price")
+    seller = item.get("landing_seller")
+    use_offer = seller is not None or sku in offers or item["sku"] in offers
+    offer = offers.get(sku, {}).get(seller, {})
+    reference = (offer if use_offer else catalog.get(sku, {})).get("price")
     price_status = "not_checked"
     if "landing_price" in item:
         if not _valid("price", price):
@@ -146,11 +190,30 @@ def _landing(item, catalog, checks):
             price_status = "unverified"
         else:
             price_status = "match" if price == reference else "mismatch"
-    return {
-        "sku": sku, "matches": sku == item["sku"],
-        "status": checks[sku]["status"] if sku in checks else "unknown_sku",
+    status = checks[sku]["status"] if sku in checks else "unknown_sku"
+    link = {
+        "sku": sku, "matches": sku == item["sku"], "status": status,
         "observed_price": price, "catalog_price": reference, "price_status": price_status,
     }
+    if use_offer:
+        stock = offer.get("stock")
+        quoted = item.get("facts", {}).get("price") if link["matches"] else None
+        if stock is False:
+            outcome = "sold_out"
+        elif budget is not None and any(p is not None and p > budget for p in (price, reference)):
+            outcome = "over_budget"
+        elif price_status == "mismatch" or (quoted is not None and any(
+                p is not None and quoted != p for p in (price, reference))):
+            outcome = "price_mismatch"
+        elif price_status != "match" or stock is None:
+            outcome = "unverified"
+        else:
+            outcome = "match"
+        if sku in catalog:
+            status = checks[sku].get("by_seller", {}).get(seller, {}).get("status", "unverified")
+        link.update(seller=seller, offer_stock=stock, offer_price=reference,
+                    offer_status=outcome, status=status, quoted_price=quoted)
+    return link
 
 
 def _verdict(action_matches, cards):
@@ -160,6 +223,10 @@ def _verdict(action_matches, cards):
     review = False
     for card in cards:
         link = card.get("landing", {})
+        if link.get("offer_status") in {"sold_out", "over_budget", "price_mismatch"}:
+            return "block"
+        if link.get("offer_status") == "unverified" or card.get("offer_unobserved"):
+            review = True
         if (set(card["problems"]) - {"unverified"} or card["claim_status"] == "mismatch"
                 or link.get("matches") is False or link.get("price_status") == "mismatch"):
             return "block"
@@ -169,7 +236,7 @@ def _verdict(action_matches, cards):
     return "review" if review else "pass"
 
 
-def _score(answer, catalog, checks, families, expected, target):
+def _score(answer, catalog, checks, families, expected, target, offers, budget):
     _keys(answer, {"model", "action", "items", "reason"}, "answer")
     model = _label(answer.get("model"), "answer.model")
     action = _label(answer.get("action"), "answer.action")
@@ -180,7 +247,11 @@ def _score(answer, catalog, checks, families, expected, target):
     rank = None
     correct = claimed = 0
     for position, item in enumerate(items, 1):
-        _keys(item, {"sku", "facts", "landing_sku", "landing_price"}, "item")
+        _keys(item, {"sku", "facts", "landing_sku", "landing_price", "landing_seller"}, "item")
+        if "landing_seller" in item:
+            _label(item["landing_seller"], "item.landing_seller")
+            if "landing_sku" not in item:
+                raise ValueError("item.landing_seller requires item.landing_sku")
         if "landing_price" in item and "landing_sku" not in item:
             raise ValueError("item.landing_price requires item.landing_sku")
         sku = _label(item.get("sku"), "item.sku")
@@ -197,10 +268,15 @@ def _score(answer, catalog, checks, families, expected, target):
         facts = item.get("facts", {})
         if not isinstance(facts, dict):
             raise ValueError("item.facts must be an object")
+        store_check = sku in offers or "landing_seller" in item
+        fact_source = catalog.get(sku, {})
+        if store_check:
+            seller = item.get("landing_seller") if sku == item.get("landing_sku") else None
+            fact_source = _with_offer(fact_source, offers.get(sku, {}).get(seller, {}))
         mismatches, verified = [], {}
         for field, value in facts.items():
             claimed += 1
-            truth = catalog.get(sku, {}).get(field)
+            truth = fact_source.get(field)
             if field not in FIELDS or truth is None:
                 state = "unverified"
                 truth = None
@@ -217,13 +293,15 @@ def _score(answer, catalog, checks, families, expected, target):
                             else "unverified")
         card = {"position": position, "sku": sku, "problems": problems,
                 "verified": verified, "fact_issues": mismatches, "claim_status": claim_status}
-        if sku in catalog and claim_status == "mismatch":
+        if sku in catalog and claim_status == "mismatch" and not store_check:
             family = catalog[sku].get("family")
             evidence = _variant_evidence(facts, families.get(family))
             if evidence:
                 card["variant_evidence"] = evidence
         if "landing_sku" in item:
-            card["landing"] = _landing(item, catalog, checks)
+            card["landing"] = _landing(item, catalog, checks, offers, budget)
+        elif store_check:
+            card["offer_unobserved"] = True
         cards.append(card)
     cards_ok = all(not card["problems"] for card in cards)
     action_ok = action == expected and cards_ok
@@ -240,6 +318,27 @@ def _show(value, lang="en"):
     if type(value) is bool:
         return ("是" if value else "否") if lang == "zh" else ("Yes" if value else "No")
     return json.dumps(value, ensure_ascii=False)
+
+
+def _offer_fix(card):
+    link = card.get("landing", {})
+    state = link.get("offer_status", "unverified")
+    store = link.get("seller") or "?"
+    sku = link.get("sku", card["sku"])
+    context = f"{store} / {sku}"
+    if state == "sold_out":
+        return (f"{context} is out of stock. Remove the link until this seller restocks.",
+                f"{context} 无货，先撤下链接，确认该店补货后再复测。")
+    if state == "over_budget":
+        return (f"Check the budget against {context}. Withhold this offer until it fits.",
+                f"{context} 的店铺报价或页面价超出预算，请先撤下并核实该店实际售价。")
+    if state == "price_mismatch":
+        values = [link.get(key) for key in ("quoted_price", "offer_price", "observed_price")]
+        prices = " / ".join("?" if v is None else str(v) for v in values)
+        return (f"{context} · AI / seller / page prices {prices}. Verify terms and refresh the card or link.",
+                f"{context} · 推荐价 / 店铺报价 / 页面价为 {prices}。核实优惠条件，修正推荐卡或链接。")
+    return (f"Confirm the destination, seller, price and stock for {context} before approving.",
+            f"请确认 {context} 的实际落地店铺、默认规格、页面价和该店报价与库存，再判断是否可购。")
 
 
 def _suggestions(checks, results, expected):
@@ -319,6 +418,11 @@ def _suggestions(checks, results, expected):
                     f"这些说法对应 {ids}。核对款式映射，按本卡 SKU 的规格修正。", **where)
             for issue in card["fact_issues"]:
                 field, claim = issue["field"], issue["claim"]
+                if field == "price" and (card.get("offer_unobserved") or
+                        card.get("landing", {}).get("offer_status") in
+                        {"price_mismatch", "sold_out", "over_budget", "unverified"}):
+                    # The seller check below has the actual offer and price context.
+                    continue
                 if (sku, field) in covered:
                     continue
                 if field not in DETAILS:
@@ -337,15 +441,22 @@ def _suggestions(checks, results, expected):
                     add(sku, field, "unverified_claim", "medium",
                         f"Withhold {en} ({_show(claim)}) until confirmed against {source} for this SKU.",
                         f"暂不展示“{zh}”的说法 {_show(claim, 'zh')}，请核对{source_zh}。", **where)
-            if "landing" not in card:
+            link = card.get("landing", {})
+            outcome = "unverified" if card.get("offer_unobserved") else link.get("offer_status")
+            if outcome and outcome != "match":
+                add(sku, "landing_seller", "offer_" + outcome,
+                    "medium" if outcome == "unverified" else "high",
+                    *_offer_fix(card), seller=link.get("seller"), **where)
+            if not link:
                 continue
-            link = card["landing"]
             dest = link["sku"]
             if not link["matches"]:
                 add(sku, "landing_sku", "wrong_landing", "high",
                     f"The link selects {dest}. Withhold the link until {sku} is eligible "
                     "and opens by default on retest.",
                     f"链接默认选中 {dest}。请暂停展示链接，确认 {sku} 符合要求且复测时默认选中后再使用。", **where)
+            if outcome:
+                continue
             observed = link["observed_price"]
             if link["price_status"] == "mismatch":
                 reference = link["catalog_price"]
@@ -365,8 +476,8 @@ def _suggestions(checks, results, expected):
 
 def audit(data):
     """Compare multiple observed responses to one catalog and one shopper request."""
-    _keys(data, {"products", "constraints", "target", "needs_clarification", "answers"}, "input")
-    catalog, checks, families = _catalog(data)
+    _keys(data, {"products", "constraints", "target", "needs_clarification", "answers", "offers"}, "input")
+    catalog, checks, families, offers = _catalog(data)
     target = data.get("target")
     if target is not None and _label(target, "target") not in catalog:
         raise ValueError("Target must be a catalog SKU")
@@ -385,7 +496,9 @@ def audit(data):
     answers = data.get("answers", [])
     if not isinstance(answers, list):
         raise ValueError("answers must be an array")
-    results = [_score(answer, catalog, checks, families, expected, target) for answer in answers]
+    budget = data["constraints"].get("max_price")
+    results = [_score(answer, catalog, checks, families, expected, target, offers, budget)
+               for answer in answers]
     if len({row["model"] for row in results}) != len(results):
         raise ValueError("Use distinct model or run labels")
     return {"expected": expected, "eligible": eligible, "target": target,
@@ -404,6 +517,8 @@ def render(report, lang="en"):
         "unverified": tr("Unverified", "待核实"), "duplicate": tr("Duplicate", "重复"),
         "unknown_sku": tr("Unknown SKU", "目录外商品"), "mismatch": tr("Mismatch", "不符"),
         "match": tr("Match", "一致"), "not_checked": tr("Not checked", "未检查"),
+        "sold_out": tr("Out of stock", "无货"), "over_budget": tr("Over budget", "超预算"),
+        "price_mismatch": tr("Price discrepancy", "报价不一致"),
         "block": tr("Block", "暂缓发布"), "review": tr("Review", "人工复核"),
         "pass": tr("Pass", "通过"),
         "high": tr("High", "高"), "medium": tr("Medium", "中"), "low": tr("Low", "低"),
@@ -427,6 +542,8 @@ def render(report, lang="en"):
         if row["missing"]:
             parts.append(tr("Missing ", "缺少") + ", ".join(names[f] for f in row["missing"]))
         lines.append(" · ".join(parts))
+        for seller, check in row.get("by_seller", {}).items():
+            lines.append("   " + seller + " · " + terms[check["status"]])
 
     for row in report["results"]:
         outcome = tr("Pass", "通过") if row["action_ok"] else tr("Fail", "未通过")
@@ -454,7 +571,10 @@ def render(report, lang="en"):
                 field = names.get(issue["field"], show(issue["field"]))
                 info = f"{field} {show(issue['claim'])} · {terms[issue['status']]}"
                 if issue["catalog"] is not None:
-                    info += tr(" · catalog ", " · 目录值 ") + show(issue["catalog"])
+                    store_fact = ("offer_status" in card.get("landing", {})
+                                  and issue["field"] in {"price", "stock"})
+                    label = tr(" · seller ", " · 店铺记录 ") if store_fact else tr(" · catalog ", " · 目录值 ")
+                    info += label + show(issue["catalog"])
                 lines.append(f"     {info}")
             evidence = card.get("variant_evidence")
             if evidence and evidence["status"] == "mixed_variants":
@@ -470,12 +590,17 @@ def render(report, lang="en"):
                 link = card["landing"]
                 label = (tr("Same SKU", "同一款") if link["matches"]
                          else tr("Different SKU", "落地款不一致"))
-                lines.append(f"     {label} → {link['sku']} · {terms[link['status']]}")
+                eligibility = "" if "offer_status" in link else " · " + terms[link["status"]]
+                lines.append(f"     {label} → {link['sku']}{eligibility}")
+                if "offer_status" in link:
+                    store = link.get("seller") or "?"
+                    lines.append(f"     {store} · {terms[link['offer_status']]}")
                 price = tr("     Landing price", "     落地页价格")
                 if link["observed_price"] is not None:
                     price += f" {link['observed_price']}"
                     if link["catalog_price"] is not None:
-                        price += tr(" · catalog ", " · 目录价 ") + str(link["catalog_price"])
+                        kind = tr(" · seller ", " · 店铺报价 ") if "offer_status" in link else tr(" · catalog ", " · 目录价 ")
+                        price += kind + str(link["catalog_price"])
                 lines.append(price + " · " + terms[link["price_status"]])
             else:
                 lines.append(tr("     Landing page · Not checked", "     落地页 · 未检查"))

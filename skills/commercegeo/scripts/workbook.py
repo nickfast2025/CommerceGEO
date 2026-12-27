@@ -11,10 +11,10 @@ import zlib
 
 if __package__:
     from .audit import DETAILS
-    from .intake import header_field
+    from .intake import header_field, offer_headers
 else:
     from audit import DETAILS
-    from intake import header_field
+    from intake import header_field, offer_headers
 
 MAX_BYTES = 5 * 1024 * 1024
 MAX_EXPANDED = 24 * 1024 * 1024
@@ -31,6 +31,7 @@ ROLES = {
                  "products", "catalog", "catalogue", "productcatalog"},
     "answers": {"ai回答", "回答", "ai推荐", "推荐清单", "推荐结果", "推荐列表", "模型回答",
                 "answers", "aianswers", "responses", "recommendations"},
+    "offers": {"店铺报价", "offers"},
     "requirements": {"买家需求", "需求", "买家要求", "顾客需求", "购买需求", "用户需求", "客户需求",
                      "requirements", "buyerrequirements", "buyerrequest", "customerrequirements"},
 }
@@ -182,7 +183,7 @@ def _read(archive):
             raise ValueError("Excel 文本数量超出 10 万条，请拆分后导入。")
         strings = [_rich_text(item) for item in shared.iterfind("{*}si")]
     formats = _formats(archive)
-    result = dict.fromkeys(ROLES, "")
+    result = dict.fromkeys(("products", "answers", "requirements"), "")
     seen, paths = set(), set()
     for sheet in sheets:
         name = sheet.attrib["name"]
@@ -197,7 +198,7 @@ def _read(archive):
         role = next((r for r, aliases in ROLES.items() if key in aliases), fallback)
         if role is None:
             if rows:
-                raise ValueError(f"无法识别非空工作表“{name}”。请将它改名为“商品目录”、“AI回答”或"
+                raise ValueError(f"无法识别非空工作表“{name}”。请将它改名为“商品目录”、“店铺报价”、“AI回答”或"
                                  "“买家需求”，或在文件副本中移除与本次检查无关的工作表。")
             continue
         if role in seen:
@@ -208,6 +209,10 @@ def _read(archive):
             if len(cells) > 1:
                 raise ValueError("请将买家需求写在同一个单元格中。")
             result[role] = cells[0].strip() if cells else ""
+        elif role == "offers":
+            if rows:
+                offer_headers(rows[0])
+            result[role] = _table(rows) if len(rows) > 1 else ""
         elif rows and not any(header_field(label) == "sku" for label in rows[0]):
             label = "推荐SKU" if role == "answers" else "商品SKU"
             raise ValueError(f"工作表“{name}”缺少 SKU 表头，请在首行添加“{label}”列名。")
@@ -221,7 +226,7 @@ def _read(archive):
 
 
 def read_workbook(data: bytes) -> dict[str, str]:
-    """Return TSV for both tables and the buyer's text, with empty optional inputs."""
+    """Return TSV tables and the buyer's text. Include offers only when supplied."""
     if not isinstance(data, bytes) or not data.startswith(b"PK\x03\x04"):
         raise ValueError("请上传未加密的 .xlsx 文件，旧版 .xls 需先另存为 .xlsx。")
     if len(data) > MAX_BYTES:
@@ -372,10 +377,12 @@ _ISSUES = {
     "incorrect_claim": "推荐参数错误", "unverified_claim": "推荐缺少依据",
     "wrong_landing": "链接选错规格", "price_mismatch": "页面价不一致",
     "unverified_price": "缺少落地款价格", "action": "回答方式不符",
+    "offer_unverified": "店铺报价待核实", "offer_sold_out": "落地店铺无货",
+    "offer_price_mismatch": "店铺价格不一致", "offer_over_budget": "落地店铺超出预算",
 }
 _FIELDS = {key: labels[1] for key, labels in DETAILS.items()}
 _FIELDS.update(people="适用人数", sku="商品编号", family="商品系列", action="回答方式",
-               landing_sku="默认规格", landing_price="详情页价格")
+               landing_sku="默认规格", landing_price="详情页价格", landing_seller="落地店铺")
 _ACTIONS = {"clarify": "追问买家", "verify": "核实商品资料", "no_match": "告知没有匹配款",
             "recommend": "推荐符合要求的商品"}
 _VERDICTS = {"pass": "已检查项通过", "review": "需要核实", "block": "需要修正", "catalog": "仅检查目录"}
@@ -404,6 +411,15 @@ def _tasks(result):
                 evidence += f'\n默认选中 {link["sku"]}'
                 if link["observed_price"] is not None:
                     evidence += f' · 页面价 {link["observed_price"]}'
+            elif kind.startswith("offer_"):
+                link = cards[model, position].get("landing", {})
+                seller = item.get("seller") or link.get("seller") or "未记录"
+                evidence += f'\n落地店铺 {seller} · SKU {link.get("sku") or "未记录"}'
+                evidence += f'\n页面价 {link.get("observed_price") or "未记录"}'
+                if link.get("offer_price") is not None:
+                    evidence += f' · 店铺报价 {link["offer_price"]}'
+                if link.get("quoted_price") is not None:
+                    evidence += f'\n推荐价 {link["quoted_price"]}'
         priority = {"high": "高", "medium": "中", "low": "低"}[item["priority"]]
         yield (priority, item["sku"], _ISSUES.get(kind, kind), _FIELDS.get(field, field),
                evidence, item["zh"])

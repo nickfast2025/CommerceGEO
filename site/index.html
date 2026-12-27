@@ -169,6 +169,15 @@ html:lang(en) .chart h3{min-height:3.2em}
 .merchant-grid td.edited{color:var(--teal);background:var(--pale)}
 .merchant-grid td.failed{color:var(--red);background:#fce8e1}
 .merchant-grid .review{background:#fff4d6;color:#795106}
+#offers{padding:30px 0;border-bottom:0}
+#offers .merchant-grid{margin:0;align-items:center}
+#offers .tabset{margin-bottom:0}
+#offers h2{margin-top:6px}
+.offer-values{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;margin:0 0 14px}
+.offer-values div+div{padding-left:12px;border-left:1px solid var(--line)}
+.offer-values dt{font-size:13px;color:var(--sub)}
+.offer-values dd{font-size:clamp(15px,2.1vw,22px);font-weight:650;margin:0}
+.offer-values .failed{color:var(--red)}
 @media(max-width:880px){.merchant-grid{gap:3%;grid-template-columns:.9fr 1.1fr}.merchant-grid .card{padding:14px}}
 @media(max-width:760px){
   #merchant{padding:25px 0}.merchant-grid{grid-template-columns:1fr;gap:18px;margin:18px 0 10px}
@@ -266,6 +275,30 @@ html:lang(en) .chart h3{min-height:3.2em}
       </article>
     </div>
     <p class="small" data-en="This exercise keeps both AI cards in their original order. It checks product and link details locally. Measuring a ranking change requires a new answer.">模拟只核对商品资料和链接。两张推荐卡的顺序保持不变，判断排名变化需要重新采集 AI 回答。</p>
+    <a class="small" href="#offers" data-en="Check prices across stores ↓">继续核对各店报价 ↓</a>
+  </div></section>
+  <section class="band" id="offers" aria-labelledby="offersTitle"><div class="wrap">
+    <div class="merchant-grid">
+      <div>
+        <div class="kicker" data-en="STORE OFFERS · FICTIONAL EXAMPLE">店铺报价 · 虚构案例</div>
+        <h2 id="offersTitle" data-en="Which store has the RC-12 for ¥208?">同款 RC-12，哪家店能以 208 元买到？</h2>
+        <p class="hint" data-en="Choose where the link opens. Check the price and stock at that store.">切换推荐链接默认打开的店铺，核对这款电饭煲的价格和库存。</p>
+        <div class="tabset" role="group" aria-label="链接默认打开的店铺" data-aria-en="Store opened by the link">
+          <button data-seller="A" data-en="Store A">A 店</button>
+          <button data-seller="B" data-en="Store B">B 店</button>
+          <button data-seller="C" data-en="Store C">C 店</button>
+          <button data-seller="unknown" data-en="Unknown">店铺未知</button>
+        </div>
+      </div>
+      <div class="card" role="status" aria-atomic="true">
+        <dl class="offer-values">
+          <div><dt data-en="AI quote">AI 报价</dt><dd id="offerQuote"></dd></div>
+          <div><dt data-en="Page price">页面价格</dt><dd id="offerPrice"></dd></div>
+          <div><dt data-en="Stock">店铺库存</dt><dd id="offerStock"></dd></div>
+        </dl>
+        <p class="result" id="offerStatus"></p>
+      </div>
+    </div>
   </div></section>
   <section class="wrap hero case-study" id="case-study">
     <div>
@@ -509,11 +542,14 @@ function drawMerchant(){
   if(!now.people) notes.push(bi("第二张卡缺少适用人数。","Card 2 lacks a serving range."));
   if(demo.evidence==="outside") notes.push(bi("RC-20 不适合两人，应移出清单。","RC-20 does not serve two. Remove it from this list."));
   if(now.verdict==="pass") notes.push(bi("两张卡都符合需求，链接和价格也一致。","Both cards fit the request. Both links and prices match."));
-  const status=el("merchantStatus");
-  status.className="result"+({block:" wrong",review:" review",pass:""})[now.verdict];
+  showVerdict("merchantStatus",now.verdict,notes.join(bi(""," ")));
+}
+function showVerdict(id,verdict,note){
+  const status=el(id);
+  status.className="result"+({block:" wrong",review:" review",pass:""})[verdict];
   const outcome=document.createElement("b");
-  outcome.textContent={block:bi("需要修正","Fix required"),review:bi("需要核实","Verify details"),pass:bi("模拟核对通过","Checks passed")}[now.verdict];
-  status.replaceChildren(outcome,notes.join(bi(""," ")));
+  outcome.textContent={block:bi("需要修正","Fix required"),review:bi("需要核实","Verify details"),pass:bi("模拟核对通过","Checks passed")}[verdict];
+  status.replaceChildren(outcome,note);
 }
 for(const b of document.querySelectorAll("[data-card]")) b.onclick=()=>{demo.card=b.dataset.card;drawMerchant()};
 for(const b of document.querySelectorAll("[data-evidence]")){
@@ -521,6 +557,25 @@ for(const b of document.querySelectorAll("[data-evidence]")){
 }
 el("fixLink").onclick=()=>{demo.link=demo.link==="fixed"?"original":"fixed";drawMerchant()};
 el("resetMerchant").onclick=()=>{Object.assign(demo,{card:"link",link:"original",evidence:"unknown"});drawMerchant()};
+let seller="B";
+const stores=document.querySelectorAll("[data-seller]");
+function drawOffers(){
+  const offer=data.offers[seller];
+  for(const button of stores) button.setAttribute("aria-pressed",String(button.dataset.seller===seller));
+  put("offerQuote","¥"+offer.quoted);
+  put("offerPrice","¥"+offer.price);
+  put("offerStock",offer.stock===null?bi("未知","Unknown"):offer.stock?bi("有货","In stock"):bi("缺货","Sold out"));
+  el("offerPrice").classList.toggle("failed",offer.status==="price_mismatch");
+  el("offerStock").classList.toggle("failed",offer.status==="sold_out");
+  const extra=offer.price-offer.quoted;
+  showVerdict("offerStatus",offer.verdict,{
+    match:bi("A 店有货，型号和价格都与推荐一致。","Store A has the right model in stock at the quoted price."),
+    price_mismatch:bi("B 店比 AI 报价贵 "+extra+" 元。请更新报价或更换链接。","Store B charges ¥"+extra+" more. Update the quote or change the link."),
+    sold_out:bi("C 店价格相符，但已缺货。请改到同价有货的店铺。","Store C matches the price but is sold out. Link to a store with stock at this price."),
+    unverified:bi("A 店和 C 店同价，只有 A 店有货。请补录店铺名。","Stores A and C show the same price. Only A has stock. Record which store opened.")
+  }[offer.status]);
+}
+for(const button of stores) button.onclick=()=>{seller=button.dataset.seller;drawOffers()};
 function drawPage(){
   const guide=el("skillGuide");
   guide.href=new URL(bi("skill.zh-CN.md","skill.md"),guide.href).href;
@@ -540,6 +595,7 @@ function drawPage(){
     data.valid+" of "+data.planned+" responses met the format. The "+data.questions+" questions with complete results across three versions and two orders yielded "+total+" matched responses."));
   drawFull();
   drawMerchant();
+  drawOffers();
   drawCase();
   drawChecks();
   el("chart").replaceChildren();

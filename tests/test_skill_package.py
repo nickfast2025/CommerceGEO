@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = {
     "SKILL.md", "agents/openai.yaml", "scripts/audit.py", "scripts/compare.py",
     "references/input.md", "assets/laptop.json", "assets/earbuds.json", "assets/variants.json",
-    "scripts/intake.py", "scripts/workbook.py", "scripts/merchant.py", "scripts/workbench.py",
+    "assets/offers.json",
+    "scripts/intake.py", "scripts/workbook.py", "scripts/merchant.py", "scripts/workbench.py", "scripts/history.py",
     "web/index.html", "web/style.css", "web/app.js", "web/mark.svg", "Start-CommerceGEO.cmd",
 }
 

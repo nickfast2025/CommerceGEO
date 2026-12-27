@@ -14,7 +14,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css"), "/mark.svg": ("mark.svg", "image/svg+xml")}
-EXAMPLES = {"/sample/" + name: name for name in ("laptop", "earbuds", "variants")}
+EXAMPLES = {"/sample/" + name: name for name in ("laptop", "earbuds", "variants", "offers")}
 
 
 class Handler(BaseHTTPRequestHandler):

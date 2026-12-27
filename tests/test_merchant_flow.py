@@ -65,6 +65,27 @@ class MerchantFlowTests(unittest.TestCase):
         fields["answers"] = ""
         self.assertEqual(self.call("/check", fields)["verdict"], "catalog")
 
+    def test_switch_store_and_reimport_comparison(self):
+        before = self.call("/sample/offers")
+        result = self.call("/review", {"current": before})
+        self.assertEqual(result["verdict"], "block")
+        link = result["report"]["results"][0]["cards"][0]["landing"]
+        self.assertTrue(link["matches"])
+        self.assertEqual((link["seller"], link["offer_status"]), ("B", "price_mismatch"))
+        after = dict(before, answers="推荐 RC-12，价格 208 元，落地 SKU RC-12，落地店铺 A，落地价 208 元")
+        baseline = self.call("/import/json", result)
+        # Free text is labelled AI. Do not attribute its answer to Demo.
+        first = self.call("/review", {"current": after, "baseline": baseline})
+        self.assertEqual(first["comparison"]["rows"], [])
+        self.assertEqual(first["verdict"], "pass")
+        answers = json.loads(before["answers"])
+        answers[0]["items"][0].update(landing_seller="A", landing_price=208)
+        after["answers"] = json.dumps(answers)
+        review = self.call("/review", {"current": after, "baseline": baseline})
+        self.assertEqual(review["verdict"], "pass")
+        self.assertEqual(review["payload"]["offers"], result["payload"]["offers"])
+        self.assertIn(("B", "A"), [(r["before"], r["after"]) for r in review["comparison"]["rows"]])
+
     def test_edited_json_and_report_round_trip(self):
         for name in ("earbuds", "variants", "laptop"):
             fields = self.call("/sample/" + name)

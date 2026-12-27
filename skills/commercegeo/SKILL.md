@@ -13,6 +13,8 @@ In chat, accept a pasted question, product rows and any captured answer, or an a
 
 - Ask the buyer one decisive question if essential needs are unclear. For “Is 16 GB enough?”, ask which apps run together. Set `needs_clarification` while unresolved.
 - Ask the seller for **one row per variant**, including exact SKU, confirmed family, current stock, price and relevant specifications. Keep currency, market, promotion and test conditions aligned. Leave unconfirmed facts empty. Never derive serving ranges from liters or copy a claim into the catalog.
+- When stores differ, keep one product per SKU and one `offers` row per SKU and seller. Record the observed `landing_seller` with its SKU and page price. Never combine one store’s price with another’s stock. Only save history when the user requests it.
+
 - Preserve the answer's order, duplicates, unknown SKUs and exact claims. Request the SKU selected by default after opening each link and its displayed price, if observed. Do not infer either from the recommendation or URL.
 
 可直接问商家：“请把同系列每款的 SKU、价格、库存和已确认的规格分行发来。点开推荐链接时默认选中哪一款，页面显示多少钱？没核实的地方请留空。”
@@ -26,6 +28,7 @@ Use [the input contract](references/input.md). Run the scripts directly in chat 
 ```sh
 python -B -X utf8 scripts/audit.py assets/laptop.json --format json
 python -B -X utf8 scripts/audit.py assets/earbuds.json --lang zh
+python -B -X utf8 scripts/audit.py assets/offers.json --lang zh
 python -B -X utf8 scripts/audit.py assets/variants.json --lang zh
 ```
 
