@@ -1,6 +1,6 @@
 # CommerceGEO 商家检查台
 
-本地预览版，使用 Python 3.11 或更高版本，无需安装第三方依赖。以下路径以仓库根目录为准。解压独立包后，从包含 `SKILL.md` 的目录运行，省略命令中的 `skills/commercegeo/`。
+[下载本地版 v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)。使用 Python 3.11 或更高版本，无需安装第三方依赖。以下路径以仓库根目录为准。解压独立包后，从包含 `SKILL.md` 的目录运行，省略命令中的 `skills/commercegeo/`。
 
 ## 打开与试用
 
@@ -83,6 +83,8 @@ RC-20，价格 239 元，有货
 - **查看识别结果**可检查实际采用的数字、单位和条件。文字输入使用本地规则，复杂语句、类目、主观偏好等需人工核对。明确缺失的证据不能从 AI 说法反推。金额需使用同一币种、同一时间点与促销条件。
 
 ## English
+
+[Download the v0.3.0 workbench](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip). From the extracted `commercegeo` directory, omit the `skills/commercegeo/` prefix in the commands below.
 
 Open the local UI with the command above, or run these commands for an English report. The first creates a new sample file. The second checks it against the same scoring logic as the browser.
 

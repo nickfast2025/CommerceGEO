@@ -28,7 +28,10 @@ class SiteTests(unittest.TestCase):
             # Offline pages need no remote resources. Only explicit navigation
             # from the landing page to this repository is allowed.
             repo = "https://github.com/nickfast2025/CommerceGEO"
-            allowed = [repo + "/blob/main/docs/skill.md", repo + "/issues/2", repo] if p.name == "index.html" else []
+            allowed = []
+            if p.name == "index.html":
+                allowed = [repo + "/blob/main/docs/skill.md",
+                           *(repo + f"/issues/{i}" for i in (8, 7, 9, 6)), repo]
             self.assertEqual(re.findall(r'<a href="(https?://[^"]+)"', page), allowed)
             self.assertNotRegex(re.sub(r'<a href="https?://[^"]+"', '<a', page),
                                 r'(?:src|href)=["\x27](?:https?:)?//')

@@ -4,7 +4,7 @@
 
 **The assistant recommends a ¥208 rice cooker. The link selects a different one for ¥269.** Both fit the buyer’s ¥300 budget and serve two. Checking only price and stock would miss the wrong variant.
 
-**[Try fixing both cards in your browser →](https://nickfast2025.github.io/CommerceGEO/?lang=en#merchant)**　[Download the local workbench source ZIP](https://github.com/nickfast2025/CommerceGEO/archive/refs/heads/main.zip)
+**[Try fixing both cards in your browser →](https://nickfast2025.github.io/CommerceGEO/?lang=en#merchant)**　[Download the workbench · v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
 
 **[Same SKU, three stores →](https://nickfast2025.github.io/CommerceGEO/?lang=en#offers)** The AI quotes ¥208. One store can deliver at that price, one charges ¥229 and one is sold out. Switch stores to see which links pass. [Sample JSON](skills/commercegeo/assets/offers.json) · [Save a local retest](docs/merchant.md#seller-offers-and-history)
 
@@ -18,10 +18,12 @@ This fictional demo holds the original ranking fixed. Try the 3–4 person range
 
 ## Check your own catalog
 
-Extract the source ZIP and use Python 3.11+ with no extra dependencies. On Windows, double-click [Start-CommerceGEO.cmd](skills/commercegeo/Start-CommerceGEO.cmd). Or run this from the repository root.
+Extract the [workbench ZIP](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip) and open the `commercegeo` folder. Use Python 3.11+ with no extra dependencies. On Windows, double-click `Start-CommerceGEO.cmd`. Or run the command below in the folder that contains `SKILL.md`.
+
+Using the [source ZIP](https://github.com/nickfast2025/CommerceGEO/archive/refs/heads/main.zip) instead? Open `skills/commercegeo` first.
 
 ```sh
-python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
+python -B -X utf8 scripts/workbench.py --open
 ```
 
 1. **Paste or import Excel.** Supply buyer constraints, one row per SKU, the ranked answer and the default SKU and price you saw after following each link. Inputs stay on your machine.
@@ -29,7 +31,15 @@ python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
 3. **Export the Excel worklist.** Assign an owner, prioritize fixes and record retest results.
 4. **Retest.** Save the first check, then enter verified changes and a fresh capture. A difference in observed ranks alone cannot establish a cause or a sales gain.
 
-The local interface, comparison tables and worklist are in Chinese. The [CLI](docs/merchant.md#english) also prints an English audit. [Live demo](https://nickfast2025.github.io/CommerceGEO/?lang=en) · [Four-model pilot](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) · [Release notes for v0.1.0](docs/release.md) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+The local interface, comparison tables and worklist are in Chinese. The [CLI](docs/merchant.md#english) also prints an English audit. [Live demo](https://nickfast2025.github.io/CommerceGEO/?lang=en) · [Four-model pilot](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) · [Release notes · v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.3.0) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+
+## Help test a shopping decision
+
+Choose one question and reply on GitHub. One sentence is enough.
+
+- [The AI quotes store A's price but sends the buyer to B. Who gets credit?](https://github.com/nickfast2025/CommerceGEO/issues/7)
+- [Would you recommend a 1.2 L rice cooker for two?](https://github.com/nickfast2025/CommerceGEO/issues/8)
+- [You have 12 model calls. How would you test a listing change?](https://github.com/nickfast2025/CommerceGEO/issues/9)
 
 ## Would you show both product cards?
 
@@ -53,15 +63,15 @@ In this recorded trial on fictional products, GPT-5.4 mini got **10/10 structure
 
 ## Check a shortlist with the published Agent Skill
 
-**v0.2.0** supports chat-based audits. Use the latest source above for the merchant workbench.
+**[v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.3.0)** includes the agent skill and the local workbench. Both use the same SKU and seller checks.
 
-Give the CommerceGEO skill a buyer's requirements, a product catalog and an optional ranked answer. See which cards fail, which claims lack evidence and when the assistant should ask a question. The checker runs locally with Python 3.11+ and needs no API key.
+Give the CommerceGEO skill a buyer's requirements, a product catalog and an optional ranked answer. See which cards fail, which claims lack evidence and when the assistant should ask a question. The checker runs locally with Python 3.11+ and needs no API key. Run this from the extracted folder containing `SKILL.md`.
 
 ```sh
-python -B -X utf8 skills/commercegeo/scripts/audit.py skills/commercegeo/assets/laptop.json
+python -B -X utf8 scripts/audit.py assets/laptop.json
 ```
 
-Prefer an agent? [Get the free skill on Agensi](https://www.agensi.io/skills/commercegeo-ai-shopping-recommendation-checker) or [download the standalone ZIP](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip) and [install it locally](docs/skill.md). Then ask your agent to run this check.
+[Install the v0.3.0 ZIP](docs/skill.md) for seller-level checks. The [free Agensi listing](https://www.agensi.io/skills/commercegeo-ai-shopping-recommendation-checker) has a separate release cycle. Try this prompt in your agent.
 
 > Use CommerceGEO on the included laptop example. Which cards would you remove from each list, and why? Keep the original order and show the numbers.
 
@@ -95,7 +105,7 @@ In a pilot with two local models and two cloud APIs, a student asked whether 16 
 
 Each model had 18 trials on three questions. Two GPT replies requested a recommendation with an empty list, excluding one question from all four runs. The pilot supports case review only. [Read the four-model results](docs/pilot.md) · [Replay offline or run your own experiment](docs/cloud.md)
 
-[Help label two follow-ups on GitHub](https://github.com/nickfast2025/CommerceGEO/issues/2). Pick one answer and tell us who can resolve the uncertainty, the buyer or the seller. No installation required.
+[Give a second opinion on a shopping follow-up](https://github.com/nickfast2025/CommerceGEO/issues/6). Pick one answer and tell us who can resolve the uncertainty, the buyer or the seller. No installation required.
 
 ## Reproduce the results
 

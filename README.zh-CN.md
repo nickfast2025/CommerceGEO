@@ -4,7 +4,7 @@
 
 **AI 推荐 208 元的电饭煲，顾客点开却是 269 元的另一款。** 两款都在预算内，也都适合两个人。只看价格和库存，就会漏掉默认规格选错的问题。
 
-**[在线试一遍，修正这两张推荐卡 →](https://nickfast2025.github.io/CommerceGEO/?lang=zh#merchant)**　[下载本地版源码 ZIP](https://github.com/nickfast2025/CommerceGEO/archive/refs/heads/main.zip)
+**[在线试一遍，修正这两张推荐卡 →](https://nickfast2025.github.io/CommerceGEO/?lang=zh#merchant)**　[下载商家检查台 · v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
 
 **[同一款，换三家店试试 →](https://nickfast2025.github.io/CommerceGEO/?lang=zh#offers)** AI 报 208 元。A 店有货，B 店卖 229 元，C 店同价却缺货。切换店铺，看看哪张推荐卡可以放行。[示例数据](skills/commercegeo/assets/offers.json) · [保存复测记录](docs/merchant.md#同款多店与历史记录)
 
@@ -18,10 +18,12 @@
 
 ## 用自己的商品复测
 
-解压源码，用 Python 3.11 或更高版本运行。Windows 可双击 [Start-CommerceGEO.cmd](skills/commercegeo/Start-CommerceGEO.cmd)。也可在项目根目录运行下面的命令。
+解压[商家检查台](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)，打开 `commercegeo` 文件夹。需要 Python 3.11 或更高版本，无需额外安装依赖。Windows 用户可以双击 `Start-CommerceGEO.cmd`。也可以在包含 `SKILL.md` 的目录中运行下面的命令。
+
+如果下载的是[项目源码](https://github.com/nickfast2025/CommerceGEO/archive/refs/heads/main.zip)，请先进入 `skills/commercegeo` 目录。
 
 ```sh
-python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
+python -B -X utf8 scripts/workbench.py --open
 ```
 
 1. **粘贴或导入 Excel**。提供买家条件、每款 SKU 的事实、AI 回答和点开链接时看到的默认规格与价格。检查台仅在本机处理资料。
@@ -29,7 +31,15 @@ python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
 3. **导出整改清单 Excel**。按优先级分配问题，登记负责人和复测结果。
 4. **前后对比**。保存修改前的检查，补充新资料并录入复测回答。排名来自提供的清单，单次变化无法证明修改带来了更多推荐或订单。
 
-[中文在线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh) · [四模型试点](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [发布说明](docs/release.md#中文发布说明) · [复测与公开数据](docs/evidence.zh-CN.md) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
+[中文在线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh) · [四模型试点](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [v0.3.0 发布说明](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.3.0) · [复测与公开数据](docs/evidence.zh-CN.md) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
+
+## 你会怎么判断这三个案例？
+
+任选一题，在 GitHub 留一句你的看法就行。
+
+- [AI 报 A 店的价格，点开却去 B 店，这次推荐算谁的？](https://github.com/nickfast2025/CommerceGEO/issues/7)
+- [只写 1.2 L，你会把这款电饭煲推荐给两个人吗？](https://github.com/nickfast2025/CommerceGEO/issues/8)
+- [只有 12 次模型调用，怎么判断商品文案改得有没有用？](https://github.com/nickfast2025/CommerceGEO/issues/9)
 
 ## 这两张商品卡，你会都展示吗？
 
@@ -53,15 +63,15 @@ python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
 
 ## 使用已发布的 Agent Skill
 
-**v0.2.0** 适合直接在对话里检查清单。上面的商家检查台功能请使用最新源码。
+**[v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.3.0)** 包含 Agent Skill 和本地商家检查台，两者共用同一套 SKU 和店铺核验规则。
 
-提供买家要求和商品目录，也可以附上实际推荐清单。检查哪些商品不合格、哪些说法缺少证据，以及是否应该先向买家追问。检查器只需 Python 3.11 或更高版本，无需 API 密钥。
+提供买家要求和商品目录，也可以附上实际推荐清单。检查哪些商品不合格、哪些说法缺少证据，以及是否应该先向买家追问。检查器只需 Python 3.11 或更高版本，无需 API 密钥。解压后，在包含 `SKILL.md` 的目录下运行以下命令。
 
 ```sh
-python -B -X utf8 skills/commercegeo/scripts/audit.py skills/commercegeo/assets/laptop.json --lang zh
+python -B -X utf8 scripts/audit.py assets/laptop.json --lang zh
 ```
 
-也可以从 [Agensi 免费获取技能](https://www.agensi.io/skills/commercegeo-ai-shopping-recommendation-checker)，或[下载独立 ZIP 包](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip)并[在本机安装](docs/skill.zh-CN.md)，再把下面这句话发给你的 Agent。
+使用多店核验时，请[安装 GitHub 的 v0.3.0 版](docs/skill.zh-CN.md)。[Agensi 免费版](https://www.agensi.io/skills/commercegeo-ai-shopping-recommendation-checker)单独更新。安装后可以把下面这句话发给你的 Agent。
 
 > 用 CommerceGEO 运行自带的笔记本案例。逐份清单核对，哪些商品卡应该撤下？保留原顺序，列出判断所依据的数字。
 
@@ -89,7 +99,7 @@ python -B -X utf8 skills/commercegeo/scripts/audit.py skills/commercegeo/assets/
 
 [查看这次回答](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L07/conflict/forward) · [用 SQL 复算](examples/compare.sql) · [换一个内存门槛再试](docs/skill.zh-CN.md#只改一项要求)
 
-[参与两条追问的标注](https://github.com/nickfast2025/CommerceGEO/issues/2)。任选一条，判断缺的是顾客需求还是商品信息。无需安装，中文回复即可。
+[独立复核一条导购追问](https://github.com/nickfast2025/CommerceGEO/issues/6)。任选一条，判断缺的是顾客需求还是商品信息。无需安装，中文回复即可。
 
 下载仓库后双击 `examples/index.html`，即可离线查看三模型对比和三个选购案例。五个页面首次打开均为英文，点击页面顶部的 **中文** 即可切换。给网页地址加上 `?lang=zh` 或 `?lang=en` 可指定语言，站内页面链接会沿用当前选择。浏览器允许本地存储时也会记住你点选的语言。
 
