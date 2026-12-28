@@ -2,11 +2,15 @@
 
 **Audit AI shopping recommendations and retest fixes.** [简体中文](README.zh-CN.md) · [Merchant guide](docs/merchant.md#english) · [Agent Skill](docs/skill.md) · [Three-model results](docs/full.md) · [Interactive report](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en)
 
-**The assistant recommends a ¥208 rice cooker. The link selects a different one for ¥269.** Both fit the buyer’s ¥300 budget and serve two. Checking only price and stock would miss the wrong variant.
+[![Same RC-12 rice cooker. The AI quotes ¥208 and the link opens store B at ¥229. Join the discussion in issue 7.](site/price-en.png)](https://github.com/nickfast2025/CommerceGEO/issues/7)
 
-**[Try fixing both cards in your browser →](https://nickfast2025.github.io/CommerceGEO/?lang=en#merchant)**　[Download the workbench · v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
+**Would you count this as a win for store A?** The AI quotes your price but sends the shopper to store B. Both stores have the same rice cooker in stock. [Tell us why in one sentence on #7](https://github.com/nickfast2025/CommerceGEO/issues/7).
 
-**[Same SKU, three stores →](https://nickfast2025.github.io/CommerceGEO/?lang=en#offers)** The AI quotes ¥208. One store can deliver at that price, one charges ¥229 and one is sold out. Switch stores to see which links pass. [Sample JSON](skills/commercegeo/assets/offers.json) · [Save a local retest](docs/merchant.md#seller-offers-and-history)
+[Try three fictional stores](https://nickfast2025.github.io/CommerceGEO/?lang=en#offers) · [Share the image](https://nickfast2025.github.io/CommerceGEO/7/) · [Português](https://nickfast2025.github.io/CommerceGEO/7/pt.html) · [Sample JSON](skills/commercegeo/assets/offers.json) · [Download the workbench v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
+
+### What if the link also selects a different model?
+
+[Try fixing two more cards in your browser](https://nickfast2025.github.io/CommerceGEO/?lang=en#merchant). The shopper has ¥300 for a rice cooker for two. One link opens the wrong variant and the other product lacks a serving range.
 
 | Rice cooker demo | Before | Simulated retest |
 | --- | --- | --- |

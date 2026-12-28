@@ -2,11 +2,15 @@
 
 **AI 导购推荐诊断与优化**　[English](README.md) · [商家试用指南](docs/merchant.md) · [安装 Agent Skill](docs/skill.zh-CN.md) · [三模型实测](docs/full.md#中文说明) · [交互报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh)
 
-**AI 推荐 208 元的电饭煲，顾客点开却是 269 元的另一款。** 两款都在预算内，也都适合两个人。只看价格和库存，就会漏掉默认规格选错的问题。
+[![同一款 RC-12 电饭煲，AI 报价 208 元，点开 B 店页面为 229 元。点击参与第 7 号讨论。](site/price-zh.png)](https://github.com/nickfast2025/CommerceGEO/issues/7)
 
-**[在线试一遍，修正这两张推荐卡 →](https://nickfast2025.github.io/CommerceGEO/?lang=zh#merchant)**　[下载商家检查台 · v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
+**如果你是 A 店商家，这次推荐算你的吗？** 两家店卖同一款电饭煲，AI 报了你家的价格，却把买家带到 B 店。这是虚构案例，欢迎[在 #7 留一句看法](https://github.com/nickfast2025/CommerceGEO/issues/7)。
 
-**[同一款，换三家店试试 →](https://nickfast2025.github.io/CommerceGEO/?lang=zh#offers)** AI 报 208 元。A 店有货，B 店卖 229 元，C 店同价却缺货。切换店铺，看看哪张推荐卡可以放行。[示例数据](skills/commercegeo/assets/offers.json) · [保存复测记录](docs/merchant.md#同款多店与历史记录)
+[切换三家店试试](https://nickfast2025.github.io/CommerceGEO/?lang=zh#offers) · [分享这张图](https://nickfast2025.github.io/CommerceGEO/7/zh.html) · [查看样例数据](skills/commercegeo/assets/offers.json) · [下载商家检查台 v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
+
+### 如果链接还选错了型号呢？
+
+[试着修正另外两张推荐卡](https://nickfast2025.github.io/CommerceGEO/?lang=zh#merchant)。顾客想花 300 元以内买一台两人用的电饭煲。第一张卡点开后默认选中了另一款，第二张缺少适用人数。
 
 | 电饭煲演示 | 修改前 | 模拟修正后 |
 | --- | --- | --- |

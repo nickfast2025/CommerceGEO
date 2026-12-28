@@ -2,6 +2,8 @@
 
 import argparse
 from copy import deepcopy
+from html import escape
+from string import Template
 import json
 import sys
 from pathlib import Path
@@ -174,6 +176,29 @@ def assemble():
     return pages, results_svg(data["summary"])
 
 
+def issue_seven():
+    """The public share links have localized previews. The offline report ZIP stays self-contained."""
+    site = ROOT / "site"
+    template = Template((site / "issue7.html").read_text(encoding="utf-8"))
+    translations = json.loads((site / "issue7.json").read_text(encoding="utf-8"))
+    base = "https://nickfast2025.github.io/CommerceGEO/7/"
+    issue = "https://github.com/nickfast2025/CommerceGEO/issues/7"
+    files = {}
+    for lang, name in (("en", "index.html"), ("zh", "zh.html"), ("pt", "pt.html")):
+        image = f"price-{lang}.png"
+        path = site / image
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"Missing share card: {image}")
+        files[image] = path.read_bytes()
+        labels = {k: escape(v, quote=True) for k, v in translations[lang].items()}
+        current = {key: ' aria-current="page"' if key == lang else '' for key in translations}
+        page = template.substitute(**labels, **current, base=base, issue=issue, image=image,
+                                   demo="zh" if lang == "zh" else "en",
+                                   url=base if lang == "en" else base + name)
+        files[name] = page.encode("utf-8")
+    return files
+
+
 def build(out, refresh=False):
     pages, figure = assemble()
     outputs = {EXAMPLES / name: content for name, content in pages.items()}
@@ -184,10 +209,18 @@ def build(out, refresh=False):
         if not path.is_file() or path.read_text(encoding="utf-8") != content:
             raise ValueError(f"Outdated example: {path.name}. Rebuild the reports and refresh the demo.")
     # Keep local captures and other files outside the Pages artifact.
+    cards = issue_seven()
+    share = out / "7"
     if out.is_symlink() or (out.exists() and any(
-        p.name not in pages or p.is_symlink() or not p.is_file() for p in out.iterdir()
+        p.is_symlink() or not (p == share and p.is_dir() or p.name in pages and p.is_file())
+        for p in out.iterdir()
+    )) or (share.exists() and any(
+        p.name not in cards or p.is_symlink() or not p.is_file() for p in share.iterdir()
     )):
         raise ValueError("Use a clean site directory. Unexpected files would be published.")
+    share.mkdir(parents=True, exist_ok=True)
+    for name, content in cards.items():
+        (share / name).write_bytes(content)
     for name, content in pages.items():
         save(out / name, content)
 

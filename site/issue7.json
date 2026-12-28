@@ -1,0 +1,41 @@
+{
+  "en": {
+    "language": "en",
+    "title": "Same cooker. Why is it ¥21 more after the click?",
+    "description": "You run store A. The AI quotes your ¥208 price but sends shoppers to store B at ¥229. Both stores have the RC-12 in stock. Would you count this as a win for your store? Tell us why in one sentence.",
+    "alt": "RC-12 rice cooker. AI quote ¥208, store B page ¥229. Join the discussion on GitHub.",
+    "question": "Who gets credit for this recommendation?",
+    "reply": "Reply on GitHub #7",
+    "test": "Try all three stores",
+    "copy": "Copy share link",
+    "save": "Download image",
+    "note": "Fictional example · Prices in CNY",
+    "copied": "Link copied"
+  },
+  "zh": {
+    "language": "zh-CN",
+    "title": "同一款电饭煲，为什么点开贵了 21 元？",
+    "description": "你是 A 店商家，AI 报了你家的 208 元，链接却指向卖 229 元的 B 店。两家都有同款现货。你会把这次推荐算在自己店里吗？用一句话说说理由。",
+    "alt": "RC-12 电饭煲，AI 推荐价 208 元，点开 B 店页面为 229 元。点击图片参与 GitHub 讨论。",
+    "question": "这次推荐，算谁的？",
+    "reply": "去 GitHub #7 留一句",
+    "test": "切换三家店试试",
+    "copy": "复制分享链接",
+    "save": "下载对比图",
+    "note": "虚构案例 · 价格单位为人民币",
+    "copied": "分享链接已复制"
+  },
+  "pt": {
+    "language": "pt-BR",
+    "title": "A mesma panela custa ¥21 a mais depois do clique. Por quê?",
+    "description": "Você administra a loja A. A IA mostra o seu preço de ¥208, mas leva o cliente à loja B, que cobra ¥229. Ambas têm a RC-12 em estoque. Você contaria essa indicação como um ganho para a sua loja? Explique em uma frase.",
+    "alt": "Panela elétrica de arroz RC-12. A IA indica ¥208, mas a página da loja B mostra ¥229. Participe no GitHub.",
+    "question": "Quem ganha o crédito pela indicação?",
+    "reply": "Responder no GitHub #7",
+    "test": "Testar três lojas em inglês",
+    "copy": "Copiar link",
+    "save": "Baixar imagem",
+    "note": "Exemplo fictício · Valores em yuans",
+    "copied": "Link copiado"
+  }
+}

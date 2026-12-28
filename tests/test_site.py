@@ -17,21 +17,23 @@ class SiteTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.out = Path(temp.name) / "staging"
 
-    def test_site_includes_only_five_reproducible_pages(self):
+    def test_five_offline_pages_are_reproducible_alongside_the_share_directory(self):
         build(self.out)
         build(self.out)
         self.assertEqual({p.name for p in self.out.iterdir()},
-                         {"index.html", "report.html", "comparison.html", "pilot.html", "full.html"})
-        for p in self.out.iterdir():
+                         {"index.html", "report.html", "comparison.html", "pilot.html", "full.html", "7"})
+        for p in self.out.glob("*.html"):
             self.assertEqual(p.read_bytes(), (EXAMPLES / p.name).read_bytes())
             page = p.read_text(encoding="utf-8")
             # Offline pages need no remote resources. Only explicit navigation
-            # from the landing page to this repository is allowed.
+            # from the landing page to this project and its share page is allowed.
             repo = "https://github.com/nickfast2025/CommerceGEO"
             allowed = []
             if p.name == "index.html":
                 allowed = [repo + "/blob/main/docs/skill.md",
-                           *(repo + f"/issues/{i}" for i in (8, 7, 9, 6)), repo]
+                           repo + "/issues/8", repo + "/issues/7",
+                           "https://nickfast2025.github.io/CommerceGEO/7/",
+                           repo + "/issues/9", repo + "/issues/6", repo]
             self.assertEqual(re.findall(r'<a href="(https?://[^"]+)"', page), allowed)
             self.assertNotRegex(re.sub(r'<a href="https?://[^"]+"', '<a', page),
                                 r'(?:src|href)=["\x27](?:https?:)?//')
@@ -122,6 +124,38 @@ class SiteTests(unittest.TestCase):
             "unknown": dict(quoted=208, price=208, stock=None, status="unverified", verdict="review"),
         })
 
+    def test_share_cards_are_localized_and_point_to_the_same_issue(self):
+        build(self.out)
+        folder = self.out / "7"
+        url = "https://nickfast2025.github.io/CommerceGEO/7/"
+        issue = "https://github.com/nickfast2025/CommerceGEO/issues/7"
+        self.assertEqual({p.name for p in folder.iterdir()}, {
+            "index.html", "zh.html", "pt.html", "price-en.png", "price-zh.png", "price-pt.png",
+        })
+        for lang, locale, name in (("en", "en", "index.html"), ("zh", "zh-CN", "zh.html"),
+                                   ("pt", "pt-BR", "pt.html")):
+            text = (folder / name).read_text(encoding="utf-8")
+            canonical = url if lang == "en" else url + name
+            image = f"price-{lang}.png"
+            self.assertIn(f'<html lang="{locale}">', text)
+            self.assertIn(f'property="og:url" content="{canonical}"', text)
+            self.assertIn(f'property="og:image" content="{url}{image}"', text)
+            self.assertIn(f'value="{canonical}"', text)
+            self.assertEqual(text.count(f'href="{issue}"'), 2)
+            self.assertEqual(text.count('aria-current="page"'), 1)
+            self.assertIn("208", text)
+            self.assertIn("229", text)
+            self.assertNotIn("<script src=", text)
+            png = (folder / image).read_bytes()
+            self.assertEqual(png, (ROOT / "site" / image).read_bytes())
+            self.assertEqual(png[:8], bytes.fromhex("89504e470d0a1a0a"))
+            self.assertEqual([int.from_bytes(png[n:n+4], "big") for n in (16, 20)], [1200, 630])
+        extra = folder / "private.txt"
+        extra.write_text("unpublished", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            build(self.out)
+        self.assertEqual(extra.read_text(encoding="utf-8"), "unpublished")
+
     def test_build_rejects_extra_files_without_removing_them(self):
         self.out.mkdir()
         local = self.out / "private.json"
@@ -142,6 +176,9 @@ class SiteTests(unittest.TestCase):
                         url = urlsplit(link)
                         self.assertTrue(url.path.startswith("/CommerceGEO/"), link)
                         page = url.path.removeprefix("/CommerceGEO/") or "index.html"
+                        if page in ("7/", "7/zh.html", "7/pt.html"):
+                            self.assertFalse(url.query or url.fragment)
+                            continue
                         self.assertIn(page, {"index.html", "full.html", "comparison.html",
                                              "pilot.html", "report.html"})
                         self.assertIn(url.query, {"lang=en", "lang=zh"})

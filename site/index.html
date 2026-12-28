@@ -300,7 +300,10 @@ html:lang(en) .chart h3{min-height:3.2em}
         <p class="result" id="offerStatus"></p>
       </div>
     </div>
-    <p class="small"><a href="https://github.com/nickfast2025/CommerceGEO/issues/7" data-en="Store A’s price, store B’s link. Who gets credit? Discuss on GitHub ↗">A 店的价格，B 店的链接。推荐算谁的？去 GitHub 讨论 ↗</a></p>
+    <div class="actions small">
+      <a href="https://github.com/nickfast2025/CommerceGEO/issues/7" data-en="Who gets credit? Reply on GitHub #7 ↗">这次推荐算谁的？去 GitHub #7 留一句 ↗</a>
+      <a href="https://nickfast2025.github.io/CommerceGEO/7/" id="shareOffer" data-en="Share the price comparison ↗">分享这张比价图 ↗</a>
+    </div>
   </div></section>
   <section class="wrap hero case-study" id="case-study">
     <div>
@@ -580,6 +583,8 @@ function drawOffers(){
 }
 for(const button of stores) button.onclick=()=>{seller=button.dataset.seller;drawOffers()};
 function drawPage(){
+  const share=el("shareOffer");
+  share.href=new URL(bi("zh.html","./"),share.href).href;
   const guide=el("skillGuide");
   guide.href=new URL(bi("skill.zh-CN.md","skill.md"),guide.href).href;
   document.title=bi("CommerceGEO · 中文 AI 导购评测","CommerceGEO · AI shopping benchmark");

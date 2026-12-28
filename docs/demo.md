@@ -26,6 +26,10 @@ The builder reads seven saved CommerceGEO files. Two are full cloud captures, tw
 
 在仓库根目录用 Python 3.11 或以上版本执行上述命令，然后打开 `_site/index.html`。脚本核对五个页面和结果图，输出到空目录或已有的站点构建目录。七份记录包含两家云端各一份全量记录和一份 L01 快照、两轮 Qwen2.5 3B 全量记录及一轮 Qwen3 4B 的 L01 记录。云端全量记录复用各自 L01 已有的 18 个题位。三模型主实验采用第一轮 Qwen2.5 3B。E-GEO 排名图另读公开归档的复算汇总。
 
+The public build also places three localized share pages and three PNGs under `_site/7/`. The [English](https://nickfast2025.github.io/CommerceGEO/7/), [Chinese](https://nickfast2025.github.io/CommerceGEO/7/zh.html) and [Brazilian Portuguese](https://nickfast2025.github.io/CommerceGEO/7/pt.html) cards all point to [issue #7](https://github.com/nickfast2025/CommerceGEO/issues/7). The example compares an AI quote with a displayed page price. No purchase was observed.
+
+线上版另含三语分享页及配图，二维码和留言按钮都指向同一条讨论。离线演示压缩包保留原有五页。
+
 ## Refresh the bundled pages · 刷新随附页面
 
 After a template or scoring change, rebuild the four reports, refresh the walkthrough and chart, then run the tests. Check any figures quoted in the project documentation after a scoring change. [Walkthrough template](../site/index.html) · [Report template](../commercegeo/report.html) · [Builder](../scripts/build_site.py)
