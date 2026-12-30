@@ -22,7 +22,7 @@ class SiteTests(unittest.TestCase):
         build(self.out)
         build(self.out)
         self.assertEqual({p.name for p in self.out.iterdir()},
-                         {"index.html", "report.html", "comparison.html", "pilot.html", "full.html", "7", "share"})
+                         {"index.html", "report.html", "comparison.html", "pilot.html", "full.html", "7", "share", "evidence"})
         for p in self.out.glob("*.html"):
             self.assertEqual(p.read_bytes(), (EXAMPLES / p.name).read_bytes())
             page = p.read_text(encoding="utf-8")
@@ -186,7 +186,7 @@ class SiteTests(unittest.TestCase):
     def test_readme_figures_and_repository_links(self):
         for name in ("architecture.svg", "results.svg"):
             self.assertTrue(ElementTree.parse(ROOT / "docs" / name).getroot().tag.endswith("svg"))
-        for directory in (ROOT, ROOT / "docs"):
+        for directory in (ROOT, ROOT / "docs", EXAMPLES / "offer-evidence"):
             for path in directory.glob("*.md"):
                 links = re.findall(r'\]\(([^)]+)\)', path.read_text(encoding="utf-8"))
                 for link in links:
@@ -194,6 +194,10 @@ class SiteTests(unittest.TestCase):
                         url = urlsplit(link)
                         self.assertTrue(url.path.startswith("/CommerceGEO/"), link)
                         page = url.path.removeprefix("/CommerceGEO/") or "index.html"
+                        if page in ("evidence/stock.html", "evidence/seller.html"):
+                            self.assertFalse(url.query)
+                            self.assertIn(url.fragment, {"ja", "en", "zh", "pt"})
+                            continue
                         if page.startswith("share/"):
                             self.assertIn(page[6:], {share_kit.KIT} | {
                                 share_kit.filename(k, vote) for k in share_kit.LANGUAGES for vote in (False, True)

@@ -1,0 +1,11 @@
+{
+  "revision": "4e32201fa8c762369d45a967f4c55f7f21c2f67a",
+  "sha256": {
+    "src/Eccube/Service/ProductStructuredDataService.php": "ab7520aa1dd15292d2f95c5d72bf1eba7e1963d23cd5aba6ddc2dfa39bc1426c",
+    "src/Eccube/Entity/Product.php": "016cdf475681dcb2e1bb36b0d46010f405b876d4cb519720b1d04b0aa6da3893",
+    "src/Eccube/Entity/ProductClass.php": "fb25f79b549f59714d11c4a13f2fd27dbbac1bcc093b1928dec3d48bca687962",
+    "src/Eccube/Entity/AbstractEntity.php": "6d05cf23ff348e47eb26079936635cfce80a33a1bc9f666d6a2ce58a3b1f237a",
+    "src/Eccube/Entity/ProductStock.php": "ec787aa4d37fec070a77db99af95d4ae06fa0d8f5c4c557460ebdf773120e578",
+    "src/Eccube/Service/StructuredDataDescriptionTrait.php": "eb12a9e408d2eb4e219a8a725e2632424e191c90cfa8a25ed535934450f63e5e"
+  }
+}

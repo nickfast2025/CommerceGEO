@@ -15,7 +15,7 @@ from commercegeo import __version__
 from commercegeo.report import render, render_page
 from commercegeo.runner import read_run, save
 from commercegeo.scoring import evaluate
-from scripts import basket_replay, share_kit
+from scripts import basket_replay, seller_replay, share_kit
 from skills.commercegeo.scripts import audit, intake, workbook
 
 
@@ -203,6 +203,22 @@ def issue_seven():
     return files
 
 
+def evidence_pages():
+    """Publish only the two replay pages. Keep upstream PHP sources out of the build."""
+    stock = json.loads((EXAMPLES / "offer-evidence" / "stock.json").read_text(encoding="utf-8"))
+    pages = {}
+    for name, data in (("seller.html", seller_replay.replay()), ("stock.html", stock)):
+        path = ROOT / "site" / name
+        if path.is_symlink():
+            raise ValueError(f"Unexpected link: {path}")
+        template = path.read_text(encoding="utf-8")
+        if template.count("__LAB_DATA__") != 1:
+            raise ValueError(f"Expected one data placeholder in {name}")
+        encoded = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
+        pages[name] = template.replace("__LAB_DATA__", encoded).encode("utf-8")
+    return pages
+
+
 def build(out, refresh=False):
     pages, figure = assemble()
     outputs = {EXAMPLES / name: content for name, content in pages.items()}
@@ -213,7 +229,7 @@ def build(out, refresh=False):
         if not path.is_file() or path.read_text(encoding="utf-8") != content:
             raise ValueError(f"Outdated example: {path.name}. Rebuild the reports and refresh the demo.")
     # Keep local captures and other files outside the Pages artifact.
-    bundles = {"7": issue_seven(), "share": share_kit.build_kit()}
+    bundles = {"7": issue_seven(), "share": share_kit.build_kit(), "evidence": evidence_pages()}
     error = "Use a clean site directory. Unexpected files would be published."
     if out.is_symlink():
         raise ValueError(error)

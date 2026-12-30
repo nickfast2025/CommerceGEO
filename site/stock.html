@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最安の規格は買える？ · CommerceGEO</title>
+<meta name="description" content="EC-CUBE 4.4 の商品データを使った在庫テスト。Compare two variants with the same aggregate price range and different availability.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#103738;background:#f5f7ef;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(92%,820px);margin:auto;padding:16px 0 42px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd8cb;padding-bottom:14px}
+header strong{font:700 21px "Segoe UI",sans-serif;letter-spacing:-.6px}
+header span,a{color:#056f61}
+a{text-underline-offset:3px}
+h1{margin:20px 0 6px;font-size:clamp(26px,4.4vw,40px);line-height:1.2}
+p{margin:6px 0 16px}
+select,button{min-height:42px;color:inherit;font:inherit;background:white;border:1px solid #abcbbd;border-radius:9px;padding:6px 12px;cursor:pointer}
+select{font-size:14px}
+button[aria-pressed=true]{background:#153f3c;color:white;border-color:#153f3c}
+button:hover{border-color:#087866}
+:focus-visible{outline:3px solid #ce640d;outline-offset:3px}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:18px}
+#choices button{font-size:15px}
+.panel{background:white;border-radius:16px;border:1px solid #d5e1d8;overflow:hidden}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:12px 22px}th{font-size:14px;color:#46645f;background:#e9f0e6}
+td{border-top:1px solid #e1e8de;font-weight:600}
+td:last-child,th:last-child{text-align:right}
+td span{display:inline-block;background:#ddf7e6;color:#15604d;padding:2px 8px;border-radius:6px;font-size:14px}
+td span.off{background:#ffecde;color:#8e3d20}
+.money{display:grid;grid-template-columns:1fr 1fr;background:#103738;color:#ecf9ef;gap:6px;padding:18px 22px}
+.money>div{display:flex;flex-direction:column;justify-content:space-between}
+.money>div+div{border-left:1px solid #5a7c75;padding-left:22px}
+.money b{display:block;font-size:clamp(22px,4vw,34px);line-height:1.25;margin-top:6px;overflow-wrap:anywhere}
+#actual{color:#9aefc6}#actual.gap{color:#ffc18e}
+#why{margin:0;padding:16px 22px}
+summary{cursor:pointer;font-weight:600;margin:16px 0 8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;background:#e4ede3;padding:14px;font-size:14px}
+footer{font-size:14px;color:#47635f}
+@media(max-width:620px){
+  #choices{grid-template-columns:repeat(2,1fr)}#choices button{padding:5px 6px;font-size:14px}
+  td,th{padding:10px 8px}td,body{font-size:15px}td span,th{font-size:13px}
+  .money,#why{padding:13px}.money>div+div{padding-left:12px}.money span{font-size:14px}
+  .money b{font-size:20px}header strong{font-size:19px}
+}
+</style>
+<main>
+<header><strong>Commerce<span>GEO</span></strong>
+<select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="pt">Português (BR)</option></select></header>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<div role="group" id="choices"></div>
+<div class="panel">
+<table><thead><tr><th id="sku"></th><th id="amount"></th><th id="availability"></th></tr></thead>
+<tbody id="variants"></tbody></table>
+<div aria-live="polite">
+<div class="money"><div><span id="listedLabel"></span><b id="listed"></b></div>
+<div><span id="actualLabel"></span><b id="actual"></b></div></div>
+<p id="why"></p>
+</div>
+</div>
+<details><summary id="detail"></summary><pre id="jsonld"></pre></details>
+<footer><p id="note"></p><a id="methods" href="https://github.com/nickfast2025/CommerceGEO/tree/main/examples/offer-evidence"></a> · <a id="other" href="seller.html"></a></footer>
+</main>
+<script>
+const labels={
+  "ja": {
+    "title": "最安の規格は買える？",
+    "intro": "炊飯器は2種類。税込1,100円と2,200円です。在庫を入れ替えて、商品ページの構造化データと実際に買える価格を比べてください。",
+    "scenarios": [
+      "高い方だけ在庫あり",
+      "安い方だけ在庫あり",
+      "両方とも在庫あり",
+      "どちらも売り切れ",
+      "同じ価格で販売",
+      "安い方は非表示"
+    ],
+    "variant": "規格ごとの状態",
+    "sku": "商品コード",
+    "amount": "税込価格",
+    "availability": "在庫",
+    "in": "在庫あり",
+    "out": "売り切れ",
+    "hidden": "非表示",
+    "low": "掲載最低価格",
+    "single": "掲載価格",
+    "actual": "購入できる最低価格",
+    "none": "購入不可",
+    "why": [
+      "1,100円の RC-B は売り切れです。最初の3ケースで商品全体の JSON-LD は同一ですが、買える最低価格は異なります。",
+      "RC-B を1,100円で購入できます。高い方だけに在庫がある場合と JSON-LD は同じです。",
+      "両方買えます。どの規格に在庫があるかは、商品全体の InStock だけでは分かりません。",
+      "価格帯は表示されますが、どちらの規格も購入できません。",
+      "同じ価格のため Offer が出力されます。表示された商品コード RC-A は売り切れで、在庫があるのは RC-B です。",
+      "非表示の RC-B は集計から外れ、RC-A の価格だけが残ります。"
+    ],
+    "detail": "JSON-LD を確認する",
+    "note": "EC-CUBE 4.4 の商品データ生成処理を架空の規格で実行しました。在庫のある最低価格は規格別データから独立に計算しています。実店舗や決済のテストは行っていません。",
+    "methods": "検証手順と全6件のデータ",
+    "other": "同じ価格で販売店が変わったら？",
+    "pick": "在庫のパターン"
+  },
+  "zh": {
+    "title": "最低价那款，真的有货吗？",
+    "intro": "同一款电饭煲有两个规格，含税价分别是 1,100 和 2,200 日元。切换库存，比较页面给搜索引擎的价格和实际有货的最低价。",
+    "scenarios": [
+      "只有贵款有货",
+      "只有便宜款有货",
+      "两款都有货",
+      "两款都缺货",
+      "两款同价",
+      "隐藏便宜款"
+    ],
+    "variant": "逐个规格核对",
+    "sku": "商品编码",
+    "amount": "含税价",
+    "availability": "库存",
+    "in": "有货",
+    "out": "缺货",
+    "hidden": "隐藏",
+    "low": "页面最低价",
+    "single": "页面报价",
+    "actual": "最低有货价",
+    "none": "均不可买",
+    "why": [
+      "便宜的 RC-B 缺货了。前三种场景的商品结构化数据完全一样，但这一组要花 2,200 日元才能买到。",
+      "现在 1,100 日元就能买到 RC-B。页面的整段 JSON-LD 和只有贵款有货时一样。",
+      "两款都有货。商品整体标为 InStock，无法据此判断哪款有货。",
+      "页面仍然有价格区间，但已经没有可买的规格。",
+      "两款同价时页面输出单一报价 Offer。显示的编码是 RC-A，实际有货的却是 RC-B。",
+      "隐藏的 RC-B 不参与汇总，页面只剩 RC-A 的价格。"
+    ],
+    "detail": "查看页面的 JSON-LD 原文",
+    "note": "使用虚构规格，运行 EC-CUBE 4.4 商品结构化数据生成代码。最低有货价由实验按可见规格另行计算。未连接真实店铺或执行结账。",
+    "methods": "复现步骤和 6 组数据",
+    "other": "同价却换了店，能接受吗？",
+    "pick": "选择库存情形"
+  },
+  "en": {
+    "title": "Can you buy the cheapest variant?",
+    "intro": "One rice cooker, two variants. Switch the stock between them and compare the product markup with the price of the cheapest available option. Prices include tax.",
+    "scenarios": [
+      "Only the expensive one",
+      "Only the cheaper one",
+      "Both in stock",
+      "Both sold out",
+      "Equal prices",
+      "Hidden cheaper variant"
+    ],
+    "variant": "Variant records",
+    "sku": "SKU",
+    "amount": "Price incl. tax",
+    "availability": "Stock",
+    "in": "In stock",
+    "out": "Sold out",
+    "hidden": "Hidden",
+    "low": "Listed minimum",
+    "single": "Listed price",
+    "actual": "Lowest price in stock",
+    "none": "Unavailable",
+    "why": [
+      "RC-B is sold out. The first three scenarios produce identical JSON-LD, but here the cheapest available option costs JPY 2,200.",
+      "RC-B is available at JPY 1,100. The JSON-LD is identical to the first case.",
+      "Both options are available. The product-level InStock label alone cannot tell you which variants have stock.",
+      "The price range remains visible even when both variants sell out.",
+      "Equal prices produce a single Offer. The product code is RC-A, but only RC-B has stock.",
+      "The hidden RC-B drops out of the aggregate. Only the price of RC-A remains."
+    ],
+    "detail": "Inspect the JSON-LD",
+    "note": "A local run of the EC-CUBE 4.4 structured data service with fictional variants. The experiment independently computes the lowest price among visible, in-stock variants. No live store or checkout was involved.",
+    "methods": "Method and all six cases",
+    "other": "Same price, different store?",
+    "pick": "Stock scenario"
+  },
+  "pt": {
+    "title": "Dá para comprar a opção mais barata?",
+    "intro": "Uma panela de arroz, duas variantes. Troque o estoque entre elas e compare o preço divulgado na página com o menor preço disponível. Os valores incluem impostos.",
+    "scenarios": [
+      "Só a mais cara",
+      "Só a mais barata",
+      "Ambas disponíveis",
+      "Ambas esgotadas",
+      "Preços iguais",
+      "Mais barata oculta"
+    ],
+    "variant": "Dados por variante",
+    "sku": "SKU",
+    "amount": "Preço com impostos",
+    "availability": "Estoque",
+    "in": "Em estoque",
+    "out": "Esgotado",
+    "hidden": "Oculto",
+    "low": "Menor preço anunciado",
+    "single": "Preço anunciado",
+    "actual": "Menor preço em estoque",
+    "none": "Indisponível",
+    "why": [
+      "A RC-B está esgotada. Os três primeiros cenários geram o mesmo JSON-LD, mas aqui a única opção disponível custa 2.200 ienes.",
+      "Agora é possível comprar a RC-B por 1.100 ienes. O JSON-LD continua igual ao do primeiro caso.",
+      "As duas estão disponíveis. O indicador InStock do produto não informa quais variantes estão em estoque.",
+      "A faixa de preços continua visível mesmo sem estoque de nenhuma das duas variantes.",
+      "Com preços iguais, a página gera uma única Offer. O código é RC-A, mas só a RC-B tem estoque.",
+      "A variante RC-B está oculta. Só o preço da RC-A entra no cálculo."
+    ],
+    "detail": "Ver o JSON-LD",
+    "note": "Simulação local do serviço de dados estruturados do EC-CUBE 4.4 com variantes fictícias. O menor preço disponível foi calculado à parte com base nas variantes visíveis em estoque. Nenhuma loja real foi acessada.",
+    "methods": "Método e seis cenários",
+    "other": "Mesmo preço, outra loja?",
+    "pick": "Cenário de estoque"
+  }
+}
+const records=__LAB_DATA__
+const ids=['high_only','low_only','both','neither','equal_price','hidden_low']
+const el=id=>document.getElementById(id)
+const lang=el('lang')
+let current=0
+function show(i){
+  current=i
+  const t=labels[lang.value], row=records[ids[i]], offer=row.jsonld.offers
+  const yen=n=>'JPY '+Number(n).toLocaleString(lang.value)
+  const listed=Number(offer.lowPrice??offer.price)
+  const actual=row.minimumInStockJPY
+  Array.from(el('choices').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  el('variants').replaceChildren()
+  for(const item of row.variants){
+    const tr=el('variants').insertRow()
+    tr.insertCell().textContent=item.sku
+    tr.insertCell().textContent=yen(item.priceJPY)
+    const mark=document.createElement('span')
+    mark.textContent=!item.visible?t.hidden:item.stock?t.in:t.out
+    mark.classList.toggle('off',!item.stock||!item.visible)
+    tr.insertCell().append(mark)
+  }
+  el('listedLabel').textContent=offer.lowPrice?t.low:t.single
+  el('listed').textContent=yen(listed)
+  el('actualLabel').textContent=t.actual
+  el('actual').textContent=actual===null?t.none:yen(actual)
+  el('actual').classList.toggle('gap',actual!==listed)
+  el('why').textContent=t.why[i]
+  el('jsonld').textContent=JSON.stringify(row.jsonld,null,2)
+}
+function render(){
+  const hash=location.hash.slice(1)
+  lang.value=Object.hasOwn(labels,hash)?hash:'ja'
+  const t=labels[lang.value]
+  document.documentElement.lang=lang.value==='pt'?'pt-BR':lang.value
+  document.title=t.title+' · CommerceGEO'
+  for(const name of ['title','intro','sku','amount','availability','detail','note','methods','other'])el(name).textContent=t[name]
+  el('other').href='seller.html#'+lang.value
+  el('choices').setAttribute('aria-label',t.pick)
+  el('choices').replaceChildren(...t.scenarios.map((text,i)=>{
+    const b=document.createElement('button')
+    b.textContent=text
+    b.onclick=()=>show(i)
+    return b
+  }))
+  show(current)
+}
+lang.onchange=()=>{location.hash=lang.value}
+window.addEventListener('hashchange',render)
+render()
+</script>
+</html>

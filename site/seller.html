@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommerceGEO · Same price, same seller?</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7ef;color:#103738;font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:850px;width:92%;margin:auto;padding:20px 0 36px}header,.row,.checks{display:flex;justify-content:space-between;align-items:center;gap:12px}header{border-bottom:1px solid #cadbd2;padding-bottom:14px}header strong{font-size:21px;letter-spacing:-.6px}header strong span{color:#087866}h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.22;letter-spacing:-.03em}p{margin:8px 0 0}.hero{justify-content:space-between;padding:25px 0;display:flex;align-items:center;gap:18px}.hero svg{width:150px;flex-shrink:0}.hero p,footer,small{color:#496465}
+button,select{font:inherit;min-height:43px;border-radius:9px;border:1px solid #b9d1c8;color:#103738;background:#fff;cursor:pointer;padding:6px 10px}select{max-width:100%}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cf6800;outline-offset:3px}button[aria-pressed=true]{background:#133f40;border-color:#133f40;color:white}button:hover{border-color:#087866}.controls,.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls{margin-bottom:16px}.controls select,.controls .row{width:100%}.controls .row{gap:6px}button{flex:1}label,.label{display:block;margin-bottom:6px;font-weight:600;font-size:14px}.card{background:#fff;border-radius:15px;padding:17px 22px;border:1px solid #d8e3d9;min-width:0}.card .row{margin-top:6px;flex-wrap:wrap;gap:2px 6px}code{font:600 16px Consolas,monospace;color:#40706b}.big{font-size:25px}.stock{font-size:14px;color:#416565}.result{padding:18px 22px;background:#103738;color:#f9f9f2;margin:14px 0 20px;border-radius:15px}.checks{display:grid;grid-template-columns:1fr 1fr}.checks div{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.result p{border-top:1px solid #426463;padding-top:12px;margin-top:13px}.pass{color:#09644f;background:#c0f3cf}.block{background:#ffd9c7;color:#862d13}.review{color:#654907;background:#ffe7a4}.tag{display:inline-block;border-radius:6px;padding:3px 9px;font-weight:650}summary{cursor:pointer;font-weight:650}table{margin:10px 0;border-collapse:collapse;width:100%;font-size:14px}td,th{padding:7px 3px;border-bottom:1px solid #d5e1d8;text-align:left}tr.active{background:#e1efe8}footer{margin-top:16px;font-size:13px}.note{margin-top:7px}#lang{font-size:14px}
+@media(max-width:645px){.hero{padding:18px 0;gap:6px}.hero svg{width:76px}.controls{grid-template-columns:1fr;gap:10px}.card{padding:12px}.cards{gap:7px}.big{font-size:19px}.card .row{display:block}.card .row>*{display:block}.result{padding:13px}.checks{align-items:start}.tag{padding:2px 5px}.card small{font-size:12px}
+body{font-size:15px}table{font-size:12px;overflow-wrap:anywhere}tr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:5px 0;border-bottom:1px solid #d5e1d8}td:first-child,th:first-child{grid-column:1/-1;font-weight:650;font-size:13px}th:first-child{display:none}td,th{border:0!important;padding:3px 2px!important}td .tag{white-space:nowrap}.hero p{font-size:14px}th,td{padding:6px 2px}.hero h1{font-size:24px}.checks div{display:grid}.checks .tag{justify-self:start}.card b{overflow-wrap:anywhere}}
+nav{margin-top:10px;font-size:15px}a{color:#066858;text-underline-offset:3px}
+</style>
+<main>
+<header><strong>Commerce<span>GEO</span></strong><select id="lang" aria-label="Language"><option value="zh">简体中文</option><option value="en">English</option><option value="ja">日本語</option><option value="pt">Português (BR)</option></select></header>
+<section class="hero"><div><h1 data-t="0"></h1><p data-t="1"></p></div><svg viewBox="0 0 480 453" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="mint" x2=".9" y2="1"><stop stop-color="#c0ecd2"/><stop offset="1" stop-color="#71d2b7"/></linearGradient>
+<linearGradient id="wall" x2="1" y2=".16"><stop stop-color="#a1b7af"/><stop offset=".085" stop-color="#e5e7dc"/><stop offset=".26" stop-color="#fffff8"/><stop offset=".61" stop-color="#f7f5e9"/><stop offset=".88" stop-color="#c7d1c6"/><stop offset="1" stop-color="#789890"/></linearGradient>
+<linearGradient id="cap" x2=".45" y2=".98"><stop stop-color="#ffffff"/><stop offset=".65" stop-color="#f4f5e9"/><stop offset="1" stop-color="#d0dcd2"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#072e30"/><stop offset=".2" stop-color="#2f5756"/><stop offset=".7" stop-color="#163c3d"/><stop offset="1" stop-color="#092b30"/></linearGradient>
+<linearGradient id="glass" x2=".4" y2="1"><stop stop-color="#42706b"/><stop offset=".45" stop-color="#183c3e"/><stop offset="1" stop-color="#092e32"/></linearGradient>
+<linearGradient id="orange" x2=".25" y2="1"><stop stop-color="#ffb878"/><stop offset="1" stop-color="#ed612d"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<circle cx="247" cy="234" r="198" fill="url(#mint)"/>
+<circle cx="247" cy="234" r="184" fill="none" stroke="#fff" stroke-opacity=".58" stroke-width="1.6" stroke-dasharray="3 9"/>
+<path fill="#f48c4e" d="M78 55q0 26-26 26 26 0 26 26 0-26 26-26-26 0-26-26"/>
+<path fill="#047569" d="M418 77q1 20-20 20 20 1 20 20 1-19 21-20-21 0-21-20M38 292q1 17-16 17 16 0 16 16 1-16 17-16-17-1-17-17"/>
+<ellipse cx="236" cy="367" rx="164" ry="33" fill="#0d534d" opacity=".24" filter="url(#blur)"/>
+<ellipse cx="237" cy="360" rx="128" ry="24" fill="#063533" opacity=".40"/>
+<g stroke-linejoin="round">
+<path d="M90 185Q53 181 44 193L46 220Q51 237 98 239M390 184Q428 180 436 194L435 222Q424 239 382 240" fill="url(#metal)" stroke="#133333" stroke-width="2"/>
+<path d="M44 195Q55 209 95 210M433 195Q424 209 386 210" stroke="#7a9792" stroke-width="3" fill="none"/>
+<path d="M94 289L98 331C110 396 370 396 382 331L388 289Z" fill="url(#metal)"/>
+<path d="M81 177Q80 286 97 326C123 387 358 387 383 326Q400 285 399 177Z" fill="url(#wall)" stroke="#3b6c5d" stroke-opacity=".5" stroke-width="1.8"/>
+<path d="M95 300Q110 362 240 362T386 300" stroke="#84998e" stroke-opacity=".5" fill="none" stroke-width="1.5"/>
+<path d="M85 193Q86 222 97 245C151 293 331 293 387 245Q395 221 397 193" fill="#658882" opacity=".13"/>
+<path d="M78 161L78 193C82 280 398 280 402 193L402 161" fill="url(#metal)"/>
+<path d="M80 179C92 252 389 252 400 179" stroke="#98ada4" stroke-width="2" fill="none"/>
+<path d="M80 160L81 176C91 254 390 254 399 176L400 160" fill="url(#wall)"/>
+<ellipse cx="240" cy="157" rx="160" ry="66" fill="url(#cap)" stroke="#fcffef" stroke-width="3"/>
+<ellipse cx="240" cy="156" rx="145" ry="55" fill="none" stroke="#8ba69e" stroke-width="2"/>
+<ellipse cx="240" cy="159" rx="142" ry="54" fill="none" stroke="#ffffff" stroke-width="2"/>
+<ellipse cx="327" cy="146" rx="24" ry="11" fill="#708f86"/>
+<ellipse cx="327" cy="143" rx="24" ry="10" fill="url(#metal)"/>
+<g fill="#021d25"><ellipse cx="322" cy="143" rx="3" ry="6"/><ellipse cx="332" cy="143" rx="3" ry="6"/></g>
+<path d="M155 153Q153 167 192 168H271Q292 165 293 152" fill="#8eaea5" opacity=".45"/>
+<path d="M167 148V127Q167 96 199 96H251Q279 96 279 127V149H258V132Q258 117 245 117H204Q188 117 188 132V148Z" fill="#0b3132" stroke="#062e2c" stroke-width="4"/>
+<path d="M163 146V124Q163 90 195 90H250Q280 90 280 123V145H264V123Q264 107 246 107H198Q180 107 180 124V146Z" fill="url(#metal)" stroke="#486f65" stroke-width="1.8"/>
+<path d="M168 116Q169 94 197 94H248Q267 94 272 107" stroke="#86ab99" stroke-width="1.8" fill="none"/>
+<path d="M179 236Q240 247 301 236L297 295Q292 322 273 324Q240 330 207 324Q188 322 184 295Z" fill="url(#glass)" stroke="#a8bab0" stroke-width="3"/>
+<path d="M190 248L290 248" stroke="#b9d3c9" opacity=".4"/>
+<g fill="#c2ffe8" font-family="Consolas,monospace" font-size="22" text-anchor="middle" font-weight="bold"><text x="240" y="274">0:25</text></g>
+<circle cx="240" cy="298" r="15" fill="url(#orange)" stroke="#ffe0af" stroke-width="1.4"/>
+<path d="M236 293a6 6 0 1 0 8 0M240 290v7" stroke="#73321b" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="205" cy="296" r="4" fill="#deebe1"/><circle cx="275" cy="296" r="4" fill="#deebe1"/>
+<text x="240" y="351" font-family="Segoe UI" font-size="12" letter-spacing="2" text-anchor="middle" fill="#486659" font-weight="700">RC-12</text>
+</g>
+<g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+<path d="M318 119C297 89 341 89 323 60"/><path d="M338 120C320 96 366 86 344 42"/>
+</g>
+</svg></section>
+<section class="controls"><div><label for="case" data-t="5"></label><select id="case"></select></div><div><span class="label" id="pref" data-t="2"></span><div class="row" role="group" aria-labelledby="pref"><button id="locked" data-t="3"></button><button id="any" data-t="4"></button></div></div></section>
+<section class="cards"><div class="card" id="from"></div><div class="card" id="to"></div></section><section class="result" aria-live="polite"><div class="checks" id="checks"></div><p id="why"></p></section>
+<details><summary><span data-t="26"></span> (11)</summary><table id="all"></table><small data-t="30"></small></details>
+<footer><div data-t="19"></div><nav><a id="other" href="stock.html"></a> · <a id="methods" href="https://github.com/nickfast2025/CommerceGEO/tree/main/examples/offer-evidence"></a></nav></footer></main>
+<script>
+const copy={
+  "zh": [
+    "同款同价，换家店也可以吗？",
+    "电饭煲 RC-12，报价 208 元。改变买家的选择，看看同一条链接能否通过。",
+    "买家要求",
+    "只买 A 店",
+    "任意店铺",
+    "模拟场景",
+    "推荐时",
+    "打开链接后",
+    "页面内编号",
+    "核对后的店铺",
+    "无法确认",
+    "有货",
+    "缺货",
+    "库存未知",
+    "原有检查",
+    "加上买家要求后",
+    "通过",
+    "拦截",
+    "待核实",
+    "合成实验 · 不代表真实交易或 UCP 认证",
+    "店铺已改变。指定 A 店时，即使同款同价也不符合要求。",
+    "缺少跨页面的店铺对应关系，无法确认仍是 A 店。",
+    "已核实两边都是 A 店。页面内的编号可以不同。",
+    "买家接受任意店铺，当前规格、报价和库存都符合要求。",
+    "原有检查已发现问题，放宽店铺要求不会改变结果。",
+    "落地店铺库存未知，其他店铺有货也不能代替。",
+    "查看全部结果",
+    "场景",
+    "限定 A 店",
+    "不限定",
+    "店铺字母代表实验中独立核对的商家身份。页面内编号只在各自页面解析。限定店铺的判断由独立实验完成，未改动正式评分。",
+    [
+      "同款同价，换到 B 店",
+      "仍是 A 店",
+      "编号相同，商家不同",
+      "编号不同，仍是 A 店",
+      "规格所属店铺覆盖默认店铺",
+      "规格的店铺编号无法解析",
+      "缺少跨页对应关系",
+      "涨价至 229 元",
+      "同价但已售罄",
+      "同价但变成 RC-30",
+      "库存未知"
+    ]
+  ],
+  "en": [
+    "Same price. Does the seller matter?",
+    "A shopper sees the RC-12 rice cooker for CNY 208. Change the buyer’s preference and check the same link.",
+    "Buyer preference",
+    "Store A only",
+    "Any seller",
+    "Test case",
+    "Recommended",
+    "After the click",
+    "Local reference",
+    "Verified seller",
+    "Unknown",
+    "In stock",
+    "Sold out",
+    "Stock unknown",
+    "Original check",
+    "With buyer preference",
+    "Pass",
+    "Block",
+    "Review",
+    "Synthetic example · No live orders or UCP certification",
+    "The link opens another store. A matching SKU and price cannot satisfy a request for A.",
+    "The evidence cannot confirm that the destination is still A.",
+    "Both records resolve to A. The local references can differ.",
+    "The buyer accepts any seller. The variant, price and availability check out.",
+    "The original check caught a problem. Allowing any seller does not fix it.",
+    "Stock at the destination is unknown. Stock elsewhere cannot settle this.",
+    "View all results",
+    "Case",
+    "A only",
+    "Any",
+    "Letters identify merchants using a separate test mapping. Each page resolves its own references. The preference rule runs separately from the released scorer.",
+    [
+      "Same price, different store",
+      "Same store",
+      "Same reference, different seller",
+      "New reference, same seller",
+      "Variant overrides the default",
+      "Unresolved variant reference",
+      "Missing cross-page mapping",
+      "Price rises to CNY 229",
+      "Same price, sold out",
+      "Wrong variant RC-30",
+      "Unknown stock"
+    ]
+  ],
+  "ja": [
+    "同じ商品、同じ価格。お店が変わったら？",
+    "炊飯器 RC-12 の提示価格は208元です。購入者の希望を切り替えて、同じリンクの判定を比べます。",
+    "購入者の希望",
+    "A店を指定",
+    "どの店でもよい",
+    "テストケース",
+    "おすすめ時",
+    "リンク先",
+    "ページ内のID",
+    "照合した販売店",
+    "不明",
+    "在庫あり",
+    "売り切れ",
+    "在庫不明",
+    "既存の判定",
+    "購入者の希望を反映",
+    "適合",
+    "不適合",
+    "要確認",
+    "架空のデータによる実験です。実際の注文やUCP認証を示すものではありません。",
+    "リンク先は別の店です。商品と価格が同じでも、A店を指定した条件を満たしません。",
+    "ページ間の対応が分からないため、A店かどうか確認できません。",
+    "両方ともA店です。ページ内のIDは異なる場合があります。",
+    "販売店の指定がなく、商品、価格、在庫の条件を満たしています。",
+    "既存の判定で問題が見つかりました。販売店を指定しなくても結果は変わりません。",
+    "リンク先の在庫は不明です。他店の在庫では判断できません。",
+    "全結果を見る",
+    "ケース",
+    "A店を指定",
+    "指定なし",
+    "英字はテスト用の対応表で照合した販売店です。IDは各ページ内で解決します。販売店の希望は既存の判定とは別に検証します。",
+    [
+      "同じ価格でB店に移動",
+      "A店のまま",
+      "同じIDで別の店",
+      "別のIDで同じ店",
+      "規格別の販売店を優先",
+      "規格のIDを解決できない",
+      "対応表に情報がない",
+      "229元に値上がり",
+      "同じ価格で売り切れ",
+      "別の規格 RC-30",
+      "在庫不明"
+    ]
+  ],
+  "pt": [
+    "Mesmo preço. E se a loja mudar?",
+    "A panela de arroz RC-12 foi anunciada por 208 yuans. Mude a preferência de compra e confira o mesmo link.",
+    "Preferência de compra",
+    "Só a loja A",
+    "Qualquer loja",
+    "Cenário",
+    "Na recomendação",
+    "Ao abrir o link",
+    "ID local",
+    "Loja verificada",
+    "Desconhecida",
+    "Em estoque",
+    "Esgotado",
+    "Estoque desconhecido",
+    "Verificação original",
+    "Com a preferência",
+    "Aprovado",
+    "Bloqueado",
+    "Verificar",
+    "Dados fictícios · Sem pedidos reais ou certificação UCP",
+    "O link leva a outra loja. Mesmo com produto e preço iguais, a exigência de comprar na loja A não foi atendida.",
+    "Faltam dados para confirmar se a loja de destino ainda é a A.",
+    "Os dois registros identificam a loja A, apesar de possíveis diferenças nos IDs locais.",
+    "Qualquer loja serve. A variante, o preço e o estoque atendem aos requisitos.",
+    "A verificação original encontrou um problema. Aceitar outra loja não muda o resultado.",
+    "Não há informação de estoque na loja de destino. O estoque de outra loja não resolve a dúvida.",
+    "Ver todos os resultados",
+    "Cenário",
+    "Só A",
+    "Qualquer",
+    "As letras identificam as lojas por meio de uma tabela de teste independente. Cada página tem seus próprios IDs. A preferência é verificada fora do sistema de avaliação original.",
+    [
+      "Mesmo preço, agora na loja B",
+      "Continua na loja A",
+      "Mesmo ID, outra loja",
+      "Outro ID, mesma loja",
+      "A variante define a loja",
+      "ID da variante sem referência",
+      "Sem vínculo entre as páginas",
+      "Preço sobe para 229 yuans",
+      "Mesmo preço, sem estoque",
+      "Variante diferente RC-30",
+      "Estoque desconhecido"
+    ]
+  ]
+},rows=__LAB_DATA__,el=id=>document.getElementById(id);
+let locale=location.hash.slice(1);if(!Object.hasOwn(copy,locale))locale='en';
+el('lang').value=locale;let index=0,mode='locked';
+function render(){
+const t=copy[locale],x=rows[index],v=x[mode];
+const links={en:["Does the lowest price have stock?","Methods and data"],zh:["最低价那款有货吗？","复现方法与数据"],ja:["最安の規格は在庫あり？","検証方法とデータ"],pt:["A opção mais barata tem estoque?","Método e dados"]};
+el('other').href='stock.html#'+locale;
+el('other').textContent=links[locale][0];
+el('methods').textContent=links[locale][1];
+document.documentElement.lang=locale==='pt'?'pt-BR':locale;document.title=t[0]+' · CommerceGEO';
+document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t[n.dataset.t]);
+el('case').replaceChildren(...t[31].map((s,i)=>new Option(String(i+1).padStart(2,'0')+'  '+s,i)));el('case').value=index;
+for(const s of ['locked','any'])el(s).setAttribute('aria-pressed',String(mode===s));
+function card(id,s,ref,sku,amount,stock){el(id).innerHTML='<strong>'+t[id==='from'?6:7]+'</strong><div class="row"><code>'+sku+'</code><span class="stock">'+t[stock===null?13:stock?11:12]+'</span></div><div class="row"><b class="big">CNY '+amount+'</b></div><div class="row"><small>'+t[8]+'</small><code>'+ref+'</code></div><div class="row"><small>'+t[9]+'</small><b>'+(s?s.slice(-1):t[10])+'</b></div>'}
+card('from',x.from,'s1','RC-12',208,true);card('to',x.to,x.key,x.sku,x.price,x.stock);
+const badge=a=>'<span class="tag '+a+'">'+t[{pass:16,block:17,review:18}[a]]+'</span>';
+el('checks').innerHTML='<div>'+t[14]+badge(x.base)+'</div><div>'+t[15]+badge(v)+'</div>';
+el('why').textContent=t[x.base==='block'?24:x.base==='review'?25:mode==='any'?23:v==='pass'?22:v==='block'?20:21];
+el('all').innerHTML='<thead><tr>'+[27,14,28,29].map(i=>'<th>'+t[i]+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===index?'active':'')+'"><td>'+t[31][i]+'</td>'+[r.base,r.locked,r.any].map(a=>'<td>'+badge(a)+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+el('lang').onchange=e=>{locale=e.target.value;history.replaceState(null,"","#"+locale);render()};
+el('case').onchange=e=>{index=Number(e.target.value);render()};
+for(const s of ['locked','any'])el(s).onclick=()=>{mode=s;render()};
+window.addEventListener('hashchange',()=>{const lang=location.hash.slice(1);if(Object.hasOwn(copy,lang)){locale=lang;el('lang').value=lang;render()}});
+render()
+</script></html>

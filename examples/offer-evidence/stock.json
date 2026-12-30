@@ -1,0 +1,214 @@
+{
+    "high_only": {
+        "variants": [
+            {
+                "sku": "RC-A",
+                "priceJPY": 2200,
+                "stock": true,
+                "visible": true
+            },
+            {
+                "sku": "RC-B",
+                "priceJPY": 1100,
+                "stock": false,
+                "visible": true
+            }
+        ],
+        "jsonld": {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": "Rice cooker",
+            "image": [
+                "https://example.org/images/no_image_product.png"
+            ],
+            "sku": "RC-A",
+            "offers": {
+                "@type": "AggregateOffer",
+                "url": "https://example.org/products/detail/1",
+                "priceCurrency": "JPY",
+                "lowPrice": "1100",
+                "highPrice": "2200",
+                "offerCount": 2,
+                "availability": "InStock",
+                "itemCondition": "NewCondition"
+            }
+        },
+        "minimumInStockJPY": 2200
+    },
+    "low_only": {
+        "variants": [
+            {
+                "sku": "RC-A",
+                "priceJPY": 2200,
+                "stock": false,
+                "visible": true
+            },
+            {
+                "sku": "RC-B",
+                "priceJPY": 1100,
+                "stock": true,
+                "visible": true
+            }
+        ],
+        "jsonld": {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": "Rice cooker",
+            "image": [
+                "https://example.org/images/no_image_product.png"
+            ],
+            "sku": "RC-A",
+            "offers": {
+                "@type": "AggregateOffer",
+                "url": "https://example.org/products/detail/1",
+                "priceCurrency": "JPY",
+                "lowPrice": "1100",
+                "highPrice": "2200",
+                "offerCount": 2,
+                "availability": "InStock",
+                "itemCondition": "NewCondition"
+            }
+        },
+        "minimumInStockJPY": 1100
+    },
+    "both": {
+        "variants": [
+            {
+                "sku": "RC-A",
+                "priceJPY": 2200,
+                "stock": true,
+                "visible": true
+            },
+            {
+                "sku": "RC-B",
+                "priceJPY": 1100,
+                "stock": true,
+                "visible": true
+            }
+        ],
+        "jsonld": {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": "Rice cooker",
+            "image": [
+                "https://example.org/images/no_image_product.png"
+            ],
+            "sku": "RC-A",
+            "offers": {
+                "@type": "AggregateOffer",
+                "url": "https://example.org/products/detail/1",
+                "priceCurrency": "JPY",
+                "lowPrice": "1100",
+                "highPrice": "2200",
+                "offerCount": 2,
+                "availability": "InStock",
+                "itemCondition": "NewCondition"
+            }
+        },
+        "minimumInStockJPY": 1100
+    },
+    "neither": {
+        "variants": [
+            {
+                "sku": "RC-A",
+                "priceJPY": 2200,
+                "stock": false,
+                "visible": true
+            },
+            {
+                "sku": "RC-B",
+                "priceJPY": 1100,
+                "stock": false,
+                "visible": true
+            }
+        ],
+        "jsonld": {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": "Rice cooker",
+            "image": [
+                "https://example.org/images/no_image_product.png"
+            ],
+            "sku": "RC-A",
+            "offers": {
+                "@type": "AggregateOffer",
+                "url": "https://example.org/products/detail/1",
+                "priceCurrency": "JPY",
+                "lowPrice": "1100",
+                "highPrice": "2200",
+                "offerCount": 2,
+                "availability": "OutOfStock",
+                "itemCondition": "NewCondition"
+            }
+        },
+        "minimumInStockJPY": null
+    },
+    "equal_price": {
+        "variants": [
+            {
+                "sku": "RC-A",
+                "priceJPY": 1100,
+                "stock": false,
+                "visible": true
+            },
+            {
+                "sku": "RC-B",
+                "priceJPY": 1100,
+                "stock": true,
+                "visible": true
+            }
+        ],
+        "jsonld": {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": "Rice cooker",
+            "image": [
+                "https://example.org/images/no_image_product.png"
+            ],
+            "sku": "RC-A",
+            "offers": {
+                "@type": "Offer",
+                "url": "https://example.org/products/detail/1",
+                "priceCurrency": "JPY",
+                "price": "1100",
+                "availability": "InStock",
+                "itemCondition": "NewCondition"
+            }
+        },
+        "minimumInStockJPY": 1100
+    },
+    "hidden_low": {
+        "variants": [
+            {
+                "sku": "RC-A",
+                "priceJPY": 2200,
+                "stock": true,
+                "visible": true
+            },
+            {
+                "sku": "RC-B",
+                "priceJPY": 1100,
+                "stock": true,
+                "visible": false
+            }
+        ],
+        "jsonld": {
+            "@context": "https://schema.org/",
+            "@type": "Product",
+            "name": "Rice cooker",
+            "image": [
+                "https://example.org/images/no_image_product.png"
+            ],
+            "sku": "RC-A",
+            "offers": {
+                "@type": "Offer",
+                "url": "https://example.org/products/detail/1",
+                "priceCurrency": "JPY",
+                "price": "2200",
+                "availability": "InStock",
+                "itemCondition": "NewCondition"
+            }
+        },
+        "minimumInStockJPY": 2200
+    }
+}

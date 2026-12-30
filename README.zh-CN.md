@@ -44,6 +44,8 @@
 
 [切换三家店试试](https://nickfast2025.github.io/CommerceGEO/?lang=zh#offers) · [分享这张图](https://nickfast2025.github.io/CommerceGEO/7/zh.html) · [查看样例数据](skills/commercegeo/assets/offers.json) · [下载商家检查台 v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
 
+**两家同价，换店也能接受吗？** [切换买家要求](https://nickfast2025.github.io/CommerceGEO/evidence/seller.html#zh)，再试试[交换两个规格的库存](https://nickfast2025.github.io/CommerceGEO/evidence/stock.html#zh)。在 EC-CUBE 模拟测试中，商品结构化数据完全相同，最低有货价却相差 1,100 日元。[复现两个实验](examples/offer-evidence/) · [日本語で試す](https://nickfast2025.github.io/CommerceGEO/evidence/stock.html#ja)
+
 ### 单价都对，为什么整单超了 10 元？
 
 208 元的电饭煲和 102 元的碗碟套装，满 300 减 20 后是 290 元。第二件点进另一家店，型号和价格都没变，但这家店不参加活动，预计总价回到 310 元。[切换 10 组虚构清单](https://nickfast2025.github.io/CommerceGEO/?lang=zh#basket) · [复测结果和代码](docs/basket-replay.md#中文说明)

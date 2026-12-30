@@ -1,0 +1,163 @@
+[
+  {
+    "id": "swap",
+    "observed": {
+      "default": "s2",
+      "sellers": {
+        "s2": "merchant-B"
+      }
+    },
+    "expected": [
+      "pass",
+      "block",
+      "pass"
+    ]
+  },
+  {
+    "id": "same",
+    "observed": {
+      "default": "s1",
+      "sellers": {
+        "s1": "merchant-A"
+      }
+    },
+    "expected": [
+      "pass",
+      "pass",
+      "pass"
+    ]
+  },
+  {
+    "id": "reuse",
+    "observed": {
+      "default": "s1",
+      "sellers": {
+        "s1": "merchant-B"
+      }
+    },
+    "expected": [
+      "pass",
+      "block",
+      "pass"
+    ]
+  },
+  {
+    "id": "alias",
+    "observed": {
+      "default": "s9",
+      "sellers": {
+        "s9": "merchant-A"
+      }
+    },
+    "expected": [
+      "pass",
+      "pass",
+      "pass"
+    ]
+  },
+  {
+    "id": "override",
+    "observed": {
+      "default": "s1",
+      "variant": "s2",
+      "sellers": {
+        "s1": "merchant-A",
+        "s2": "merchant-B"
+      }
+    },
+    "expected": [
+      "pass",
+      "block",
+      "pass"
+    ]
+  },
+  {
+    "id": "unresolved",
+    "observed": {
+      "default": "s1",
+      "variant": "s7",
+      "sellers": {
+        "s1": "merchant-A"
+      }
+    },
+    "expected": [
+      "pass",
+      "review",
+      "pass"
+    ]
+  },
+  {
+    "id": "unmapped",
+    "observed": {
+      "default": "s1",
+      "sellers": {
+        "s1": null
+      }
+    },
+    "expected": [
+      "pass",
+      "review",
+      "pass"
+    ]
+  },
+  {
+    "id": "price",
+    "observed": {
+      "default": "s2",
+      "sellers": {
+        "s2": "merchant-B"
+      }
+    },
+    "price": 229,
+    "expected": [
+      "block",
+      "block",
+      "block"
+    ]
+  },
+  {
+    "id": "sold",
+    "observed": {
+      "default": "s3",
+      "sellers": {
+        "s3": "merchant-C"
+      }
+    },
+    "stock": false,
+    "expected": [
+      "block",
+      "block",
+      "block"
+    ]
+  },
+  {
+    "id": "sku",
+    "observed": {
+      "default": "s1",
+      "sellers": {
+        "s1": "merchant-A"
+      }
+    },
+    "sku": "RC-30",
+    "expected": [
+      "block",
+      "block",
+      "block"
+    ]
+  },
+  {
+    "id": "stock",
+    "observed": {
+      "default": "s1",
+      "sellers": {
+        "s1": "merchant-A"
+      }
+    },
+    "stock": null,
+    "expected": [
+      "review",
+      "review",
+      "review"
+    ]
+  }
+]

@@ -44,6 +44,8 @@
 
 [Try three fictional stores](https://nickfast2025.github.io/CommerceGEO/?lang=en#offers) · [Share the image](https://nickfast2025.github.io/CommerceGEO/7/) · [Português](https://nickfast2025.github.io/CommerceGEO/7/pt.html) · [Sample JSON](skills/commercegeo/assets/offers.json) · [Download the workbench v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
 
+**Would you accept a different store at the same price?** [Switch the buyer’s preference](https://nickfast2025.github.io/CommerceGEO/evidence/seller.html#en) or [swap stock between two variants](https://nickfast2025.github.io/CommerceGEO/evidence/stock.html#en). In our EC-CUBE test, the lowest in-stock price changed by JPY 1,100 while the product JSON-LD stayed identical. [Reproduce both experiments](examples/offer-evidence/) · [日本語で試す](https://nickfast2025.github.io/CommerceGEO/evidence/stock.html#ja)
+
 ### Both prices match. Why is the basket ¥10 over budget?
 
 A ¥208 cooker and a ¥102 bowl set cost ¥290 with ¥20 off ¥300. Switch the second link to a store outside the promotion. Same SKUs, same prices, ¥310 total. [Try ten fictional baskets](https://nickfast2025.github.io/CommerceGEO/?lang=en#basket) · [Results and replay code](docs/basket-replay.md)
