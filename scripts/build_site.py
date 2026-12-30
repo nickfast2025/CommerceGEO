@@ -15,7 +15,7 @@ from commercegeo import __version__
 from commercegeo.report import render, render_page
 from commercegeo.runner import read_run, save
 from commercegeo.scoring import evaluate
-from scripts import basket_replay
+from scripts import basket_replay, share_kit
 from skills.commercegeo.scripts import audit, intake, workbook
 
 
@@ -213,18 +213,24 @@ def build(out, refresh=False):
         if not path.is_file() or path.read_text(encoding="utf-8") != content:
             raise ValueError(f"Outdated example: {path.name}. Rebuild the reports and refresh the demo.")
     # Keep local captures and other files outside the Pages artifact.
-    cards = issue_seven()
-    share = out / "7"
-    if out.is_symlink() or (out.exists() and any(
-        p.is_symlink() or not (p == share and p.is_dir() or p.name in pages and p.is_file())
-        for p in out.iterdir()
-    )) or (share.exists() and any(
-        p.name not in cards or p.is_symlink() or not p.is_file() for p in share.iterdir()
-    )):
-        raise ValueError("Use a clean site directory. Unexpected files would be published.")
-    share.mkdir(parents=True, exist_ok=True)
-    for name, content in cards.items():
-        (share / name).write_bytes(content)
+    bundles = {"7": issue_seven(), "share": share_kit.build_kit()}
+    error = "Use a clean site directory. Unexpected files would be published."
+    if out.is_symlink():
+        raise ValueError(error)
+    for entry in out.iterdir() if out.exists() else ():
+        if entry.is_symlink():
+            raise ValueError(error)
+        if entry.name in pages and entry.is_file():
+            continue
+        if entry.name not in bundles or not entry.is_dir():
+            raise ValueError(error)
+        if any(p.is_symlink() or not p.is_file() or p.name not in bundles[entry.name]
+               for p in entry.iterdir()):
+            raise ValueError(error)
+    for folder, files in bundles.items():
+        (out / folder).mkdir(parents=True, exist_ok=True)
+        for name, content in files.items():
+            (out / folder / name).write_bytes(content)
     for name, content in pages.items():
         save(out / name, content)
 

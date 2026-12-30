@@ -2,7 +2,41 @@
 
 **Audit AI shopping recommendations and retest fixes.** [简体中文](README.zh-CN.md) · [Merchant guide](docs/merchant.md#english) · [Agent Skill](docs/skill.md) · [Three-model results](docs/full.md) · [Interactive report](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en)
 
+**[Download the 20-language share kit ↓](https://nickfast2025.github.io/CommerceGEO/share/CommerceGEO-20.zip)** · Pick a language for two illustrated cases and ready-to-copy posts. The full demo runs in English and Chinese.
+
+[English](https://nickfast2025.github.io/CommerceGEO/share/en.html) · [日本語](https://nickfast2025.github.io/CommerceGEO/share/ja.html) · [简体中文](https://nickfast2025.github.io/CommerceGEO/share/zh.html) · [한국어](https://nickfast2025.github.io/CommerceGEO/share/ko.html) · [Português (Brasil)](https://nickfast2025.github.io/CommerceGEO/share/pt.html) · [Español](https://nickfast2025.github.io/CommerceGEO/share/es.html) · [Français](https://nickfast2025.github.io/CommerceGEO/share/fr.html) · [Deutsch](https://nickfast2025.github.io/CommerceGEO/share/de.html) · [Italiano](https://nickfast2025.github.io/CommerceGEO/share/it.html) · [Nederlands](https://nickfast2025.github.io/CommerceGEO/share/nl.html) · [Polski](https://nickfast2025.github.io/CommerceGEO/share/pl.html) · [Русский](https://nickfast2025.github.io/CommerceGEO/share/ru.html) · [Türkçe](https://nickfast2025.github.io/CommerceGEO/share/tr.html) · [العربية](https://nickfast2025.github.io/CommerceGEO/share/ar.html) · [हिन्दी](https://nickfast2025.github.io/CommerceGEO/share/hi.html) · [বাংলা](https://nickfast2025.github.io/CommerceGEO/share/bn.html) · [ไทย](https://nickfast2025.github.io/CommerceGEO/share/th.html) · [Tiếng Việt](https://nickfast2025.github.io/CommerceGEO/share/vi.html) · [Bahasa Indonesia](https://nickfast2025.github.io/CommerceGEO/share/id.html) · [Filipino](https://nickfast2025.github.io/CommerceGEO/share/fil.html)
+
+<details>
+<summary>About CommerceGEO in 20 languages</summary>
+
+| Language | What CommerceGEO checks | Poll #8 |
+| --- | --- | --- |
+| [English](https://nickfast2025.github.io/CommerceGEO/share/en.html) | CommerceGEO checks AI shopping recommendations against product specs, store prices and the buyer’s budget for the whole basket. | [Poll](https://nickfast2025.github.io/CommerceGEO/share/vote-en.html) |
+| [日本語](https://nickfast2025.github.io/CommerceGEO/share/ja.html) | CommerceGEOでは、AIが紹介した商品の仕様や価格がリンク先の販売店の情報と一致するか、買い物の合計額が予算内に収まるかを確認できます。 | [投票](https://nickfast2025.github.io/CommerceGEO/share/vote-ja.html) |
+| [简体中文](https://nickfast2025.github.io/CommerceGEO/share/zh.html) | CommerceGEO 帮你核对 AI 推荐的商品规格和店铺报价，还能检查购物清单的总价是否超过预算。 | [投票](https://nickfast2025.github.io/CommerceGEO/share/vote-zh.html) |
+| [한국어](https://nickfast2025.github.io/CommerceGEO/share/ko.html) | CommerceGEO는 AI가 추천한 상품의 사양과 판매처별 가격을 확인하고, 장바구니 총액이 예산을 넘는지 점검합니다. | [투표](https://nickfast2025.github.io/CommerceGEO/share/vote-ko.html) |
+| [Português (Brasil)](https://nickfast2025.github.io/CommerceGEO/share/pt.html) | O CommerceGEO confere as especificações e os preços por loja dos produtos recomendados pela IA e verifica se o total do carrinho cabe no orçamento. | [Enquete](https://nickfast2025.github.io/CommerceGEO/share/vote-pt.html) |
+| [Español](https://nickfast2025.github.io/CommerceGEO/share/es.html) | CommerceGEO comprueba las especificaciones y los precios de cada tienda en las recomendaciones de la IA, y si la compra completa se ajusta al presupuesto. | [Votación](https://nickfast2025.github.io/CommerceGEO/share/vote-es.html) |
+| [Français](https://nickfast2025.github.io/CommerceGEO/share/fr.html) | CommerceGEO vérifie les caractéristiques des produits recommandés par l’IA, les prix de chaque boutique et le respect du budget pour l’ensemble du panier. | [Vote](https://nickfast2025.github.io/CommerceGEO/share/vote-fr.html) |
+| [Deutsch](https://nickfast2025.github.io/CommerceGEO/share/de.html) | CommerceGEO prüft bei KI-Empfehlungen die Produktdaten, die Preise der einzelnen Händler und ob der gesamte Warenkorb ins Budget passt. | [Abstimmung](https://nickfast2025.github.io/CommerceGEO/share/vote-de.html) |
+| [Italiano](https://nickfast2025.github.io/CommerceGEO/share/it.html) | CommerceGEO verifica le specifiche dei prodotti consigliati dall’IA, i prezzi dei singoli negozi e se il totale del carrello rientra nel budget. | [Votazione](https://nickfast2025.github.io/CommerceGEO/share/vote-it.html) |
+| [Nederlands](https://nickfast2025.github.io/CommerceGEO/share/nl.html) | CommerceGEO controleert bij AI-aanbevelingen de productspecificaties, de prijzen per winkel en of het hele winkelmandje binnen het budget blijft. | [Stemming](https://nickfast2025.github.io/CommerceGEO/share/vote-nl.html) |
+| [Polski](https://nickfast2025.github.io/CommerceGEO/share/pl.html) | CommerceGEO sprawdza, czy parametry produktów i ceny w sklepach zgadzają się z rekomendacjami AI oraz czy cały koszyk mieści się w budżecie. | [Ankieta](https://nickfast2025.github.io/CommerceGEO/share/vote-pl.html) |
+| [Русский](https://nickfast2025.github.io/CommerceGEO/share/ru.html) | CommerceGEO сверяет характеристики товаров и цены магазинов с рекомендациями ИИ и проверяет, укладывается ли вся корзина в бюджет. | [Опрос](https://nickfast2025.github.io/CommerceGEO/share/vote-ru.html) |
+| [Türkçe](https://nickfast2025.github.io/CommerceGEO/share/tr.html) | CommerceGEO, yapay zekânın alışveriş önerilerindeki ürün özelliklerini ve mağaza fiyatlarını doğrular, sepet toplamının bütçeye uyup uymadığını kontrol eder. | [Anket](https://nickfast2025.github.io/CommerceGEO/share/vote-tr.html) |
+| [العربية](https://nickfast2025.github.io/CommerceGEO/share/ar.html) | يراجع CommerceGEO توصيات التسوّق التي يقدّمها الذكاء الاصطناعي، فيتحقق من مواصفات المنتجات وأسعار المتاجر ومدى توافق إجمالي المشتريات مع الميزانية. | [تصويت](https://nickfast2025.github.io/CommerceGEO/share/vote-ar.html) |
+| [हिन्दी](https://nickfast2025.github.io/CommerceGEO/share/hi.html) | CommerceGEO जाँचता है कि AI की खरीदारी संबंधी सिफ़ारिशों में उत्पाद की खूबियाँ और अलग-अलग दुकानों के दाम सही हैं या नहीं और पूरी खरीदारी बजट में आती है या नहीं। | [मतदान](https://nickfast2025.github.io/CommerceGEO/share/vote-hi.html) |
+| [বাংলা](https://nickfast2025.github.io/CommerceGEO/share/bn.html) | CommerceGEO দিয়ে এআইয়ের সুপারিশ করা পণ্যের বৈশিষ্ট্য ও দোকানভেদে দাম মিলিয়ে দেখা যায়। পুরো তালিকার খরচ বাজেটের মধ্যে আছে কি না তাও যাচাই করা যায়। | [ভোট](https://nickfast2025.github.io/CommerceGEO/share/vote-bn.html) |
+| [ไทย](https://nickfast2025.github.io/CommerceGEO/share/th.html) | CommerceGEO ตรวจสอบสเปกและราคาของสินค้าที่ AI แนะนำในแต่ละร้าน พร้อมเช็กว่ายอดรวมในตะกร้าอยู่ในงบหรือไม่ | [โหวต](https://nickfast2025.github.io/CommerceGEO/share/vote-th.html) |
+| [Tiếng Việt](https://nickfast2025.github.io/CommerceGEO/share/vi.html) | CommerceGEO kiểm tra thông số và giá bán tại từng cửa hàng của các sản phẩm do AI gợi ý, rồi đối chiếu tổng tiền trong giỏ hàng với ngân sách. | [Bình chọn](https://nickfast2025.github.io/CommerceGEO/share/vote-vi.html) |
+| [Bahasa Indonesia](https://nickfast2025.github.io/CommerceGEO/share/id.html) | CommerceGEO memeriksa spesifikasi produk dan harga di tiap toko untuk rekomendasi AI, lalu mengecek apakah total belanja masih sesuai anggaran. | [Jajak pendapat](https://nickfast2025.github.io/CommerceGEO/share/vote-id.html) |
+| [Filipino](https://nickfast2025.github.io/CommerceGEO/share/fil.html) | Sinusuri ng CommerceGEO ang detalye at presyo sa bawat tindahan ng mga produktong inirekomenda ng AI at kung pasok sa badyet ang kabuuang halaga. | [Botohan](https://nickfast2025.github.io/CommerceGEO/share/vote-fil.html) |
+
+</details>
+
 **[Poll #8 · Would you recommend a rice cooker for two based on “1.2 L” alone?](https://github.com/nickfast2025/CommerceGEO/issues/8)** React to the opening post with 👍 to recommend or 👀 to check first. First count closes January 6, 2027 at 04:21 UTC.
+
+[日本語で投票について読む](https://nickfast2025.github.io/CommerceGEO/share/vote-ja.html) · [Share this poll in another language](https://nickfast2025.github.io/CommerceGEO/share/vote-en.html#languages)
 
 [![Same RC-12 rice cooker. The AI quotes ¥208 and the link opens store B at ¥229. Join the discussion in issue 7.](site/price-en.png)](https://github.com/nickfast2025/CommerceGEO/issues/7)
 

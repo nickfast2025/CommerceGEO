@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 from scripts.build_site import EXAMPLES, ROOT, build
+from scripts import share_kit
 
 
 class SiteTests(unittest.TestCase):
@@ -21,7 +22,7 @@ class SiteTests(unittest.TestCase):
         build(self.out)
         build(self.out)
         self.assertEqual({p.name for p in self.out.iterdir()},
-                         {"index.html", "report.html", "comparison.html", "pilot.html", "full.html", "7"})
+                         {"index.html", "report.html", "comparison.html", "pilot.html", "full.html", "7", "share"})
         for p in self.out.glob("*.html"):
             self.assertEqual(p.read_bytes(), (EXAMPLES / p.name).read_bytes())
             page = p.read_text(encoding="utf-8")
@@ -31,6 +32,7 @@ class SiteTests(unittest.TestCase):
             allowed = []
             if p.name == "index.html":
                 allowed = [repo + "/blob/main/docs/skill.md",
+                           share_kit.BASE + "ja.html", share_kit.BASE + "en.html#languages",
                            repo + "/issues/8", repo + "/issues/7",
                            "https://nickfast2025.github.io/CommerceGEO/7/",
                            repo + "/issues/9", repo + "/issues/6", repo]
@@ -192,6 +194,13 @@ class SiteTests(unittest.TestCase):
                         url = urlsplit(link)
                         self.assertTrue(url.path.startswith("/CommerceGEO/"), link)
                         page = url.path.removeprefix("/CommerceGEO/") or "index.html"
+                        if page.startswith("share/"):
+                            self.assertIn(page[6:], {share_kit.KIT} | {
+                                share_kit.filename(k, vote) for k in share_kit.LANGUAGES for vote in (False, True)
+                            })
+                            self.assertFalse(url.query)
+                            self.assertIn(url.fragment, ("", "languages"))
+                            continue
                         if page in ("7/", "7/zh.html", "7/pt.html"):
                             self.assertFalse(url.query or url.fragment)
                             continue

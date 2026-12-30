@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="$lang" dir="$direction">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>$title · CommerceGEO</title>
+<meta name="description" content="$intro">
+<link rel="canonical" href="$url">
+$alternates
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CommerceGEO">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$intro">
+<meta property="og:url" content="$url">
+<meta property="og:image" content="$base$image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$intro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="$base$image">
+<meta name="twitter:image:alt" content="$intro">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:16px/1.6 system-ui,"Microsoft YaHei UI",sans-serif;background:#f4f7f4;color:#103b3a;--teal:#00695e;--line:#ccddd6;--muted:#43615c}
+body,h1,p{margin:0}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1150px,91%);margin:auto}
+.row,.actions,.languages{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row{justify-content:space-between}
+header .row{padding:17px 0}
+a{color:var(--teal);text-decoration:none;font-weight:620}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid #cb5a29;outline-offset:3px}
+.brand{font:bold 23px system-ui;letter-spacing:-.7px;color:#113e3a;display:flex;align-items:center;gap:10px}
+.mark{display:flex;gap:3px;align-items:end;transform:skew(-12deg)}
+i{width:6px;background:#008375;height:12px;border-radius:1px}
+i:nth-child(2){height:18px}i:nth-child(3){height:24px;background:#103b3a}
+.switch{font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.tabs{margin:29px 0 22px;gap:6px}
+.tabs a,.languages a{font-size:14px;padding:6px 13px;border-radius:24px;background:white;border:1px solid var(--line)}
+[aria-current=page][href]{background:#123f3c;color:white;border-color:#123f3c}
+main{display:grid;grid-template-columns:1.18fr 1fr;align-items:start;gap:4.5%}
+main>*{min-width:0}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px}
+h1{font-size:clamp(1.65rem,2.7vw,2.42rem);line-height:1.22;margin:9px 0 14px;text-wrap:balance}
+.case{font-weight:680;font-size:14px;color:var(--teal)}
+.post{line-height:1.72;color:#243f3e}
+.deadline{font-size:14px;margin-top:12px;color:#904222;font-weight:600}
+.actions{margin-top:17px;gap:10px}
+.btn,button{border:1px solid #9dbdb5;border-radius:9px;background:white;color:#075f54;font:610 15px/1.4 system-ui,sans-serif;padding:10px 14px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.btn:hover,button:hover{background:#e0f3ec;text-decoration:none}
+.primary,.primary:hover{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover{background:#064d45}
+textarea{width:100%;margin-top:10px;font:inherit}
+section{margin:37px auto 0;padding:20px 0 26px;border-top:1px solid var(--line)}
+h2{font-size:16px;margin:0}
+.languages{margin-top:15px;gap:8px}
+.languages a{font-weight:500}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:20px 0;font-size:14px}
+footer p{max-width:76ch}
+@media(max-width:830px){main{grid-template-columns:1fr;gap:24px}.wrap{max-width:640px}.tabs{margin:18px 0}.brand{font-size:19px}.actions{gap:8px}.btn,button{font-size:14px;padding:10px 12px}section{margin-top:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" dir="ltr" href="https://github.com/nickfast2025/CommerceGEO"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>CommerceGEO</a>
+  <a class="switch" href="#languages" title="$language">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>
+    $name · 20 ↓
+  </a>
+</div></header>
+<div class="wrap">
+  <nav class="tabs actions">
+    <a href="$offerPage"$offerActive>$offerTab</a>
+    <a href="$votePage"$voteActive>$voteTab</a>
+  </nav>
+  <main>
+    <div>
+      <a id="imageLink" href="$action"><img src="$image" width="1200" height="630" alt="$intro"></a>
+      <div class="actions" id="tools">
+        <button id="copy" type="button" aria-live="polite" data-success="$copied">$copy</button>
+        <a class="btn" href="$image" download>↓ $download</a>
+        <a class="btn" href="$postFile" download>↓ TXT</a>
+        <button id="share" hidden type="button">$link</button>
+      </div>
+      <textarea id="message" aria-label="$copy" readonly rows="7" hidden>$post</textarea>
+    </div>
+    <article>
+      <p class="case">$fiction · <bdi>GitHub #$number</bdi></p>
+      <h1>$title</h1>
+      <p class="post" id="intro">$intro</p>
+      <p class="deadline" id="deadline" data-closed="$closed" data-discuss="$discuss"$voteOnly><time datetime="$closes">$deadline</time></p>
+      <div class="actions">
+        <a class="btn primary" id="action" href="$action">$cta<span$demoOnly> · $demoLang</span> ↗</a>
+        <a class="btn" href="$issue"$demoOnly>$discuss ↗</a>
+        <a id="evergreen" class="btn" href="$offerPage" hidden>$offerTab</a>
+      </div>
+    </article>
+  </main>
+  <section id="languages">
+    <div class="row">
+      <h2>$language</h2>
+      <a href="$kitUrl" download>↓ $kit · ZIP</a>
+    </div>
+    <nav class="languages" dir="ltr" aria-label="$language">$links</nav>
+  </section>
+  <footer class="row"><p>$about</p><a href="https://github.com/nickfast2025/CommerceGEO">GitHub ↗</a></footer>
+</div>
+<script>
+const byId=id=>document.getElementById(id);
+const text=byId("message"),copy=byId("copy"),share=byId("share");
+const original=copy.textContent;
+let timer;
+copy.onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(text.value);
+    copy.textContent=copy.dataset.success;
+    clearTimeout(timer);
+    timer=setTimeout(()=>{copy.textContent=original},2200);
+  }catch{
+    text.hidden=false;
+    text.focus();
+    text.select();
+  }
+};
+if(navigator.share){
+  share.hidden=false;
+  share.onclick=async()=>{
+    try{await navigator.share({title:document.title,url:"$url"})}
+    catch(err){if(err.name!=="AbortError")copy.click()}
+  };
+}
+function checkDeadline(){
+  const deadline=byId("deadline");
+  if(deadline.hidden)return;
+  const left=Date.parse(deadline.querySelector("time").dateTime)-Date.now();
+  if(left>0){setTimeout(checkDeadline,Math.min(left,86400000));return}
+  byId("tools").hidden=true;
+  text.hidden=true;
+  byId("intro").textContent=deadline.dataset.closed;
+  byId("action").textContent=deadline.dataset.discuss+" ↗";
+  byId("evergreen").hidden=false;
+}
+checkDeadline();
+</script>
+</body>
+</html>

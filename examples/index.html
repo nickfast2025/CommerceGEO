@@ -221,6 +221,7 @@ html:lang(en) .chart h3{min-height:3.2em}
         <a href="#case-study" data-en="Inspect a Qwen decision ↓">复核一条 Qwen 推荐 ↓</a>
       </div>
       <p class="meta"><a href="https://github.com/nickfast2025/CommerceGEO/blob/main/docs/skill.md" id="skillGuide" data-en="Try the agent skill on your own shortlist ↗">用 Agent Skill 检查自己的清单 ↗</a></p>
+      <p class="small"><a href="https://nickfast2025.github.io/CommerceGEO/share/ja.html" lang="ja">日本語</a> · <a href="https://nickfast2025.github.io/CommerceGEO/share/en.html#languages" id="shareKit" data-en="Share these examples in 20 languages ↗">获取 20 种语言的推广素材 ↗</a></p>
     </div>
     <article class="card comparison-card" aria-labelledby="comparisonTitle">
       <h2 id="comparisonTitle" data-en="Compare shopping decisions">对照选购决策</h2>
@@ -711,6 +712,8 @@ el("nextBasket").onclick=()=>{
   drawBasket();
 };
 function drawPage(){
+  const kit=el("shareKit");
+  kit.href=new URL(bi("zh.html#languages","en.html#languages"),kit.href).href;
   const share=el("shareOffer");
   share.href=new URL(bi("zh.html","./"),share.href).href;
   const guide=el("skillGuide");
