@@ -15,6 +15,7 @@ from commercegeo import __version__
 from commercegeo.report import render, render_page
 from commercegeo.runner import read_run, save
 from commercegeo.scoring import evaluate
+from scripts import basket_replay
 from skills.commercegeo.scripts import audit, intake, workbook
 
 
@@ -148,6 +149,9 @@ def assemble():
     data = demo_data(main)
     data["merchant"] = merchant_demo()
     data["offers"] = offer_demo()
+    baskets = json.loads(basket_replay.FIXTURE.read_text(encoding="utf-8"))
+    data["baskets"] = [{**case, **result, "base": baskets["base"], "name": baskets["names"][case["sku"]]}
+                       for case, result in zip(baskets["cases"], basket_replay.replay(baskets), strict=True)]
     data["full"] = {
         "k": full["k"], "data_hash": full["data_hash"],
         "excluded_questions": full["excluded_questions"],

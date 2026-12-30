@@ -124,6 +124,22 @@ class SiteTests(unittest.TestCase):
             "unknown": dict(quoted=208, price=208, stock=None, status="unverified", verdict="review"),
         })
 
+    def test_basket_demo_has_ten_pairs_and_a_label_for_every_add_on(self):
+        build(self.out)
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        rows = json.loads(html.split('id="payload">')[1].split("</script>")[0])["baskets"]
+        self.assertEqual([r["after"]["verdict"] for r in rows],
+                         ["block"] * 6 + ["pass"] * 3 + ["review"])
+        self.assertIn('id="basket"', html)
+        self.assertIn('id="basketCase"', html)
+        self.assertIn('href="#basket"', html)
+        for row in rows:
+            self.assertEqual(len(row["name"]), 2)
+            self.assertTrue(all(row["name"]))
+            self.assertEqual(row["before"]["subtotal_fen"], row["after"]["subtotal_fen"])
+            self.assertEqual(row["before"]["list_verdict"], "pass")
+            self.assertEqual(row["after"]["list_verdict"], "pass")
+
     def test_share_cards_are_localized_and_point_to_the_same_issue(self):
         build(self.out)
         folder = self.out / "7"

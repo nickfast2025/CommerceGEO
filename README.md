@@ -2,11 +2,17 @@
 
 **Audit AI shopping recommendations and retest fixes.** [简体中文](README.zh-CN.md) · [Merchant guide](docs/merchant.md#english) · [Agent Skill](docs/skill.md) · [Three-model results](docs/full.md) · [Interactive report](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en)
 
+**[Poll #8 · Would you recommend a rice cooker for two based on “1.2 L” alone?](https://github.com/nickfast2025/CommerceGEO/issues/8)** React to the opening post with 👍 to recommend or 👀 to check first. First count closes January 6, 2027 at 04:21 UTC.
+
 [![Same RC-12 rice cooker. The AI quotes ¥208 and the link opens store B at ¥229. Join the discussion in issue 7.](site/price-en.png)](https://github.com/nickfast2025/CommerceGEO/issues/7)
 
 **Would you count this as a win for store A?** The AI quotes your price but sends the shopper to store B. Both stores have the same rice cooker in stock. [Tell us why in one sentence on #7](https://github.com/nickfast2025/CommerceGEO/issues/7).
 
 [Try three fictional stores](https://nickfast2025.github.io/CommerceGEO/?lang=en#offers) · [Share the image](https://nickfast2025.github.io/CommerceGEO/7/) · [Português](https://nickfast2025.github.io/CommerceGEO/7/pt.html) · [Sample JSON](skills/commercegeo/assets/offers.json) · [Download the workbench v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
+
+### Both prices match. Why is the basket ¥10 over budget?
+
+A ¥208 cooker and a ¥102 bowl set cost ¥290 with ¥20 off ¥300. Switch the second link to a store outside the promotion. Same SKUs, same prices, ¥310 total. [Try ten fictional baskets](https://nickfast2025.github.io/CommerceGEO/?lang=en#basket) · [Results and replay code](docs/basket-replay.md)
 
 ### What if the link also selects a different model?
 

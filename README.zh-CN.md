@@ -2,11 +2,17 @@
 
 **AI 导购推荐诊断与优化**　[English](README.md) · [商家试用指南](docs/merchant.md) · [安装 Agent Skill](docs/skill.zh-CN.md) · [三模型实测](docs/full.md#中文说明) · [交互报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh)
 
+**[投票 #8 · 只写 1.2 L，你会把这款电饭煲推荐给两个人吗？](https://github.com/nickfast2025/CommerceGEO/issues/8)** 在首帖点 👍 直接推荐，或点 👀 再确认。首周统计截至北京时间 2027 年 1 月 6 日 12:21。
+
 [![同一款 RC-12 电饭煲，AI 报价 208 元，点开 B 店页面为 229 元。点击参与第 7 号讨论。](site/price-zh.png)](https://github.com/nickfast2025/CommerceGEO/issues/7)
 
 **如果你是 A 店商家，这次推荐算你的吗？** 两家店卖同一款电饭煲，AI 报了你家的价格，却把买家带到 B 店。这是虚构案例，欢迎[在 #7 留一句看法](https://github.com/nickfast2025/CommerceGEO/issues/7)。
 
 [切换三家店试试](https://nickfast2025.github.io/CommerceGEO/?lang=zh#offers) · [分享这张图](https://nickfast2025.github.io/CommerceGEO/7/zh.html) · [查看样例数据](skills/commercegeo/assets/offers.json) · [下载商家检查台 v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
+
+### 单价都对，为什么整单超了 10 元？
+
+208 元的电饭煲和 102 元的碗碟套装，满 300 减 20 后是 290 元。第二件点进另一家店，型号和价格都没变，但这家店不参加活动，预计总价回到 310 元。[切换 10 组虚构清单](https://nickfast2025.github.io/CommerceGEO/?lang=zh#basket) · [复测结果和代码](docs/basket-replay.md#中文说明)
 
 ### 如果链接还选错了型号呢？
 

@@ -1,0 +1,24 @@
+{
+  "base": {"sku": "RC-12", "price": 208},
+  "names": {
+    "BOWL-SET": ["碗碟套装", "Bowl set"],
+    "STEAMER": ["蒸架", "Steaming rack"],
+    "TIMER": ["计时器", "Timer"],
+    "RICE-BIN": ["米桶", "Rice bin"],
+    "PADDLE": ["饭勺", "Rice paddle"],
+    "STRAINER": ["淘米篮", "Rice strainer"],
+    "LUNCHBOX": ["饭盒", "Lunch box"]
+  },
+  "cases": [
+    {"id": "B01", "sku": "BOWL-SET", "price": 102,   "budget": 300, "threshold": 300, "discount": 20, "seller_c_eligible": false},
+    {"id": "B02", "sku": "STEAMER",  "price": 92,    "budget": 280, "threshold": 300, "discount": 20, "seller_c_eligible": false},
+    {"id": "B03", "sku": "TIMER",    "price": 92.01, "budget": 300, "threshold": 300, "discount": 10, "seller_c_eligible": false},
+    {"id": "B04", "sku": "RICE-BIN", "price": 122,   "budget": 300, "threshold": 320, "discount": 30, "seller_c_eligible": false},
+    {"id": "B05", "sku": "PADDLE",   "price": 42,    "budget": 245, "threshold": 249, "discount": 10, "seller_c_eligible": false},
+    {"id": "B06", "sku": "STRAINER", "price": 91.99, "budget": 299, "threshold": 299, "discount": 1,  "seller_c_eligible": false},
+    {"id": "B07", "sku": "STEAMER",  "price": 92,    "budget": 300, "threshold": 300, "discount": 20, "seller_c_eligible": false},
+    {"id": "B08", "sku": "LUNCHBOX", "price": 72,    "budget": 300, "threshold": 250, "discount": 10, "seller_c_eligible": false},
+    {"id": "B09", "sku": "BOWL-SET", "price": 102,   "budget": 300, "threshold": 208, "discount": 20, "seller_c_eligible": false},
+    {"id": "B10", "sku": "BOWL-SET", "price": 102,   "budget": 300, "threshold": 300, "discount": 20, "seller_c_eligible": null}
+  ]
+}

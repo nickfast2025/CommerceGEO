@@ -178,6 +178,14 @@ html:lang(en) .chart h3{min-height:3.2em}
 .offer-values dt{font-size:13px;color:var(--sub)}
 .offer-values dd{font-size:clamp(15px,2.1vw,22px);font-weight:650;margin:0}
 .offer-values .failed{color:var(--red)}
+#basket{padding:32px 0}
+#basket h2{margin:6px 0}
+#basket .merchant-grid{margin:0;align-items:center}
+#basket .actions{flex-wrap:nowrap}
+#basket select{flex:1;min-width:0;max-width:320px;font:inherit;padding:9px;color:var(--ink);background:#fff;border:1px solid #80afa6;border-radius:8px}
+#basketTerms{font-weight:600;margin-top:12px}
+#basket .card{background:white}
+#basketTotal td{font-size:17px;font-weight:700}
 @media(max-width:880px){.merchant-grid{gap:3%;grid-template-columns:.9fr 1.1fr}.merchant-grid .card{padding:14px}}
 @media(max-width:760px){
   #merchant{padding:25px 0}.merchant-grid{grid-template-columns:1fr;gap:18px;margin:18px 0 10px}
@@ -275,7 +283,7 @@ html:lang(en) .chart h3{min-height:3.2em}
       </article>
     </div>
     <p class="small" data-en="This exercise keeps both AI cards in their original order. It checks product and link details locally. Measuring a ranking change requires a new answer.">模拟只核对商品资料和链接。两张推荐卡的顺序保持不变，判断排名变化需要重新采集 AI 回答。</p>
-    <p class="small"><a href="https://github.com/nickfast2025/CommerceGEO/issues/8" data-en="Is 1.2 L enough evidence for two servings? Discuss on GitHub ↗">只写 1.2 L，够不够证明适合两人？去 GitHub 讨论 ↗</a></p>
+    <p class="small"><a href="https://github.com/nickfast2025/CommerceGEO/issues/8" data-en="Would you recommend 1.2 L for two? Vote on GitHub #8 · 👍 yes / 👀 check first ↗">只写 1.2 L，你会推荐给两个人吗？去 GitHub #8 投票 · 👍 直接推荐 / 👀 再确认 ↗</a></p>
     <a class="small" href="#offers" data-en="Check prices across stores ↓">继续核对各店报价 ↓</a>
   </div></section>
   <section class="band" id="offers" aria-labelledby="offersTitle"><div class="wrap">
@@ -303,8 +311,36 @@ html:lang(en) .chart h3{min-height:3.2em}
     <div class="actions small">
       <a href="https://github.com/nickfast2025/CommerceGEO/issues/7" data-en="Who gets credit? Reply on GitHub #7 ↗">这次推荐算谁的？去 GitHub #7 留一句 ↗</a>
       <a href="https://nickfast2025.github.io/CommerceGEO/7/" id="shareOffer" data-en="Share the price comparison ↗">分享这张比价图 ↗</a>
+      <a href="#basket" data-en="Check a two-item budget ↓">继续核对两件商品的总价 ↓</a>
     </div>
   </div></section>
+  <section class="wrap" id="basket" aria-labelledby="basketTitle">
+    <div class="merchant-grid">
+      <div>
+        <div class="kicker" data-en="BASKET REPLAY · 10 FICTIONAL CASES">跨店满减复测 · 10 组虚构案例</div>
+        <h2 id="basketTitle" data-en="Same prices. Still within budget?">单价没变，整单还在预算内吗？</h2>
+        <p class="hint" data-en="Keep the cooker from A. Switch the second item from B to C. Both items are in stock at the same prices. Only participating stores count toward the discount.">电饭煲在 A 店买，第二件从 B 店换到 C 店。两件商品各买一件，型号、价格和库存不变。只有参加活动的店铺才计入满减。</p>
+        <div class="actions">
+          <select id="basketCase" aria-label="选择购物清单" data-aria-en="Select a basket"></select>
+          <button id="nextBasket" data-en="Next case →">下一组 →</button>
+        </div>
+        <p id="basketTerms"></p>
+        <p class="hint" id="basketItems"></p>
+      </div>
+      <div class="card" role="status" aria-atomic="true">
+        <table aria-labelledby="basketTitle">
+          <thead><tr><th scope="col" data-en="Stores">店铺组合</th><th scope="col">A + B</th><th scope="col">A + C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-en="Subtotal">商品合计</th><td id="grossB"></td><td id="grossC"></td></tr>
+            <tr><th scope="row" data-en="Eligible spend">计入满减</th><td id="qualB"></td><td id="qualC"></td></tr>
+            <tr><th scope="row" data-en="Discount">减免金额</th><td id="saveB"></td><td id="saveC"></td></tr>
+            <tr id="basketTotal"><th scope="row" data-en="Estimated total">预计总价</th><td id="totalB"></td><td id="totalC"></td></tr>
+          </tbody>
+        </table>
+        <p id="basketStatus" class="result"></p>
+      </div>
+    </div>
+  </section>
   <section class="wrap hero case-study" id="case-study">
     <div>
       <div class="kicker"><b data-en="SINGLE MODEL · QWEN2.5 3B">单模型案例 · QWEN2.5 3B</b> <span id="version"></span></div>
@@ -582,6 +618,50 @@ function drawOffers(){
   }[offer.status]);
 }
 for(const button of stores) button.onclick=()=>{seller=button.dataset.seller;drawOffers()};
+const basketCase=el("basketCase");
+const yuan=fen=>"¥"+(fen/100).toFixed(fen%100?2:0);
+function labelBaskets(){
+  data.baskets.forEach((row,i)=>{
+    const label=row.id+" · "+bi(...row.name);
+    if(basketCase.options[i])basketCase.options[i].textContent=label;
+    else basketCase.add(new Option(label,row.id));
+  });
+}
+function drawBasket(){
+  const row=data.baskets[basketCase.selectedIndex], after=row.after;
+  const budget=yuan(row.budget_fen);
+  put("basketTerms",bi("预算 "+budget+" · 满 ¥"+row.threshold+" 减 ¥"+row.discount,
+      "Budget "+budget+" · Save ¥"+row.discount+" on ¥"+row.threshold+" or more"));
+  put("basketItems",row.base.sku+" ¥"+row.base.price+" + "+row.sku+" ¥"+row.price);
+  for(const [key,state] of [["B",row.before],["C",after]]){
+    const unknown=bi("待核实","Unknown");
+    put("gross"+key,yuan(state.subtotal_fen));
+    put("qual"+key,state.uncertain_fen?unknown:yuan(state.eligible_fen));
+    put("save"+key,state.total_fen===null?unknown:yuan(state.subtotal_fen-state.total_fen));
+    put("total"+key,state.total_fen===null?unknown:yuan(state.total_fen));
+  }
+  el("totalC").className={pass:"edited",block:"failed",review:"review"}[after.verdict];
+  let note;
+  if(after.total_fen===null){
+    const [low,high]=after.bounds_fen.map(yuan);
+    note=bi("C 店是否参加活动未知。参加要付 "+low+"，不参加要付 "+high+"。",
+            "Check store C. The total is "+low+" if it participates and "+high+" otherwise.");
+  }else{
+    const delta=after.total_fen-row.budget_fen;
+    const change=after.total_fen===row.before.total_fen
+      ?bi("A 店单独达到门槛，优惠保留。","Store A alone qualifies. The discount stays. ")
+      :bi("换到 C 店后无满减。","No discount with C. ");
+    note=change+(delta>0?bi("超出预算 "+yuan(delta)+"。","Over budget by "+yuan(delta)+".")
+      :delta===0?bi("刚好用完预算。","Exactly on budget.")
+      :bi("预算还剩 "+yuan(-delta)+"。",yuan(-delta)+" under budget."));
+  }
+  showVerdict("basketStatus",after.verdict,note);
+}
+basketCase.onchange=drawBasket;
+el("nextBasket").onclick=()=>{
+  basketCase.selectedIndex=(basketCase.selectedIndex+1)%data.baskets.length;
+  drawBasket();
+};
 function drawPage(){
   const share=el("shareOffer");
   share.href=new URL(bi("zh.html","./"),share.href).href;
@@ -604,6 +684,8 @@ function drawPage(){
   drawFull();
   drawMerchant();
   drawOffers();
+  labelBaskets();
+  drawBasket();
   drawCase();
   drawChecks();
   el("chart").replaceChildren();
