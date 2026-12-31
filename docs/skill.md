@@ -1,4 +1,6 @@
-# CommerceGEO Agent Skill · v0.3.0
+# CommerceGEO Agent Skill · v0.4.0
+
+[Check offers without installing](https://nickfast2025.github.io/CommerceGEO/check.html?lang=en) · [12 real-model exercises and scoring](rice.md)
 
 [简体中文](skill.zh-CN.md) · [Merchant guide](merchant.md#english) · [Source](../skills/commercegeo/SKILL.md) · [Benchmark](../README.md)
 
@@ -6,7 +8,7 @@ An AI card quotes 208 for a rice cooker. Its link opens the same model at 229. C
 
 ## Install the GitHub release
 
-Extract [commercegeo-skill-v0.3.0.zip](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip) and open `commercegeo/`. This full package supports both local browser checks and agent chat. It contains `SKILL.md`, scripts and samples. The [older v0.2.0 ZIP](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip) supports chat-based checks only.
+Extract [commercegeo-skill-v0.4.0.zip](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.4.0/commercegeo-skill-v0.4.0.zip) and open `commercegeo/`. This full package supports both local browser checks and agent chat. It contains `SKILL.md`, scripts and samples. The [older v0.2.0 ZIP](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip) supports chat-based checks only.
 
 Run commands from the directory containing `SKILL.md` with Python 3.11+ and its standard library. On macOS or Linux, use `python3` if needed. In chat, the agent needs access to Python and the bundled files. An [optional flat chat archive](#reproduce-the-release-checks) can be built from source.
 
@@ -91,12 +93,12 @@ Creating the database requires a local disk with hard-link support. The second c
 
 ## Reproduce the release checks
 
-From the repository root, run the tests and build the full GitHub package. The optional final command builds `commercegeo-agensi-v0.3.0.zip` locally for clients that expect `SKILL.md` at the ZIP root. Keep `scripts/`, `assets/` and `references/` beside it. This chat build omits the browser UI.
+From the repository root, run the tests and build the full GitHub package. The optional final command builds `commercegeo-agensi-v0.4.0.zip` locally for clients that expect `SKILL.md` at the ZIP root. Keep `scripts/`, `assets/` and `references/` beside it. This chat build omits the browser UI.
 
 ```sh
 python -B -X utf8 -m unittest tests.test_skill tests.test_skill_package tests.test_skill_replay tests.test_offers tests.test_offer_input tests.test_merchant_history -v
-python -B -X utf8 scripts/package_skill.py --out runs/commercegeo-skill-v0.3.0.zip
-python -B -X utf8 scripts/package_skill.py --agensi --out runs/commercegeo-agensi-v0.3.0.zip
+python -B -X utf8 scripts/package_skill.py --out runs/commercegeo-skill-v0.4.0.zip
+python -B -X utf8 scripts/package_skill.py --agensi --out runs/commercegeo-agensi-v0.4.0.zip
 ```
 
 The replay compares eligibility, expected action, whole-list decisions, rank and claim counts against the original scorer for **531 valid answers** from 540 recorded slots. Nine invalid responses are counted separately. The original paired comparison still uses 22 complete questions. The packages exclude recorded run archives, local settings and observation databases.

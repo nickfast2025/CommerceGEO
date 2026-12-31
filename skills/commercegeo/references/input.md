@@ -47,6 +47,8 @@ Supply a nonempty `products` array with unique, case-sensitive string SKUs and a
 | stock | Always required | Boolean, true for available |
 | price | max_price | Positive number in the same currency and market |
 | min_people, max_people | people | Positive integers. Both ends must cover the buyer's group size. |
+| raw_rice_cups | min_raw_rice_cups | Positive capacity in 180 mL measures of raw short-grain white rice. Never infer diners. |
+| power_w | max_power_w | Positive rated power in watts for the exact model and market |
 | ram_gb | min_ram_gb | Positive integer, installed RAM in GB |
 | weight_g | max_weight_g | Positive integer, device weight in grams |
 | upgradeable | upgradeable | Boolean, RAM expansion supported |

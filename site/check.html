@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CommerceGEO · Offer check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#153331;background:#f3f6f3}
+[hidden]{display:none!important}header{background:#fff;border-bottom:1px solid #dbe3df}
+header>div,main,footer{max-width:1160px;margin:auto;padding:0 28px}
+header>div,.row,nav,.controls,.tabbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{padding-block:15px}a{color:#06695c;text-underline-offset:4px}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:760;text-decoration:none;color:#123b35;display:flex;gap:9px;align-items:center}
+.brand:before{content:"";width:26px;height:26px;background:linear-gradient(to top,#14ab86 0 26%,transparent 26% 37%,#087965 37% 64%,transparent 64% 75%,#114a40 75%);border-radius:5px;transform:skew(-12deg)}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0;border:1px solid #c7d6ce;background:white;border-radius:9px;padding:9px 12px}
+button,summary,select{cursor:pointer}button{color:#115e51;font-weight:650;font-size:14px}
+button:hover,button[aria-pressed=true]{background:#e1f4ec;border-color:#0c7964}
+:focus-visible{outline:3px solid #19b997;outline-offset:3px}
+button.primary{background:#096c59;color:white;border-color:#096c59}button.primary:hover{background:#035345}
+.tabbar{justify-content:start;gap:0;background:#e3eae4;border-radius:12px;padding:4px;display:inline-flex;margin-top:28px}
+.tabbar button{background:none;border:0;color:#42645a;padding:9px 18px}
+.tabbar button[aria-pressed=true]{background:#fff;color:#134c42;box-shadow:0 2px 6px #12433515}
+h1{font-size:clamp(26px,3.5vw,39px);line-height:1.19;margin:22px 0 8px;letter-spacing:-.03em}
+h2{margin:0;font-size:20px;line-height:1.4}p{margin:0 0 16px}h3{font-size:16px;margin:0 0 5px}
+.muted,footer,small{color:#506c65;font-size:14px}.board{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px;align-items:start;margin-top:24px}
+.panel,.result{border:1px solid #dce5df;border-radius:18px;background:white;padding:24px;min-width:0}
+.panel+.panel{margin-top:14px}
+label{display:grid;gap:5px;font-size:14px;font-weight:580;color:#39584e}
+input,select,textarea{color:#133e36;font-size:16px;width:100%;font-weight:460}
+header select{font-size:14px;width:auto}.grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.controls{justify-content:start}.small{font-size:13px}.kicker{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:1px;color:#0a735e}
+.fields{margin:19px 0 0;padding-top:17px;border-top:1px solid #e2e8e5}.fields h3{margin:0 0 12px}
+.stock{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.stock select{width:55%}
+#cards{margin:14px 0}details{margin-top:16px}summary{color:#086654;font-size:14px;font-weight:650}
+textarea{margin:8px 0;font:14px/1.5 ui-monospace,monospace;resize:vertical}
+#message{color:#9d362e;margin:8px 0}.result{padding:0;overflow:hidden;position:sticky;top:16px}
+.band{padding:23px 24px;background:#0e3e37;color:white}.band small{color:#c3e4d8}
+.band h2{font-size:26px;margin:6px 0}.band .sign{color:#a6f1ce}.band.block .sign{color:#ffc3a4}.band.review .sign{color:#ffe3a7}
+#list{max-height:49vh;overflow:auto;padding:0 22px}
+.check{padding:17px 0 16px;overflow-wrap:anywhere}.check+.check{border-top:1px solid #e3eae4}
+.check strong{font-size:15px}.tag{display:inline-block;color:#09654d;font-size:13px;background:#e1f6ec;border-radius:7px;padding:4px 8px;font-weight:650}
+.block .tag,.tag.block{background:#ffede5;color:#a83e1b}.review .tag,.tag.review{background:#fff3d9;color:#825614}
+.check p{margin:9px 0 0;font-size:14px}.check small{display:block;margin-top:3px}
+#export{width:100%}.base{padding:16px 22px;background:#fafbf9;border-top:1px solid #e3eae4}
+.base small{display:block;margin-top:7px}footer{padding-block:29px 35px}
+#question{font-size:23px;line-height:1.45;margin:18px 0}#proof{margin-top:20px;padding:17px;background:#f2f7f4;border-radius:11px}
+#proof p{margin:8px 0 0}.fact{border-top:1px solid #e3eae4;padding:14px 0}.fact strong{font-variant-numeric:tabular-nums}
+#progress{height:6px;width:100%;border-radius:9px;background:#e5eae4;overflow:hidden;margin:14px 0}#fill{height:100%;background:#109675}
+#quiz .controls{margin-top:18px}#quiz .row{margin-bottom:10px}
+button:disabled{opacity:.58;cursor:default}
+button[aria-pressed=true]:disabled{opacity:1}
+@media(min-width:851px){.row.fields{display:none}}
+@media(max-width:850px){.board{grid-template-columns:1fr}.result{position:static}#list{max-height:none}.panel{padding:19px}header>div,main,footer{padding-inline:18px}}
+@media(max-width:520px){.brand{font-size:17px}.brand:before{height:20px;width:20px}header select{padding:7px;max-width:118px}.tabbar{margin-top:18px;flex-wrap:nowrap}.tabbar button{padding:8px 11px}.grid{grid-template-columns:1fr 1fr}.grid label:first-child{grid-column:span 2}.controls{gap:8px}button{padding:9px}.panel{padding:16px}.board{gap:16px;margin-top:16px}.fields{margin-top:14px}.row{gap:8px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="brand" href="index.html" id="home">CommerceGEO</a>
+<select id="lang" aria-label="Language"><option data-lang="en" value="en">English</option><option data-lang="zh" value="zh">简体中文</option><option value="ja">日本語</option><option value="pt">Português (BR)</option></select>
+</div></header>
+<main>
+<nav class="tabbar"><button id="auditTab" data-i="audit"></button><button id="quizTab" data-i="quiz"></button></nav>
+<section id="audit">
+<h1 data-i="title"></h1><p class="muted" data-i="description"></p>
+<div class="board">
+<div>
+<div class="panel">
+<div class="row"><h2 data-i="input"></h2><div class="controls"><button id="reset" data-i="sample"></button><button id="clear" data-i="clear"></button></div></div>
+<div class="row fields"><small id="mini" aria-live="polite"></small><button id="jump" data-i="show"></button></div>
+<div class="controls fields"><label><span data-i="currency"></span><select id="currency"><option>CNY</option><option>USD</option><option>JPY</option><option>BRL</option><option>EUR</option><option>GBP</option><option>INR</option></select></label>
+<label><span data-i="budget"></span><input id="budget" inputmode="decimal" maxlength="18" autocomplete="off"></label></div>
+<details id="bulk"><summary data-i="bulk"></summary><small data-i="instructions"></small>
+<textarea rows="3" id="paste" aria-label="TSV" placeholder="RC-12&#9;A&#9;208&#9;RC-12&#9;B&#9;229&#9;1" spellcheck="false" autocomplete="off" maxlength="50000"></textarea>
+<button id="import" data-i="import"></button><div id="message" role="alert"></div></details>
+</div>
+<div id="cards"></div>
+<div class="controls"><button id="add" data-i="add"></button><button id="show" class="primary" data-i="show"></button></div>
+</div>
+<aside class="result" id="result" tabindex="-1">
+<div id="summary" aria-live="polite"></div><div id="list"></div>
+<div class="base"><button id="export" data-i="export"></button><small data-i="private"></small></div>
+</aside>
+</div>
+</section>
+<section hidden id="quiz">
+<h1 data-i="challenge"></h1><p class="muted" data-i="intro"></p>
+<div class="board"><div class="panel">
+<div class="row"><strong id="counter" class="kicker"></strong><span id="score"></span></div>
+<div id="progress"><div id="fill"></div></div>
+<h2 id="question"></h2>
+<div id="choice" class="controls"><button data-answer="pass" data-i="pass"></button><button data-answer="block" data-i="block"></button><button data-answer="review" data-i="review"></button></div>
+<div id="proof" aria-live="polite" hidden></div>
+<div class="row controls"><button id="prev" data-i="prev"></button><button id="next" data-i="next" class="primary"></button><button id="restart" data-i="restart"></button></div>
+</div>
+<aside class="panel"><p class="kicker">ZOJIRUSHI · US</p><h2 id="model"></h2><div id="facts"></div><p class="muted" data-i="measure"></p>
+<a id="source" data-i="source" target="_blank" rel="noreferrer"></a>
+<div class="controls"><button id="sheet" data-i="sheet"></button></div>
+</aside>
+</div></section>
+<noscript>Enable JavaScript to run the checker locally.</noscript>
+</main>
+<footer><span data-i="local"></span> · CommerceGEO v0.4.0</footer>
+<script type="application/json" id="translations">__COPY__</script>
+<script type="application/json" id="rice">__RICE__</script>
+<script>
+__SCRIPT__
+</script>
+</body></html>

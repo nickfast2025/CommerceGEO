@@ -17,6 +17,7 @@ class ReleasePackageTests(unittest.TestCase):
         self.out = Path(temp.name).resolve() / "dist"
         self.files = {
             "commercegeo/__init__.py": b'__version__ = "0.3.0"\n',
+            "LICENSE": b"MIT License", "NOTICE.md": b"Scope",
             "examples/l01-review.html": b"source only",
             **{f"examples/{k}": k.encode() for k in release.PAGES},
             **{f"skills/commercegeo/{k}": k.encode() for k in package_skill.FILES},
@@ -43,9 +44,10 @@ class ReleasePackageTests(unittest.TestCase):
                              {"CommerceGEO/" + k: v for k, v in self.files.items()})
         with ZipFile(self.out / demo) as archive:
             self.assertCountEqual(archive.namelist(), ["index.html", "full.html", "report.html",
-                                                      "comparison.html", "pilot.html"])
+                                                      "comparison.html", "pilot.html", "check.html",
+                                                      "LICENSE", "NOTICE.md"])
             for name in archive.namelist():
-                self.assertEqual(archive.read(name), self.files["examples/" + name])
+                self.assertEqual(archive.read(name), self.files["examples/" + name if name.endswith(".html") else name])
         with ZipFile(self.out / skill) as archive:
             self.assertCountEqual(archive.namelist(), ["commercegeo/" + k for k in package_skill.FILES])
             self.assertEqual(archive.read("commercegeo/scripts/history.py"), b"scripts/history.py")

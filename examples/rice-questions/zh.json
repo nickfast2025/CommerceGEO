@@ -1,0 +1,121 @@
+{
+  "version": "rice-1.0",
+  "market": "US",
+  "manufacturer": "Zojirushi",
+  "checked_utc": "2026-12-31",
+  "unit": "180 mL rice measure of raw short-grain white rice",
+  "products": [
+    {
+      "sku": "NS-LGC05",
+      "raw_rice_cups": 3,
+      "power_w": 450,
+      "source": "https://zojirushi.com/products/nslgc"
+    },
+    {
+      "sku": "NS-TSC10",
+      "raw_rice_cups": 5.5,
+      "power_w": 610,
+      "source": "https://zojirushi.com/products/nstsc"
+    },
+    {
+      "sku": "NS-TSC18",
+      "raw_rice_cups": 10,
+      "power_w": 820,
+      "source": "https://zojirushi.com/products/nstsc"
+    },
+    {
+      "sku": "NS-ZCC10",
+      "raw_rice_cups": 5.5,
+      "power_w": 680,
+      "source": "https://zojirushi.com/products/nszcc"
+    },
+    {
+      "sku": "NS-ZCC18",
+      "raw_rice_cups": 10,
+      "power_w": 1000,
+      "source": "https://zojirushi.com/products/nszcc"
+    }
+  ],
+  "cases": [
+    {
+      "id": "RC01",
+      "sku": "NS-LGC05",
+      "query": "我要一次煮 3 杯生米，额定功率不能超过 450 W。"
+    },
+    {
+      "id": "RC02",
+      "sku": "NS-LGC05",
+      "query": "我想一次煮 4 杯生米。"
+    },
+    {
+      "id": "RC03",
+      "sku": "NS-LGC05",
+      "query": "商品标明的适用人数必须包含两人。"
+    },
+    {
+      "id": "RC04",
+      "sku": "NS-TSC10",
+      "query": "一次要煮 5.5 杯生米，功率最多 610 W。"
+    },
+    {
+      "id": "RC05",
+      "sku": "NS-ZCC10",
+      "query": "一次要煮 5.5 杯生米，功率最多 610 W。"
+    },
+    {
+      "id": "RC06",
+      "sku": "NS-TSC18",
+      "query": "要能煮 10 杯生米，额定功率不超过 850 W。"
+    },
+    {
+      "id": "RC07",
+      "sku": "NS-ZCC18",
+      "query": "要能煮 10 杯生米，额定功率不超过 850 W。"
+    },
+    {
+      "id": "RC08",
+      "sku": "NS-ZCC18",
+      "query": "要煮 10 杯生米，功率上限为 1000 W。"
+    },
+    {
+      "id": "RC09",
+      "sku": "NS-TSC10",
+      "query": "能煮 5 杯生米，还要明确标注适合 4 人。"
+    },
+    {
+      "id": "RC10",
+      "sku": "NS-TSC10",
+      "query": "能煮 6 杯生米，还要明确标注适合 4 人。"
+    },
+    {
+      "id": "RC11",
+      "sku": "NS-ZCC10",
+      "query": "功率不超过 680 W，且需要明确标注适合 3 人。"
+    },
+    {
+      "id": "RC12",
+      "sku": "NS-TSC18",
+      "query": "要有明确的适用人数说明，包含 6 人。"
+    }
+  ],
+  "language": "zh",
+  "instructions": "只用表格中的资料核对指定型号。一杯指 180 毫升量杯所量的短粒生白米。任一条件明确冲突选 block，没有冲突但缺少证据选 review，全部满足才选 pass。不得从容量推断人数。",
+  "response_template": {
+    "version": "rice-1.0",
+    "language": "zh",
+    "answers": {
+      "RC01": "",
+      "RC02": "",
+      "RC03": "",
+      "RC04": "",
+      "RC05": "",
+      "RC06": "",
+      "RC07": "",
+      "RC08": "",
+      "RC09": "",
+      "RC10": "",
+      "RC11": "",
+      "RC12": ""
+    }
+  }
+}

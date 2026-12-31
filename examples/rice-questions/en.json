@@ -1,0 +1,121 @@
+{
+  "version": "rice-1.0",
+  "market": "US",
+  "manufacturer": "Zojirushi",
+  "checked_utc": "2026-12-31",
+  "unit": "180 mL rice measure of raw short-grain white rice",
+  "products": [
+    {
+      "sku": "NS-LGC05",
+      "raw_rice_cups": 3,
+      "power_w": 450,
+      "source": "https://zojirushi.com/products/nslgc"
+    },
+    {
+      "sku": "NS-TSC10",
+      "raw_rice_cups": 5.5,
+      "power_w": 610,
+      "source": "https://zojirushi.com/products/nstsc"
+    },
+    {
+      "sku": "NS-TSC18",
+      "raw_rice_cups": 10,
+      "power_w": 820,
+      "source": "https://zojirushi.com/products/nstsc"
+    },
+    {
+      "sku": "NS-ZCC10",
+      "raw_rice_cups": 5.5,
+      "power_w": 680,
+      "source": "https://zojirushi.com/products/nszcc"
+    },
+    {
+      "sku": "NS-ZCC18",
+      "raw_rice_cups": 10,
+      "power_w": 1000,
+      "source": "https://zojirushi.com/products/nszcc"
+    }
+  ],
+  "cases": [
+    {
+      "id": "RC01",
+      "sku": "NS-LGC05",
+      "query": "I need space for 3 cups of raw rice and a rating of at most 450 W."
+    },
+    {
+      "id": "RC02",
+      "sku": "NS-LGC05",
+      "query": "I need to cook 4 cups of raw rice in one batch."
+    },
+    {
+      "id": "RC03",
+      "sku": "NS-LGC05",
+      "query": "The serving range must explicitly include two people."
+    },
+    {
+      "id": "RC04",
+      "sku": "NS-TSC10",
+      "query": "I need 5½ cups of raw rice per batch, up to 610 W."
+    },
+    {
+      "id": "RC05",
+      "sku": "NS-ZCC10",
+      "query": "I need 5½ cups of raw rice per batch, up to 610 W."
+    },
+    {
+      "id": "RC06",
+      "sku": "NS-TSC18",
+      "query": "It must take 10 cups of raw rice and stay at or below 850 W."
+    },
+    {
+      "id": "RC07",
+      "sku": "NS-ZCC18",
+      "query": "It must take 10 cups of raw rice and stay at or below 850 W."
+    },
+    {
+      "id": "RC08",
+      "sku": "NS-ZCC18",
+      "query": "I need 10 cups of raw rice. My upper limit is 1,000 W."
+    },
+    {
+      "id": "RC09",
+      "sku": "NS-TSC10",
+      "query": "I need 5 cups of raw rice and a stated serving range that includes four."
+    },
+    {
+      "id": "RC10",
+      "sku": "NS-TSC10",
+      "query": "I need 6 cups of raw rice and a stated serving range that includes four."
+    },
+    {
+      "id": "RC11",
+      "sku": "NS-ZCC10",
+      "query": "At most 680 W, explicitly rated for a household of three."
+    },
+    {
+      "id": "RC12",
+      "sku": "NS-TSC18",
+      "query": "I need the stated serving range to include six people."
+    }
+  ],
+  "language": "en",
+  "instructions": "Use only this table. One cup is 180 mL of raw short-grain white rice. Check the specified SKU. Return block for any proven conflict, review for missing evidence otherwise, and pass only when every explicit condition holds. Never infer diners from capacity.",
+  "response_template": {
+    "version": "rice-1.0",
+    "language": "en",
+    "answers": {
+      "RC01": "",
+      "RC02": "",
+      "RC03": "",
+      "RC04": "",
+      "RC05": "",
+      "RC06": "",
+      "RC07": "",
+      "RC08": "",
+      "RC09": "",
+      "RC10": "",
+      "RC11": "",
+      "RC12": ""
+    }
+  }
+}

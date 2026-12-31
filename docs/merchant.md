@@ -1,6 +1,14 @@
 # CommerceGEO 商家检查台
 
-[下载本地版 v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)。使用 Python 3.11 或更高版本，无需安装第三方依赖。以下路径以仓库根目录为准。解压独立包后，从包含 `SKILL.md` 的目录运行，省略命令中的 `skills/commercegeo/`。
+[免安装核对自己的推荐卡](https://nickfast2025.github.io/CommerceGEO/check.html?lang=zh) · [网页范围与四语题库](rice.md)
+
+点击“清空，填自己的”，按同一市场、币种和优惠条件填入实际观察。也可以从表格粘贴七列，不含标题行，列间用制表符。每行依次是推荐 SKU、推荐店铺、推荐价、默认选中 SKU、落地店铺、页面价、该款在该店的库存。库存填 1、0 或 ?，其他未知字段留空。价格只填数字和小数点，不加千位分隔符。示例预算不会带入粘贴的新清单。
+
+网页将店铺变化作为需要修正的差异。预算按单件核对，留空则跳过。点击下载的 JSON 包含原始输入，分享前请脱敏。网页不会抓取链接或核实店铺后台，也不检查跨店优惠、适用人数或其他未输入的属性。
+
+## 本地完整版
+
+[下载本地版 v0.4.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.4.0/commercegeo-skill-v0.4.0.zip)。使用 Python 3.11 或更高版本，无需安装第三方依赖。以下路径以仓库根目录为准。解压独立包后，从包含 `SKILL.md` 的目录运行，省略命令中的 `skills/commercegeo/`。
 
 ## 打开与试用
 
@@ -12,7 +20,7 @@ python -B -X utf8 skills/commercegeo/scripts/workbench.py --open
 
 首次打开会显示虚构的电饭煲示例。点击「下载模板」可得到同一案例的 Excel 表格。刷新页面会重新加载示例。如需留存，请先导出报告。关闭启动窗口或按 Ctrl+C 可停止服务。导出文件包含输入的结构化数据，分享前请脱敏。
 
-也可以先试[无需安装的交互演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh#merchant)。在线版只使用虚构商品，本地版可以检查你自己的资料。
+也可以先试[无需安装的交互演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh#merchant)。[网页快速核对](https://nickfast2025.github.io/CommerceGEO/check.html?lang=zh)可以直接填写自己的推荐卡和页面观测。需要查商品目录、导入 Excel 或复测历史时请用本地版。
 
 ### 用同一条需求复测
 
@@ -84,7 +92,9 @@ RC-20，价格 239 元，有货
 
 ## English
 
-[Download the v0.3.0 workbench](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip). From the extracted `commercegeo` directory, omit the `skills/commercegeo/` prefix in the commands below.
+[Check your own offers in a browser](https://nickfast2025.github.io/CommerceGEO/check.html?lang=en). Start blank or paste up to 50 rows of seven tab-separated columns without a header. Enter the recommended SKU, seller and price, followed by the actual selected SKU, seller, price and stock (1, 0 or ?). Keep the same currency, market and discounts. Leave unknown cells blank. A different seller counts as a discrepancy. Budget is optional and applies to individual items. The export includes what you enter. The page does not fetch the link, verify catalog truth, or check other requirements. Use the local workbench for product facts, Excel and history.
+
+[Download the v0.4.0 workbench](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.4.0/commercegeo-skill-v0.4.0.zip). From the extracted `commercegeo` directory, omit the `skills/commercegeo/` prefix in the commands below.
 
 Open the local UI with the command above, or run these commands for an English report. The first creates a new sample file. The second checks it against the same scoring logic as the browser.
 

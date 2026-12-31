@@ -15,6 +15,7 @@ from scripts.package_skill import package
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
+    "LICENSE", "NOTICE.md", "assets/rice.json", "scripts/ricebench.py",
     "SKILL.md", "agents/openai.yaml", "scripts/audit.py", "scripts/compare.py",
     "references/input.md", "assets/laptop.json", "assets/earbuds.json", "assets/variants.json",
     "assets/offers.json",

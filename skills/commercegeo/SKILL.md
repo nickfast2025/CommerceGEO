@@ -46,6 +46,12 @@ Only the full local ZIP includes the browser console. On the user's computer, `p
 
 If Python is unavailable, label a manual review as such. Check parser warnings and any unhandled requirements against the original input before reporting a pass.
 
+## Rice cooker specifications · 电饭煲规格
+
+Use `min_raw_rice_cups` for capacity in 180 mL measures of raw short-grain white rice and `max_power_w` for rated watts. Do not infer portions from cups. Only use these fields in structured JSON. The ordinary purchase audit still requires stock.
+
+For an exercise, run `python -B -X utf8 scripts/ricebench.py --questions en` (or zh, ja, pt). Present only the exported questions and product table. Keep labels hidden until the answers are recorded. Grade the completed response template with `python -B -X utf8 scripts/ricebench.py --grade answers.json`. Report case IDs and unsupported passes. These exercises compare published specifications only. Do not present a reference replay as a model run or an independent review.
+
 ## Report the decision · 给出结论
 
 Lead with the shopper's next action and any release blockers. Cite SKU-level values for disqualifications and missing evidence. For each answer, separate target rank, whole-list compliance, verified claims out of claims made, and observed landing SKU and price. Mark absent observations as unchecked. Review prose separately.

@@ -1,4 +1,6 @@
-# CommerceGEO 导购检查技能 · v0.3.0
+# CommerceGEO 导购检查技能 · v0.4.0
+
+[浏览器免安装核对](https://nickfast2025.github.io/CommerceGEO/check.html?lang=zh) · [12 道真实型号练习与评分](rice.md)
 
 [English](skill.md) · [商家检查台指南](merchant.md) · [技能源码](../skills/commercegeo/SKILL.md) · [评测项目](../README.zh-CN.md)
 
@@ -6,7 +8,7 @@ AI 推荐一台 208 元的电饭煲，点开却要 229 元，型号也没选错�
 
 ## 安装 GitHub 发布版
 
-解压 [commercegeo-skill-v0.3.0.zip](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)，打开 `commercegeo/`。这个完整包支持本地浏览器检查和 Agent 对话，内含 `SKILL.md`、脚本和示例。沿用早期流程的用户也可以下载[仅支持对话检查的旧版 v0.2.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip)。
+解压 [commercegeo-skill-v0.4.0.zip](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.4.0/commercegeo-skill-v0.4.0.zip)，打开 `commercegeo/`。这个完整包支持本地浏览器检查和 Agent 对话，内含 `SKILL.md`、脚本和示例。沿用早期流程的用户也可以下载[仅支持对话检查的旧版 v0.2.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.2.0/commercegeo-skill-v0.2.0.zip)。
 
 在包含 `SKILL.md` 的目录打开终端，使用 Python 3.11 或更高版本，只需标准库。macOS 和 Linux 上可按实际情况将 `python` 换成 `python3`。对话检查需要 Agent 能运行 Python 并读取随包文件。若客户端要求 `SKILL.md` 位于 ZIP 根目录，可[从源码单独生成聊天包](#复验发布包)。
 
@@ -100,12 +102,12 @@ python -B -X utf8 scripts/history.py demo.sqlite --id 1
 
 ## 复验发布包
 
-在仓库根目录运行测试并生成 GitHub 完整包。最后一条为可选命令，在本地生成 `commercegeo-agensi-v0.3.0.zip` 以兼容要求 `SKILL.md` 位于 ZIP 根目录的客户端。该聊天包不含浏览器界面，请将 `scripts/`、`assets/`、`references/` 与 `SKILL.md` 一起保留。
+在仓库根目录运行测试并生成 GitHub 完整包。最后一条为可选命令，在本地生成 `commercegeo-agensi-v0.4.0.zip` 以兼容要求 `SKILL.md` 位于 ZIP 根目录的客户端。该聊天包不含浏览器界面，请将 `scripts/`、`assets/`、`references/` 与 `SKILL.md` 一起保留。
 
 ```sh
 python -B -X utf8 -m unittest tests.test_skill tests.test_skill_package tests.test_skill_replay tests.test_offers tests.test_offer_input tests.test_merchant_history -v
-python -B -X utf8 scripts/package_skill.py --out runs/commercegeo-skill-v0.3.0.zip
-python -B -X utf8 scripts/package_skill.py --agensi --out runs/commercegeo-agensi-v0.3.0.zip
+python -B -X utf8 scripts/package_skill.py --out runs/commercegeo-skill-v0.4.0.zip
+python -B -X utf8 scripts/package_skill.py --agensi --out runs/commercegeo-agensi-v0.4.0.zip
 ```
 
 从 540 个已记录题位中取出 **531 份格式有效的回答**，与原评分器核对合格商品、预期动作、整单决策、目标排名和事实计数。其余 9 份无效回答单独计数。三模型配对比较仍采用共同完整的 22 道题。两个包均不包含完整采集档案、本地配置和历史数据库。

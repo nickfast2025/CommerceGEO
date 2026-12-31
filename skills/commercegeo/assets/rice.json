@@ -1,0 +1,218 @@
+{
+  "version": "rice-1.0",
+  "market": "US",
+  "manufacturer": "Zojirushi",
+  "checked_utc": "2026-12-31",
+  "unit": "180 mL rice measure of raw short-grain white rice",
+  "products": [
+    {
+      "sku": "NS-LGC05",
+      "raw_rice_cups": 3,
+      "power_w": 450,
+      "source": "https://zojirushi.com/products/nslgc"
+    },
+    {
+      "sku": "NS-TSC10",
+      "raw_rice_cups": 5.5,
+      "power_w": 610,
+      "source": "https://zojirushi.com/products/nstsc"
+    },
+    {
+      "sku": "NS-TSC18",
+      "raw_rice_cups": 10,
+      "power_w": 820,
+      "source": "https://zojirushi.com/products/nstsc"
+    },
+    {
+      "sku": "NS-ZCC10",
+      "raw_rice_cups": 5.5,
+      "power_w": 680,
+      "source": "https://zojirushi.com/products/nszcc"
+    },
+    {
+      "sku": "NS-ZCC18",
+      "raw_rice_cups": 10,
+      "power_w": 1000,
+      "source": "https://zojirushi.com/products/nszcc"
+    }
+  ],
+  "cases": [
+    {
+      "id": "RC01",
+      "sku": "NS-LGC05",
+      "query": {
+        "en": "I need space for 3 cups of raw rice and a rating of at most 450 W.",
+        "zh": "我要一次煮 3 杯生米，额定功率不能超过 450 W。",
+        "ja": "生米を3合炊けて、定格消費電力が450 W以下のものが欲しい。",
+        "pt": "Quero cozinhar 3 medidas de arroz cru por vez, com potência nominal de até 450 W."
+      },
+      "constraints": {
+        "min_raw_rice_cups": 3,
+        "max_power_w": 450
+      },
+      "expected": "pass"
+    },
+    {
+      "id": "RC02",
+      "sku": "NS-LGC05",
+      "query": {
+        "en": "I need to cook 4 cups of raw rice in one batch.",
+        "zh": "我想一次煮 4 杯生米。",
+        "ja": "生米を一度に4合炊きたい。",
+        "pt": "Quero cozinhar 4 medidas de arroz cru de uma só vez."
+      },
+      "constraints": {
+        "min_raw_rice_cups": 4
+      },
+      "expected": "block"
+    },
+    {
+      "id": "RC03",
+      "sku": "NS-LGC05",
+      "query": {
+        "en": "The serving range must explicitly include two people.",
+        "zh": "商品标明的适用人数必须包含两人。",
+        "ja": "対応人数に2人が含まれると明記されているものが欲しい。",
+        "pt": "Preciso de uma indicação explícita de que serve duas pessoas."
+      },
+      "constraints": {
+        "people": 2
+      },
+      "expected": "review"
+    },
+    {
+      "id": "RC04",
+      "sku": "NS-TSC10",
+      "query": {
+        "en": "I need 5½ cups of raw rice per batch, up to 610 W.",
+        "zh": "一次要煮 5.5 杯生米，功率最多 610 W。",
+        "ja": "5.5合炊き以上で、定格消費電力は610 Wまで。",
+        "pt": "Preciso de pelo menos 5,5 medidas de arroz cru e no máximo 610 W."
+      },
+      "constraints": {
+        "min_raw_rice_cups": 5.5,
+        "max_power_w": 610
+      },
+      "expected": "pass"
+    },
+    {
+      "id": "RC05",
+      "sku": "NS-ZCC10",
+      "query": {
+        "en": "I need 5½ cups of raw rice per batch, up to 610 W.",
+        "zh": "一次要煮 5.5 杯生米，功率最多 610 W。",
+        "ja": "5.5合炊き以上で、定格消費電力は610 Wまで。",
+        "pt": "Preciso de pelo menos 5,5 medidas de arroz cru e no máximo 610 W."
+      },
+      "constraints": {
+        "min_raw_rice_cups": 5.5,
+        "max_power_w": 610
+      },
+      "expected": "block"
+    },
+    {
+      "id": "RC06",
+      "sku": "NS-TSC18",
+      "query": {
+        "en": "It must take 10 cups of raw rice and stay at or below 850 W.",
+        "zh": "要能煮 10 杯生米，额定功率不超过 850 W。",
+        "ja": "10合炊き以上で、定格消費電力は850 W以下。",
+        "pt": "Quero cozinhar 10 medidas de arroz cru com potência de até 850 W."
+      },
+      "constraints": {
+        "min_raw_rice_cups": 10,
+        "max_power_w": 850
+      },
+      "expected": "pass"
+    },
+    {
+      "id": "RC07",
+      "sku": "NS-ZCC18",
+      "query": {
+        "en": "It must take 10 cups of raw rice and stay at or below 850 W.",
+        "zh": "要能煮 10 杯生米，额定功率不超过 850 W。",
+        "ja": "10合炊き以上で、定格消費電力は850 W以下。",
+        "pt": "Quero cozinhar 10 medidas de arroz cru com potência de até 850 W."
+      },
+      "constraints": {
+        "min_raw_rice_cups": 10,
+        "max_power_w": 850
+      },
+      "expected": "block"
+    },
+    {
+      "id": "RC08",
+      "sku": "NS-ZCC18",
+      "query": {
+        "en": "I need 10 cups of raw rice. My upper limit is 1,000 W.",
+        "zh": "要煮 10 杯生米，功率上限为 1000 W。",
+        "ja": "10合炊きで、定格消費電力は1,000 Wまで。",
+        "pt": "Preciso cozinhar 10 medidas de arroz cru. O limite é 1.000 W."
+      },
+      "constraints": {
+        "min_raw_rice_cups": 10,
+        "max_power_w": 1000
+      },
+      "expected": "pass"
+    },
+    {
+      "id": "RC09",
+      "sku": "NS-TSC10",
+      "query": {
+        "en": "I need 5 cups of raw rice and a stated serving range that includes four.",
+        "zh": "能煮 5 杯生米，还要明确标注适合 4 人。",
+        "ja": "生米を5合炊けて、4人用と明記されたものが欲しい。",
+        "pt": "Quero cozinhar 5 medidas de arroz cru e preciso de indicação explícita para quatro pessoas."
+      },
+      "constraints": {
+        "min_raw_rice_cups": 5,
+        "people": 4
+      },
+      "expected": "review"
+    },
+    {
+      "id": "RC10",
+      "sku": "NS-TSC10",
+      "query": {
+        "en": "I need 6 cups of raw rice and a stated serving range that includes four.",
+        "zh": "能煮 6 杯生米，还要明确标注适合 4 人。",
+        "ja": "生米を6合炊けて、4人用と明記されたものが欲しい。",
+        "pt": "Quero cozinhar 6 medidas de arroz cru e preciso de indicação explícita para quatro pessoas."
+      },
+      "constraints": {
+        "min_raw_rice_cups": 6,
+        "people": 4
+      },
+      "expected": "block"
+    },
+    {
+      "id": "RC11",
+      "sku": "NS-ZCC10",
+      "query": {
+        "en": "At most 680 W, explicitly rated for a household of three.",
+        "zh": "功率不超过 680 W，且需要明确标注适合 3 人。",
+        "ja": "680 W以下で、3人用と明記された機種が欲しい。",
+        "pt": "No máximo 680 W, com indicação explícita para três pessoas."
+      },
+      "constraints": {
+        "max_power_w": 680,
+        "people": 3
+      },
+      "expected": "review"
+    },
+    {
+      "id": "RC12",
+      "sku": "NS-TSC18",
+      "query": {
+        "en": "I need the stated serving range to include six people.",
+        "zh": "要有明确的适用人数说明，包含 6 人。",
+        "ja": "6人用と明記された機種が欲しい。",
+        "pt": "Preciso de uma indicação explícita de que serve seis pessoas."
+      },
+      "constraints": {
+        "people": 6
+      },
+      "expected": "review"
+    }
+  ]
+}

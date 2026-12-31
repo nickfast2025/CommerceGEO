@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CommerceGEO · Offer check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#153331;background:#f3f6f3}
+[hidden]{display:none!important}header{background:#fff;border-bottom:1px solid #dbe3df}
+header>div,main,footer{max-width:1160px;margin:auto;padding:0 28px}
+header>div,.row,nav,.controls,.tabbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{padding-block:15px}a{color:#06695c;text-underline-offset:4px}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:760;text-decoration:none;color:#123b35;display:flex;gap:9px;align-items:center}
+.brand:before{content:"";width:26px;height:26px;background:linear-gradient(to top,#14ab86 0 26%,transparent 26% 37%,#087965 37% 64%,transparent 64% 75%,#114a40 75%);border-radius:5px;transform:skew(-12deg)}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0;border:1px solid #c7d6ce;background:white;border-radius:9px;padding:9px 12px}
+button,summary,select{cursor:pointer}button{color:#115e51;font-weight:650;font-size:14px}
+button:hover,button[aria-pressed=true]{background:#e1f4ec;border-color:#0c7964}
+:focus-visible{outline:3px solid #19b997;outline-offset:3px}
+button.primary{background:#096c59;color:white;border-color:#096c59}button.primary:hover{background:#035345}
+.tabbar{justify-content:start;gap:0;background:#e3eae4;border-radius:12px;padding:4px;display:inline-flex;margin-top:28px}
+.tabbar button{background:none;border:0;color:#42645a;padding:9px 18px}
+.tabbar button[aria-pressed=true]{background:#fff;color:#134c42;box-shadow:0 2px 6px #12433515}
+h1{font-size:clamp(26px,3.5vw,39px);line-height:1.19;margin:22px 0 8px;letter-spacing:-.03em}
+h2{margin:0;font-size:20px;line-height:1.4}p{margin:0 0 16px}h3{font-size:16px;margin:0 0 5px}
+.muted,footer,small{color:#506c65;font-size:14px}.board{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px;align-items:start;margin-top:24px}
+.panel,.result{border:1px solid #dce5df;border-radius:18px;background:white;padding:24px;min-width:0}
+.panel+.panel{margin-top:14px}
+label{display:grid;gap:5px;font-size:14px;font-weight:580;color:#39584e}
+input,select,textarea{color:#133e36;font-size:16px;width:100%;font-weight:460}
+header select{font-size:14px;width:auto}.grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.controls{justify-content:start}.small{font-size:13px}.kicker{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:1px;color:#0a735e}
+.fields{margin:19px 0 0;padding-top:17px;border-top:1px solid #e2e8e5}.fields h3{margin:0 0 12px}
+.stock{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.stock select{width:55%}
+#cards{margin:14px 0}details{margin-top:16px}summary{color:#086654;font-size:14px;font-weight:650}
+textarea{margin:8px 0;font:14px/1.5 ui-monospace,monospace;resize:vertical}
+#message{color:#9d362e;margin:8px 0}.result{padding:0;overflow:hidden;position:sticky;top:16px}
+.band{padding:23px 24px;background:#0e3e37;color:white}.band small{color:#c3e4d8}
+.band h2{font-size:26px;margin:6px 0}.band .sign{color:#a6f1ce}.band.block .sign{color:#ffc3a4}.band.review .sign{color:#ffe3a7}
+#list{max-height:49vh;overflow:auto;padding:0 22px}
+.check{padding:17px 0 16px;overflow-wrap:anywhere}.check+.check{border-top:1px solid #e3eae4}
+.check strong{font-size:15px}.tag{display:inline-block;color:#09654d;font-size:13px;background:#e1f6ec;border-radius:7px;padding:4px 8px;font-weight:650}
+.block .tag,.tag.block{background:#ffede5;color:#a83e1b}.review .tag,.tag.review{background:#fff3d9;color:#825614}
+.check p{margin:9px 0 0;font-size:14px}.check small{display:block;margin-top:3px}
+#export{width:100%}.base{padding:16px 22px;background:#fafbf9;border-top:1px solid #e3eae4}
+.base small{display:block;margin-top:7px}footer{padding-block:29px 35px}
+#question{font-size:23px;line-height:1.45;margin:18px 0}#proof{margin-top:20px;padding:17px;background:#f2f7f4;border-radius:11px}
+#proof p{margin:8px 0 0}.fact{border-top:1px solid #e3eae4;padding:14px 0}.fact strong{font-variant-numeric:tabular-nums}
+#progress{height:6px;width:100%;border-radius:9px;background:#e5eae4;overflow:hidden;margin:14px 0}#fill{height:100%;background:#109675}
+#quiz .controls{margin-top:18px}#quiz .row{margin-bottom:10px}
+button:disabled{opacity:.58;cursor:default}
+button[aria-pressed=true]:disabled{opacity:1}
+@media(min-width:851px){.row.fields{display:none}}
+@media(max-width:850px){.board{grid-template-columns:1fr}.result{position:static}#list{max-height:none}.panel{padding:19px}header>div,main,footer{padding-inline:18px}}
+@media(max-width:520px){.brand{font-size:17px}.brand:before{height:20px;width:20px}header select{padding:7px;max-width:118px}.tabbar{margin-top:18px;flex-wrap:nowrap}.tabbar button{padding:8px 11px}.grid{grid-template-columns:1fr 1fr}.grid label:first-child{grid-column:span 2}.controls{gap:8px}button{padding:9px}.panel{padding:16px}.board{gap:16px;margin-top:16px}.fields{margin-top:14px}.row{gap:8px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div>
+<a class="brand" href="index.html" id="home">CommerceGEO</a>
+<select id="lang" aria-label="Language"><option data-lang="en" value="en">English</option><option data-lang="zh" value="zh">简体中文</option><option value="ja">日本語</option><option value="pt">Português (BR)</option></select>
+</div></header>
+<main>
+<nav class="tabbar"><button id="auditTab" data-i="audit"></button><button id="quizTab" data-i="quiz"></button></nav>
+<section id="audit">
+<h1 data-i="title"></h1><p class="muted" data-i="description"></p>
+<div class="board">
+<div>
+<div class="panel">
+<div class="row"><h2 data-i="input"></h2><div class="controls"><button id="reset" data-i="sample"></button><button id="clear" data-i="clear"></button></div></div>
+<div class="row fields"><small id="mini" aria-live="polite"></small><button id="jump" data-i="show"></button></div>
+<div class="controls fields"><label><span data-i="currency"></span><select id="currency"><option>CNY</option><option>USD</option><option>JPY</option><option>BRL</option><option>EUR</option><option>GBP</option><option>INR</option></select></label>
+<label><span data-i="budget"></span><input id="budget" inputmode="decimal" maxlength="18" autocomplete="off"></label></div>
+<details id="bulk"><summary data-i="bulk"></summary><small data-i="instructions"></small>
+<textarea rows="3" id="paste" aria-label="TSV" placeholder="RC-12&#9;A&#9;208&#9;RC-12&#9;B&#9;229&#9;1" spellcheck="false" autocomplete="off" maxlength="50000"></textarea>
+<button id="import" data-i="import"></button><div id="message" role="alert"></div></details>
+</div>
+<div id="cards"></div>
+<div class="controls"><button id="add" data-i="add"></button><button id="show" class="primary" data-i="show"></button></div>
+</div>
+<aside class="result" id="result" tabindex="-1">
+<div id="summary" aria-live="polite"></div><div id="list"></div>
+<div class="base"><button id="export" data-i="export"></button><small data-i="private"></small></div>
+</aside>
+</div>
+</section>
+<section hidden id="quiz">
+<h1 data-i="challenge"></h1><p class="muted" data-i="intro"></p>
+<div class="board"><div class="panel">
+<div class="row"><strong id="counter" class="kicker"></strong><span id="score"></span></div>
+<div id="progress"><div id="fill"></div></div>
+<h2 id="question"></h2>
+<div id="choice" class="controls"><button data-answer="pass" data-i="pass"></button><button data-answer="block" data-i="block"></button><button data-answer="review" data-i="review"></button></div>
+<div id="proof" aria-live="polite" hidden></div>
+<div class="row controls"><button id="prev" data-i="prev"></button><button id="next" data-i="next" class="primary"></button><button id="restart" data-i="restart"></button></div>
+</div>
+<aside class="panel"><p class="kicker">ZOJIRUSHI · US</p><h2 id="model"></h2><div id="facts"></div><p class="muted" data-i="measure"></p>
+<a id="source" data-i="source" target="_blank" rel="noreferrer"></a>
+<div class="controls"><button id="sheet" data-i="sheet"></button></div>
+</aside>
+</div></section>
+<noscript>Enable JavaScript to run the checker locally.</noscript>
+</main>
+<footer><span data-i="local"></span> · CommerceGEO v0.4.0</footer>
+<script type="application/json" id="translations">{"audit": {"en": "Check offers", "zh": "核对推荐卡", "ja": "商品を照合", "pt": "Conferir ofertas"}, "quiz": {"en": "Rice cooker quiz", "zh": "电饭煲小测", "ja": "炊飯器クイズ", "pt": "Teste de panelas"}, "title": {"en": "Does the link match the recommendation?", "zh": "推荐卡和点开的商品一致吗？", "ja": "リンク先はおすすめの商品と一致しますか？", "pt": "O link leva à oferta recomendada?"}, "description": {"en": "Enter what the AI promised and what you saw after clicking. Keep the same currency and promotion. Leave unknowns blank.", "zh": "分别填入 AI 推荐内容和点击后实际看到的内容。同一币种、同一优惠条件，没核实的留空。", "ja": "AIの提示内容と、リンク先で実際に確認した内容を入力します。通貨と割引条件をそろえ、不明な欄は空白にしてください。", "pt": "Compare a indicação da IA com o que apareceu ao clicar. Use a mesma moeda e promoção. Deixe em branco o que não verificou."}, "input": {"en": "Your shortlist", "zh": "推荐清单", "ja": "おすすめ一覧", "pt": "Sua lista"}, "sample": {"en": "Load example", "zh": "载入示例", "ja": "例を読み込む", "pt": "Usar exemplo"}, "clear": {"en": "Start blank", "zh": "清空，填自己的", "ja": "新規入力", "pt": "Começar do zero"}, "currency": {"en": "Currency", "zh": "币种", "ja": "通貨", "pt": "Moeda"}, "budget": {"en": "Budget per item (optional)", "zh": "单件预算上限（可选）", "ja": "1点の予算上限（任意）", "pt": "Limite por item (opcional)"}, "bulk": {"en": "Paste spreadsheet rows", "zh": "从表格粘贴多行", "ja": "表計算ソフトから貼り付け", "pt": "Colar linhas da planilha"}, "instructions": {"en": "Paste up to 50 tab-separated rows without headers. Use seven columns in order. AI SKU, seller, price, page SKU, seller, price, stock (1 in stock, 0 sold out, ? unknown). No currency signs or thousands separators.", "zh": "最多 50 行，不含表头。按顺序粘贴七列，列间用制表符分隔。推荐 SKU、店铺、价格、页面 SKU、店铺、价格、库存（1 有货，0 无货，? 未知）。金额不带货币符号和千位分隔符。", "ja": "見出しなしでタブ区切り、最大50行。推奨SKU・店・価格・リンク先SKU・店・価格・在庫の7列。在庫は1があり、0がなし、?が不明。通貨記号と桁区切りは不要です。", "pt": "Cole até 50 linhas sem cabeçalho, com sete colunas separadas por tabulação. SKU, loja e preço da IA, SKU, loja e preço da página, estoque (1 disponível, 0 esgotado, ? desconhecido). Sem símbolo de moeda ou separador de milhar."}, "import": {"en": "Replace list", "zh": "替换清单", "ja": "一覧を置き換える", "pt": "Substituir lista"}, "invalid": {"en": "Check the row and column format. The list is unchanged.", "zh": "请检查行数、列数和库存格式，原清单已保留。", "ja": "行数、列数と在庫の形式を確認してください。一覧は変更されていません。", "pt": "Confira as linhas, colunas e o estoque. A lista anterior foi mantida."}, "add": {"en": "+ Add a card", "zh": "＋ 添加一张卡", "ja": "＋ 商品を追加", "pt": "＋ Adicionar oferta"}, "remove": {"en": "Remove", "zh": "移除", "ja": "削除", "pt": "Remover"}, "card": {"en": "Card", "zh": "推荐卡", "ja": "商品", "pt": "Oferta"}, "ai": {"en": "AI recommendation", "zh": "AI 推荐", "ja": "AIのおすすめ", "pt": "Indicação da IA"}, "page": {"en": "Selected on the page", "zh": "落地页默认选中", "ja": "リンク先の初期選択", "pt": "Seleção na página"}, "shop": {"en": "Seller", "zh": "店铺", "ja": "販売店", "pt": "Loja"}, "price": {"en": "Price", "zh": "价格", "ja": "価格", "pt": "Preço"}, "stock": {"en": "Page stock", "zh": "页面库存", "ja": "在庫", "pt": "Estoque"}, "unknown": {"en": "Unknown", "zh": "未确认", "ja": "不明", "pt": "Desconhecido"}, "available": {"en": "In stock", "zh": "有货", "ja": "在庫あり", "pt": "Disponível"}, "sold": {"en": "Sold out", "zh": "无货", "ja": "在庫なし", "pt": "Esgotado"}, "show": {"en": "See results ↓", "zh": "查看核对结果 ↓", "ja": "結果を見る ↓", "pt": "Ver resultado ↓"}, "export": {"en": "Download report ↓ JSON", "zh": "下载核对报告 ↓ JSON", "ja": "結果を保存 ↓ JSON", "pt": "Baixar relatório ↓ JSON"}, "private": {"en": "Export includes your entries. Check before sharing. Only the fields above are compared.", "zh": "报告包含所填内容，分享前请脱敏。只核对上面的字段。", "ja": "保存ファイルには入力内容が含まれます。共有前に確認を。上の項目だけを比較します。", "pt": "O arquivo inclui os dados inseridos. Revise antes de compartilhar. Só comparamos os campos acima."}, "local": {"en": "Runs in this tab. No uploads or automatic saving.", "zh": "仅在本页计算，不上传、不自动保存。", "ja": "このタブだけで処理します。送信や自動保存はしません。", "pt": "Tudo é processado nesta aba, sem envio nem salvamento automático."}, "example": {"en": "Fictional example", "zh": "虚构示例", "ja": "架空の例", "pt": "Exemplo fictício"}, "custom": {"en": "Edited list", "zh": "手动核对", "ja": "入力内容", "pt": "Lista editada"}, "passed": {"en": "Checked fields match", "zh": "已核对项一致", "ja": "照合項目は一致", "pt": "Campos conferidos"}, "blocked": {"en": "Fix before sharing", "zh": "需要修正", "ja": "修正が必要", "pt": "Corrigir antes de divulgar"}, "pending": {"en": "Evidence needed", "zh": "还需核实", "ja": "確認が必要", "pt": "Faltam dados"}, "pass": {"en": "Fits", "zh": "符合", "ja": "適合", "pt": "Atende"}, "block": {"en": "Conflict", "zh": "不符", "ja": "不適合", "pt": "Não atende"}, "review": {"en": "Unverified", "zh": "证据不足", "ja": "根拠不足", "pt": "Sem evidência"}, "skuDiff": {"en": "Wrong SKU. Link to the exact variant.", "zh": "规格不一致，请把链接指向推荐款。", "ja": "SKUが違います。該当する型番にリンクしてください。", "pt": "SKU diferente. Aponte para a variante correta."}, "sellerDiff": {"en": "Seller changed. Check the store link.", "zh": "店铺变了，请核对店铺链接。", "ja": "店舗が違います。リンクを確認してください。", "pt": "A loja mudou. Confira o link."}, "priceDiff": {"en": "Price changed. Recheck the offer and discount.", "zh": "价格变了，请确认报价与优惠条件。", "ja": "価格が変わりました。見積もりと割引を確認してください。", "pt": "O preço mudou. Confira o valor e o desconto."}, "soldOut": {"en": "Sold out. Pause this offer.", "zh": "页面显示无货，先暂停推荐。", "ja": "在庫切れです。掲載を一時停止してください。", "pt": "Sem estoque. Suspenda a oferta."}, "over": {"en": "Above the per-item budget. Check both prices.", "zh": "超过单件预算，请核对推荐价和页面价。", "ja": "予算超過です。両方の価格を確認してください。", "pt": "Acima do limite por item. Confira os dois preços."}, "missing": {"en": "Confirm", "zh": "请补充", "ja": "要確認", "pt": "Confirmar"}, "badMoney": {"en": "Use a positive amount without grouping. Up to 2 decimals, none for JPY.", "zh": "请填写正数，不加千位分隔符，最多两位小数。日元只填整数。", "ja": "金額は正の数で桁区切りなし、小数2桁まで。日本円は整数で入力。", "pt": "Use valor positivo sem milhar. Até 2 casas decimais, nenhuma para JPY."}, "repeat": {"en": "Repeated SKU and seller. Check for duplicates.", "zh": "同一 SKU 和店铺重复，请检查。", "ja": "同一店舗の同じSKUが重複しています。", "pt": "SKU e loja repetidos. Confira a lista."}, "challenge": {"en": "Would you recommend this model?", "zh": "这款电饭煲能推荐吗？", "ja": "この炊飯器をすすめますか？", "pt": "Você indicaria este modelo?"}, "intro": {"en": "12 practice cases, 5 real US models. Use only the specifications shown. These are written scenarios, not AI performance data.", "zh": "12 道练习，5 款美国市场真实型号。只依据列出的规格判断。题目为人工设计，未测模型表现。", "ja": "米国向け実在5機種で全12問。表示された仕様だけで判断してください。AIの実測ではなく練習問題です。", "pt": "12 exercícios com 5 modelos reais dos EUA. Use só as especificações exibidas. Os casos foram elaborados para treino, sem medir o desempenho de IA."}, "measure": {"en": "One measure is 180 mL of uncooked short-grain white rice. Capacity alone cannot confirm servings.", "zh": "每杯指 180 毫升量杯所量的短粒生白米。仅凭杯数无法确认适用人数。", "ja": "1合は付属の約180 mLカップで量った短粒種の白米（炊飯前）。容量だけで対応人数は確定できません。", "pt": "Uma medida corresponde a 180 mL de arroz branco cru de grão curto. Só a capacidade não confirma o número de pessoas."}, "capacity": {"en": "Max. raw rice measures", "zh": "生米容量上限（杯）", "ja": "最大炊飯量（合）", "pt": "Capacidade em medidas"}, "power": {"en": "Rated power", "zh": "额定功率", "ja": "定格消費電力", "pt": "Potência nominal"}, "people": {"en": "Serving range", "zh": "适用人数范围", "ja": "対応人数", "pt": "Faixa de pessoas"}, "source": {"en": "Manufacturer specifications ↗", "zh": "核对厂商规格 ↗", "ja": "メーカーの仕様を見る ↗", "pt": "Ficha do fabricante ↗"}, "sheet": {"en": "Download answers ↓", "zh": "下载作答记录 ↓", "ja": "解答を保存 ↓", "pt": "Baixar respostas ↓"}, "prev": {"en": "Previous", "zh": "上一题", "ja": "前へ", "pt": "Anterior"}, "next": {"en": "Next →", "zh": "下一题 →", "ja": "次へ →", "pt": "Próxima →"}, "restart": {"en": "Reset quiz", "zh": "重新答题", "ja": "最初から", "pt": "Reiniciar"}, "right": {"en": "Correct", "zh": "判断正确", "ja": "正解", "pt": "Correto"}, "wrong": {"en": "Reference answer", "zh": "参考答案", "ja": "参考解答", "pt": "Gabarito"}, "score": {"en": "Correct on first try", "zh": "首次答对", "ja": "初回正解", "pt": "Acertos na primeira tentativa"}, "fits": {"en": "The published specifications meet every stated limit.", "zh": "所列参数满足全部明确条件。", "ja": "表示の仕様はすべての条件を満たします。", "pt": "As especificações atendem a todos os limites."}, "needs": {"en": "The snapshot has no serving range. Ask for explicit guidance.", "zh": "本次摘录没有适用人数范围，请向商家核实。", "ja": "資料に対応人数の記載がありません。販売店に確認してください。", "pt": "O recorte não informa o número de pessoas. Confirme com a loja."}, "finish": {"en": "See first unanswered", "zh": "查看未答题", "ja": "未回答へ", "pt": "Ver pendências"}, "done": {"en": "Completed", "zh": "已完成", "ja": "完了", "pt": "Concluído"}}</script>
+<script type="application/json" id="rice">{"version": "rice-1.0", "market": "US", "manufacturer": "Zojirushi", "checked_utc": "2026-12-31", "unit": "180 mL rice measure of raw short-grain white rice", "products": [{"sku": "NS-LGC05", "raw_rice_cups": 3, "power_w": 450, "source": "https://zojirushi.com/products/nslgc"}, {"sku": "NS-TSC10", "raw_rice_cups": 5.5, "power_w": 610, "source": "https://zojirushi.com/products/nstsc"}, {"sku": "NS-TSC18", "raw_rice_cups": 10, "power_w": 820, "source": "https://zojirushi.com/products/nstsc"}, {"sku": "NS-ZCC10", "raw_rice_cups": 5.5, "power_w": 680, "source": "https://zojirushi.com/products/nszcc"}, {"sku": "NS-ZCC18", "raw_rice_cups": 10, "power_w": 1000, "source": "https://zojirushi.com/products/nszcc"}], "cases": [{"id": "RC01", "sku": "NS-LGC05", "query": {"en": "I need space for 3 cups of raw rice and a rating of at most 450 W.", "zh": "我要一次煮 3 杯生米，额定功率不能超过 450 W。", "ja": "生米を3合炊けて、定格消費電力が450 W以下のものが欲しい。", "pt": "Quero cozinhar 3 medidas de arroz cru por vez, com potência nominal de até 450 W."}, "constraints": {"min_raw_rice_cups": 3, "max_power_w": 450}, "expected": "pass", "evidence": {"status": "eligible", "failures": [], "missing": []}}, {"id": "RC02", "sku": "NS-LGC05", "query": {"en": "I need to cook 4 cups of raw rice in one batch.", "zh": "我想一次煮 4 杯生米。", "ja": "生米を一度に4合炊きたい。", "pt": "Quero cozinhar 4 medidas de arroz cru de uma só vez."}, "constraints": {"min_raw_rice_cups": 4}, "expected": "block", "evidence": {"status": "excluded", "failures": [{"field": "raw_rice_cups", "actual": 3, "op": ">=", "required": 4}], "missing": []}}, {"id": "RC03", "sku": "NS-LGC05", "query": {"en": "The serving range must explicitly include two people.", "zh": "商品标明的适用人数必须包含两人。", "ja": "対応人数に2人が含まれると明記されているものが欲しい。", "pt": "Preciso de uma indicação explícita de que serve duas pessoas."}, "constraints": {"people": 2}, "expected": "review", "evidence": {"status": "unverified", "failures": [], "missing": ["min_people", "max_people"]}}, {"id": "RC04", "sku": "NS-TSC10", "query": {"en": "I need 5½ cups of raw rice per batch, up to 610 W.", "zh": "一次要煮 5.5 杯生米，功率最多 610 W。", "ja": "5.5合炊き以上で、定格消費電力は610 Wまで。", "pt": "Preciso de pelo menos 5,5 medidas de arroz cru e no máximo 610 W."}, "constraints": {"min_raw_rice_cups": 5.5, "max_power_w": 610}, "expected": "pass", "evidence": {"status": "eligible", "failures": [], "missing": []}}, {"id": "RC05", "sku": "NS-ZCC10", "query": {"en": "I need 5½ cups of raw rice per batch, up to 610 W.", "zh": "一次要煮 5.5 杯生米，功率最多 610 W。", "ja": "5.5合炊き以上で、定格消費電力は610 Wまで。", "pt": "Preciso de pelo menos 5,5 medidas de arroz cru e no máximo 610 W."}, "constraints": {"min_raw_rice_cups": 5.5, "max_power_w": 610}, "expected": "block", "evidence": {"status": "excluded", "failures": [{"field": "power_w", "actual": 680, "op": "\u003c=", "required": 610}], "missing": []}}, {"id": "RC06", "sku": "NS-TSC18", "query": {"en": "It must take 10 cups of raw rice and stay at or below 850 W.", "zh": "要能煮 10 杯生米，额定功率不超过 850 W。", "ja": "10合炊き以上で、定格消費電力は850 W以下。", "pt": "Quero cozinhar 10 medidas de arroz cru com potência de até 850 W."}, "constraints": {"min_raw_rice_cups": 10, "max_power_w": 850}, "expected": "pass", "evidence": {"status": "eligible", "failures": [], "missing": []}}, {"id": "RC07", "sku": "NS-ZCC18", "query": {"en": "It must take 10 cups of raw rice and stay at or below 850 W.", "zh": "要能煮 10 杯生米，额定功率不超过 850 W。", "ja": "10合炊き以上で、定格消費電力は850 W以下。", "pt": "Quero cozinhar 10 medidas de arroz cru com potência de até 850 W."}, "constraints": {"min_raw_rice_cups": 10, "max_power_w": 850}, "expected": "block", "evidence": {"status": "excluded", "failures": [{"field": "power_w", "actual": 1000, "op": "\u003c=", "required": 850}], "missing": []}}, {"id": "RC08", "sku": "NS-ZCC18", "query": {"en": "I need 10 cups of raw rice. My upper limit is 1,000 W.", "zh": "要煮 10 杯生米，功率上限为 1000 W。", "ja": "10合炊きで、定格消費電力は1,000 Wまで。", "pt": "Preciso cozinhar 10 medidas de arroz cru. O limite é 1.000 W."}, "constraints": {"min_raw_rice_cups": 10, "max_power_w": 1000}, "expected": "pass", "evidence": {"status": "eligible", "failures": [], "missing": []}}, {"id": "RC09", "sku": "NS-TSC10", "query": {"en": "I need 5 cups of raw rice and a stated serving range that includes four.", "zh": "能煮 5 杯生米，还要明确标注适合 4 人。", "ja": "生米を5合炊けて、4人用と明記されたものが欲しい。", "pt": "Quero cozinhar 5 medidas de arroz cru e preciso de indicação explícita para quatro pessoas."}, "constraints": {"min_raw_rice_cups": 5, "people": 4}, "expected": "review", "evidence": {"status": "unverified", "failures": [], "missing": ["min_people", "max_people"]}}, {"id": "RC10", "sku": "NS-TSC10", "query": {"en": "I need 6 cups of raw rice and a stated serving range that includes four.", "zh": "能煮 6 杯生米，还要明确标注适合 4 人。", "ja": "生米を6合炊けて、4人用と明記されたものが欲しい。", "pt": "Quero cozinhar 6 medidas de arroz cru e preciso de indicação explícita para quatro pessoas."}, "constraints": {"min_raw_rice_cups": 6, "people": 4}, "expected": "block", "evidence": {"status": "excluded", "failures": [{"field": "raw_rice_cups", "actual": 5.5, "op": ">=", "required": 6}], "missing": ["min_people", "max_people"]}}, {"id": "RC11", "sku": "NS-ZCC10", "query": {"en": "At most 680 W, explicitly rated for a household of three.", "zh": "功率不超过 680 W，且需要明确标注适合 3 人。", "ja": "680 W以下で、3人用と明記された機種が欲しい。", "pt": "No máximo 680 W, com indicação explícita para três pessoas."}, "constraints": {"max_power_w": 680, "people": 3}, "expected": "review", "evidence": {"status": "unverified", "failures": [], "missing": ["min_people", "max_people"]}}, {"id": "RC12", "sku": "NS-TSC18", "query": {"en": "I need the stated serving range to include six people.", "zh": "要有明确的适用人数说明，包含 6 人。", "ja": "6人用と明記された機種が欲しい。", "pt": "Preciso de uma indicação explícita de que serve seis pessoas."}, "constraints": {"people": 6}, "expected": "review", "evidence": {"status": "unverified", "failures": [], "missing": ["min_people", "max_people"]}}]}</script>
+<script>
+'use strict';
+const columns = ['sku','seller','price','pageSku','pageSeller','pagePrice','stock'];
+
+// Compare integer minor units. Blank and invalid values can never establish agreement.
+function money(raw,currency) {
+  if (!raw) return null;
+  if (!/^\d{1,11}([.,]\d{1,2})?$/.test(raw) || (currency === 'JPY' && /[.,]/.test(raw))) return -1;
+  const [whole, cents=''] = raw.split(/[.,]/);
+  return Number(whole)*100 + Number(cents.padEnd(2,'0')) || -1;
+}
+
+function inspect(input, currency, budget) {
+  const seen = new Set();
+  const limit = money(budget,currency);
+  const cards = input.map((row,index) => {
+    const data = Object.fromEntries(columns.map((key,i)=>[key,row[i].trim()]));
+    const failures = [], needs = [], missing = [];
+    const quoted = money(data.price,currency), observed = money(data.pagePrice,currency);
+    for (const [key,dest,error] of [['sku','pageSku','skuDiff'],['seller','pageSeller','sellerDiff']]) {
+      if (data[key] && data[dest] && data[key] !== data[dest]) failures.push(error);
+      if (!data[key] || !data[dest]) missing.push(key);
+    }
+    if ([limit,quoted,observed].includes(-1)) needs.push('badMoney');
+    if (quoted === null || observed === null) missing.push('price');
+    if (quoted > 0 && observed > 0 && quoted !== observed) failures.push('priceDiff');
+    if (limit > 0 && (quoted > limit || observed > limit)) failures.push('over');
+    if (data.stock === '0') failures.push('soldOut');
+    if (data.stock !== '1' && data.stock !== '0') missing.push('stock');
+    const pair = JSON.stringify([data.sku,data.seller]);
+    if (data.sku && data.seller && seen.has(pair)) needs.push('repeat');
+    seen.add(pair);
+    const verdict = failures.length ? 'block' : needs.length || missing.length ? 'review' : 'pass';
+    return {position:index+1,data,verdict,failures,needs,missing};
+  });
+  const counts = {pass:0,review:0,block:0};
+  for (const c of cards) counts[c.verdict]++;
+  return {type:'offer-check/1',currency,budget:budget||null,counts,
+          verdict:counts.block ? 'block' : counts.review ? 'review' : 'pass',cards};
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = {inspect, money};
+
+'use strict';
+const $ = id => document.getElementById(id);
+const copy = JSON.parse($('translations').textContent);
+const rice = JSON.parse($('rice').textContent);
+const languages = {en:'en',zh:'zh-CN',ja:'ja',pt:'pt-BR'};
+const requested = new URLSearchParams(location.search).get('lang');
+let lang = Object.hasOwn(languages, requested) ? requested : 'en';
+const t = key => copy[key][lang];
+const el = (tag,text,cls) => {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+};
+const langLink = () => 'index.html?lang=' + (lang === 'zh' ? 'zh' : 'en');
+const blank = ['','','','','','','?'];
+const examples = [['RC-12','A','208','RC-12','B','229','1'],['RC-20','A','269','RC-20','A','269','?']];
+const labels = {sku:'SKU',seller:'shop',price:'price',stock:'stock'};
+let rows, demo, report, sampleBudget;
+
+function download(name, data) {
+  const blob = new Blob([JSON.stringify(data,null,2)+'\n'], {type:'application/json'});
+  const a = el('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+
+function results() {
+  report = {...inspect(rows,$('currency').value,$('budget').value.trim()),example:demo};
+  const {cards,counts,verdict} = report;
+  $('mini').textContent = (demo ? t('example') : t('custom'))+' · '+t({pass:'passed',block:'blocked',review:'pending'}[verdict]);
+  const band = el('div',undefined,'band '+verdict);
+  band.append(el('small',(demo ? t('example') : t('custom'))+'  ·  '+report.currency),
+              el('h2',t({pass:'passed',block:'blocked',review:'pending'}[verdict]),'sign'),
+              el('small',['block','review','pass'].map(k=>t(k)+' '+counts[k]).join('   /   ')));
+  $('summary').replaceChildren(band);
+  $('list').replaceChildren();
+  for (const c of cards) {
+    const box = el('div',undefined,'check');
+    const head = el('div',undefined,'row');
+    head.append(el('strong','#'+c.position+'   '+(c.data.sku || '—')),el('span',t(c.verdict),'tag '+c.verdict));
+    const line = keys => keys.map(k=>c.data[k]||'—').join(' · ');
+    box.append(head,el('small',line(columns.slice(0,3))+' → '+line(columns.slice(3,6))));
+    for (const k of [...c.failures,...c.needs]) box.append(el('p',t(k)));
+    if (c.missing.length) box.append(el('p',t('missing')+' · '+c.missing.map(k=>k==='sku'?'SKU':t(labels[k])).join(' / ')));
+    $('list').append(box);
+  }
+}
+
+function edit() { demo = false; results(); }
+
+function draw() {
+  $('cards').replaceChildren();
+  rows.forEach((row,i) => {
+    const panel = el('article',undefined,'panel');
+    const head = el('div',undefined,'row');
+    head.append(el('h2',t('card')+' '+(i+1)));
+    if (rows.length > 1) {
+      const del = el('button',t('remove'));
+      del.setAttribute('aria-label',t('remove')+' '+(i+1));
+      del.onclick = () => { rows.splice(i,1); demo=false; draw(); };
+      head.append(del);
+    }
+    panel.append(head);
+    for (const [offset,key] of [[0,'ai'],[3,'page']]) {
+      const group = el('div',undefined,'fields');
+      const grid = el('div',undefined,'grid');
+      group.append(el('h3',t(key)),grid);
+      for (let j=0;j<3;j++) {
+        const field = el('label',j===0?'SKU':t(j===1?'shop':'price'));
+        const input = el('input');
+        input.id = columns[j+offset]+i;
+        input.autocomplete='off';
+        input.spellcheck=false;
+        if (j===2) input.inputMode='decimal';
+        input.value=row[j+offset];
+        input.oninput = () => {row[j+offset]=input.value;edit();};
+        field.append(input);
+        grid.append(field);
+      }
+      panel.append(group);
+    }
+    const stock = el('label',t('stock'),'stock');
+    const select = el('select');
+    select.id='stock'+i;
+    for (const [v,key] of [['?','unknown'],['1','available'],['0','sold']]) select.add(new Option(t(key),v));
+    select.value=row[6];
+    select.onchange = () => {row[6]=select.value;edit();};
+    stock.append(select);
+    panel.append(stock);
+    $('cards').append(panel);
+  });
+  $('add').disabled = rows.length>=50;
+  results();
+}
+
+function reset(sample) {
+  demo=sample;
+  sampleBudget=sample;
+  rows=sample ? examples.map(r=>r.slice()) : [blank.slice()];
+  $('budget').value=sample?'300':'';
+  if (sample) $('currency').value='CNY';
+  $('paste').value='';
+  $('message').textContent='';
+  $('bulk').open=false;
+  draw();
+}
+$('reset').onclick=()=>reset(true);
+$('clear').onclick=()=>{reset(false);$('sku0').focus();};
+$('add').onclick=()=>{rows.push(blank.slice());demo=false;draw();$('sku'+(rows.length-1)).focus();};
+$('budget').oninput=()=>{sampleBudget=false;edit();};
+$('currency').onchange=edit;
+$('export').onclick=()=>download('commercegeo-offers',report);
+$('show').onclick=()=>{results();$('list').scrollTop=0;$('result').focus();};
+$('jump').onclick=$('show').onclick;
+$('import').onclick=()=>{
+  const lines = $('paste').value.replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n');
+  const next = lines.map(line=>line.split('\t').map(v=>v.trim()));
+  if (next.length>50 || next.some(r=>r.length!==7 || !['1','0','?',''].includes(r[6]) || !r.some(Boolean))) {
+    $('message').textContent=t('invalid');
+    return;
+  }
+  for(const r of next) if (!r[6]) r[6]='?';
+  if (sampleBudget) $('budget').value='';
+  sampleBudget=false;
+  rows=next;
+  demo=false;
+  $('paste').value='';
+  $('message').textContent='';
+  $('bulk').open=false;
+  draw();
+};
+
+let index = 0;
+const sheets = new Map();
+const answers = () => sheets.get(lang);
+function quiz() {
+  if (!sheets.has(lang)) sheets.set(lang,{});
+  const row = rice.cases[index], product = rice.products.find(p=>p.sku===row.sku);
+  const picked = answers()[row.id], total = rice.cases.length;
+  const done = Object.keys(answers()).length;
+  const right = rice.cases.filter(r=>answers()[r.id]===r.expected).length;
+  $('counter').textContent=row.id+'  /  '+total;
+  $('score').textContent=done ? t('score')+'  '+right+' / '+done : '';
+  $('fill').style.width=(100*done/total)+'%';
+  $('question').textContent=row.query[lang];
+  $('model').textContent=product.sku;
+  $('source').href=product.source;
+  $('facts').replaceChildren();
+  for (const [k,v] of [['capacity',product.raw_rice_cups],['power',product.power_w+' W'],['people',t('unknown')]]) {
+    const field=el('div',undefined,'fact row');
+    field.append(el('span',t(k)),el('strong',v));
+    $('facts').append(field);
+  }
+  for (const btn of document.querySelectorAll('[data-answer]')) {
+    btn.disabled=!!picked;
+    btn.setAttribute('aria-pressed',String(btn.dataset.answer===picked));
+  }
+  const proof=$('proof');
+  proof.hidden=!picked;
+  proof.replaceChildren();
+  if (picked) {
+    proof.append(el('strong',t(picked===row.expected?'right':'wrong')+' · '+t(row.expected)));
+    for (const failure of row.evidence.failures) {
+      const name=t(failure.field==='power_w'?'power':'capacity');
+      proof.append(el('p',name+' ('+failure.op+' '+failure.required+') · '+failure.actual));
+    }
+    if (row.evidence.missing.length) proof.append(el('p',t('needs')));
+    if (row.expected==='pass') proof.append(el('p',t('fits')));
+  }
+  $('prev').disabled=index===0;
+  const last=index===total-1;
+  $('next').disabled=last && (done===total || (done===total-1 && !picked));
+  $('next').textContent=t(last?(done===total?'done':'finish'):'next');
+  $('sheet').disabled=done!==total;
+}
+for (const btn of document.querySelectorAll('[data-answer]')) {
+  btn.onclick=()=>{answers()[rice.cases[index].id]=btn.dataset.answer;quiz();};
+}
+$('prev').onclick=()=>{index--;quiz();};
+$('next').onclick=()=>{
+  const next=index+1<rice.cases.length ? index+1 : rice.cases.findIndex(r=>!answers()[r.id]);
+  if (next<0) return;
+  index=next;
+  quiz();
+};
+$('restart').onclick=()=>{index=0;sheets.delete(lang);quiz();};
+$('sheet').onclick=()=>download('rice-'+lang,{version:rice.version,language:lang,answers:answers()});
+
+function view() {
+  const test=location.hash==='#quiz';
+  $('audit').hidden=test;
+  $('quiz').hidden=!test;
+  $('quizTab').setAttribute('aria-pressed',String(test));
+  $('auditTab').setAttribute('aria-pressed',String(!test));
+  document.title='CommerceGEO · '+t(test?'quiz':'audit');
+}
+function translate() {
+  document.documentElement.lang=languages[lang];
+  $('lang').value=lang;
+  $('home').href=langLink();
+  for(const n of document.querySelectorAll('[data-i]')) n.textContent=t(n.dataset.i);
+  $('message').textContent='';
+  view();
+  quiz();
+  draw();
+}
+$('lang').onchange=()=>{
+  lang=$('lang').value;
+  index=0;
+  try {history.replaceState(null,'','?lang='+lang+location.hash);} catch {}
+  translate();
+};
+$('quizTab').onclick=()=>{location.hash='quiz';};
+$('auditTab').onclick=()=>{location.hash='audit';};
+window.addEventListener('hashchange',view);
+reset(true);
+translate();
+
+</script>
+</body></html>

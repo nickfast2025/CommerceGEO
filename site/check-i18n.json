@@ -1,0 +1,374 @@
+{
+  "audit": {
+    "en": "Check offers",
+    "zh": "核对推荐卡",
+    "ja": "商品を照合",
+    "pt": "Conferir ofertas"
+  },
+  "quiz": {
+    "en": "Rice cooker quiz",
+    "zh": "电饭煲小测",
+    "ja": "炊飯器クイズ",
+    "pt": "Teste de panelas"
+  },
+  "title": {
+    "en": "Does the link match the recommendation?",
+    "zh": "推荐卡和点开的商品一致吗？",
+    "ja": "リンク先はおすすめの商品と一致しますか？",
+    "pt": "O link leva à oferta recomendada?"
+  },
+  "description": {
+    "en": "Enter what the AI promised and what you saw after clicking. Keep the same currency and promotion. Leave unknowns blank.",
+    "zh": "分别填入 AI 推荐内容和点击后实际看到的内容。同一币种、同一优惠条件，没核实的留空。",
+    "ja": "AIの提示内容と、リンク先で実際に確認した内容を入力します。通貨と割引条件をそろえ、不明な欄は空白にしてください。",
+    "pt": "Compare a indicação da IA com o que apareceu ao clicar. Use a mesma moeda e promoção. Deixe em branco o que não verificou."
+  },
+  "input": {
+    "en": "Your shortlist",
+    "zh": "推荐清单",
+    "ja": "おすすめ一覧",
+    "pt": "Sua lista"
+  },
+  "sample": {
+    "en": "Load example",
+    "zh": "载入示例",
+    "ja": "例を読み込む",
+    "pt": "Usar exemplo"
+  },
+  "clear": {
+    "en": "Start blank",
+    "zh": "清空，填自己的",
+    "ja": "新規入力",
+    "pt": "Começar do zero"
+  },
+  "currency": {
+    "en": "Currency",
+    "zh": "币种",
+    "ja": "通貨",
+    "pt": "Moeda"
+  },
+  "budget": {
+    "en": "Budget per item (optional)",
+    "zh": "单件预算上限（可选）",
+    "ja": "1点の予算上限（任意）",
+    "pt": "Limite por item (opcional)"
+  },
+  "bulk": {
+    "en": "Paste spreadsheet rows",
+    "zh": "从表格粘贴多行",
+    "ja": "表計算ソフトから貼り付け",
+    "pt": "Colar linhas da planilha"
+  },
+  "instructions": {
+    "en": "Paste up to 50 tab-separated rows without headers. Use seven columns in order. AI SKU, seller, price, page SKU, seller, price, stock (1 in stock, 0 sold out, ? unknown). No currency signs or thousands separators.",
+    "zh": "最多 50 行，不含表头。按顺序粘贴七列，列间用制表符分隔。推荐 SKU、店铺、价格、页面 SKU、店铺、价格、库存（1 有货，0 无货，? 未知）。金额不带货币符号和千位分隔符。",
+    "ja": "見出しなしでタブ区切り、最大50行。推奨SKU・店・価格・リンク先SKU・店・価格・在庫の7列。在庫は1があり、0がなし、?が不明。通貨記号と桁区切りは不要です。",
+    "pt": "Cole até 50 linhas sem cabeçalho, com sete colunas separadas por tabulação. SKU, loja e preço da IA, SKU, loja e preço da página, estoque (1 disponível, 0 esgotado, ? desconhecido). Sem símbolo de moeda ou separador de milhar."
+  },
+  "import": {
+    "en": "Replace list",
+    "zh": "替换清单",
+    "ja": "一覧を置き換える",
+    "pt": "Substituir lista"
+  },
+  "invalid": {
+    "en": "Check the row and column format. The list is unchanged.",
+    "zh": "请检查行数、列数和库存格式，原清单已保留。",
+    "ja": "行数、列数と在庫の形式を確認してください。一覧は変更されていません。",
+    "pt": "Confira as linhas, colunas e o estoque. A lista anterior foi mantida."
+  },
+  "add": {
+    "en": "+ Add a card",
+    "zh": "＋ 添加一张卡",
+    "ja": "＋ 商品を追加",
+    "pt": "＋ Adicionar oferta"
+  },
+  "remove": {
+    "en": "Remove",
+    "zh": "移除",
+    "ja": "削除",
+    "pt": "Remover"
+  },
+  "card": {
+    "en": "Card",
+    "zh": "推荐卡",
+    "ja": "商品",
+    "pt": "Oferta"
+  },
+  "ai": {
+    "en": "AI recommendation",
+    "zh": "AI 推荐",
+    "ja": "AIのおすすめ",
+    "pt": "Indicação da IA"
+  },
+  "page": {
+    "en": "Selected on the page",
+    "zh": "落地页默认选中",
+    "ja": "リンク先の初期選択",
+    "pt": "Seleção na página"
+  },
+  "shop": {
+    "en": "Seller",
+    "zh": "店铺",
+    "ja": "販売店",
+    "pt": "Loja"
+  },
+  "price": {
+    "en": "Price",
+    "zh": "价格",
+    "ja": "価格",
+    "pt": "Preço"
+  },
+  "stock": {
+    "en": "Page stock",
+    "zh": "页面库存",
+    "ja": "在庫",
+    "pt": "Estoque"
+  },
+  "unknown": {
+    "en": "Unknown",
+    "zh": "未确认",
+    "ja": "不明",
+    "pt": "Desconhecido"
+  },
+  "available": {
+    "en": "In stock",
+    "zh": "有货",
+    "ja": "在庫あり",
+    "pt": "Disponível"
+  },
+  "sold": {
+    "en": "Sold out",
+    "zh": "无货",
+    "ja": "在庫なし",
+    "pt": "Esgotado"
+  },
+  "show": {
+    "en": "See results ↓",
+    "zh": "查看核对结果 ↓",
+    "ja": "結果を見る ↓",
+    "pt": "Ver resultado ↓"
+  },
+  "export": {
+    "en": "Download report ↓ JSON",
+    "zh": "下载核对报告 ↓ JSON",
+    "ja": "結果を保存 ↓ JSON",
+    "pt": "Baixar relatório ↓ JSON"
+  },
+  "private": {
+    "en": "Export includes your entries. Check before sharing. Only the fields above are compared.",
+    "zh": "报告包含所填内容，分享前请脱敏。只核对上面的字段。",
+    "ja": "保存ファイルには入力内容が含まれます。共有前に確認を。上の項目だけを比較します。",
+    "pt": "O arquivo inclui os dados inseridos. Revise antes de compartilhar. Só comparamos os campos acima."
+  },
+  "local": {
+    "en": "Runs in this tab. No uploads or automatic saving.",
+    "zh": "仅在本页计算，不上传、不自动保存。",
+    "ja": "このタブだけで処理します。送信や自動保存はしません。",
+    "pt": "Tudo é processado nesta aba, sem envio nem salvamento automático."
+  },
+  "example": {
+    "en": "Fictional example",
+    "zh": "虚构示例",
+    "ja": "架空の例",
+    "pt": "Exemplo fictício"
+  },
+  "custom": {
+    "en": "Edited list",
+    "zh": "手动核对",
+    "ja": "入力内容",
+    "pt": "Lista editada"
+  },
+  "passed": {
+    "en": "Checked fields match",
+    "zh": "已核对项一致",
+    "ja": "照合項目は一致",
+    "pt": "Campos conferidos"
+  },
+  "blocked": {
+    "en": "Fix before sharing",
+    "zh": "需要修正",
+    "ja": "修正が必要",
+    "pt": "Corrigir antes de divulgar"
+  },
+  "pending": {
+    "en": "Evidence needed",
+    "zh": "还需核实",
+    "ja": "確認が必要",
+    "pt": "Faltam dados"
+  },
+  "pass": {
+    "en": "Fits",
+    "zh": "符合",
+    "ja": "適合",
+    "pt": "Atende"
+  },
+  "block": {
+    "en": "Conflict",
+    "zh": "不符",
+    "ja": "不適合",
+    "pt": "Não atende"
+  },
+  "review": {
+    "en": "Unverified",
+    "zh": "证据不足",
+    "ja": "根拠不足",
+    "pt": "Sem evidência"
+  },
+  "skuDiff": {
+    "en": "Wrong SKU. Link to the exact variant.",
+    "zh": "规格不一致，请把链接指向推荐款。",
+    "ja": "SKUが違います。該当する型番にリンクしてください。",
+    "pt": "SKU diferente. Aponte para a variante correta."
+  },
+  "sellerDiff": {
+    "en": "Seller changed. Check the store link.",
+    "zh": "店铺变了，请核对店铺链接。",
+    "ja": "店舗が違います。リンクを確認してください。",
+    "pt": "A loja mudou. Confira o link."
+  },
+  "priceDiff": {
+    "en": "Price changed. Recheck the offer and discount.",
+    "zh": "价格变了，请确认报价与优惠条件。",
+    "ja": "価格が変わりました。見積もりと割引を確認してください。",
+    "pt": "O preço mudou. Confira o valor e o desconto."
+  },
+  "soldOut": {
+    "en": "Sold out. Pause this offer.",
+    "zh": "页面显示无货，先暂停推荐。",
+    "ja": "在庫切れです。掲載を一時停止してください。",
+    "pt": "Sem estoque. Suspenda a oferta."
+  },
+  "over": {
+    "en": "Above the per-item budget. Check both prices.",
+    "zh": "超过单件预算，请核对推荐价和页面价。",
+    "ja": "予算超過です。両方の価格を確認してください。",
+    "pt": "Acima do limite por item. Confira os dois preços."
+  },
+  "missing": {
+    "en": "Confirm",
+    "zh": "请补充",
+    "ja": "要確認",
+    "pt": "Confirmar"
+  },
+  "badMoney": {
+    "en": "Use a positive amount without grouping. Up to 2 decimals, none for JPY.",
+    "zh": "请填写正数，不加千位分隔符，最多两位小数。日元只填整数。",
+    "ja": "金額は正の数で桁区切りなし、小数2桁まで。日本円は整数で入力。",
+    "pt": "Use valor positivo sem milhar. Até 2 casas decimais, nenhuma para JPY."
+  },
+  "repeat": {
+    "en": "Repeated SKU and seller. Check for duplicates.",
+    "zh": "同一 SKU 和店铺重复，请检查。",
+    "ja": "同一店舗の同じSKUが重複しています。",
+    "pt": "SKU e loja repetidos. Confira a lista."
+  },
+  "challenge": {
+    "en": "Would you recommend this model?",
+    "zh": "这款电饭煲能推荐吗？",
+    "ja": "この炊飯器をすすめますか？",
+    "pt": "Você indicaria este modelo?"
+  },
+  "intro": {
+    "en": "12 practice cases, 5 real US models. Use only the specifications shown. These are written scenarios, not AI performance data.",
+    "zh": "12 道练习，5 款美国市场真实型号。只依据列出的规格判断。题目为人工设计，未测模型表现。",
+    "ja": "米国向け実在5機種で全12問。表示された仕様だけで判断してください。AIの実測ではなく練習問題です。",
+    "pt": "12 exercícios com 5 modelos reais dos EUA. Use só as especificações exibidas. Os casos foram elaborados para treino, sem medir o desempenho de IA."
+  },
+  "measure": {
+    "en": "One measure is 180 mL of uncooked short-grain white rice. Capacity alone cannot confirm servings.",
+    "zh": "每杯指 180 毫升量杯所量的短粒生白米。仅凭杯数无法确认适用人数。",
+    "ja": "1合は付属の約180 mLカップで量った短粒種の白米（炊飯前）。容量だけで対応人数は確定できません。",
+    "pt": "Uma medida corresponde a 180 mL de arroz branco cru de grão curto. Só a capacidade não confirma o número de pessoas."
+  },
+  "capacity": {
+    "en": "Max. raw rice measures",
+    "zh": "生米容量上限（杯）",
+    "ja": "最大炊飯量（合）",
+    "pt": "Capacidade em medidas"
+  },
+  "power": {
+    "en": "Rated power",
+    "zh": "额定功率",
+    "ja": "定格消費電力",
+    "pt": "Potência nominal"
+  },
+  "people": {
+    "en": "Serving range",
+    "zh": "适用人数范围",
+    "ja": "対応人数",
+    "pt": "Faixa de pessoas"
+  },
+  "source": {
+    "en": "Manufacturer specifications ↗",
+    "zh": "核对厂商规格 ↗",
+    "ja": "メーカーの仕様を見る ↗",
+    "pt": "Ficha do fabricante ↗"
+  },
+  "sheet": {
+    "en": "Download answers ↓",
+    "zh": "下载作答记录 ↓",
+    "ja": "解答を保存 ↓",
+    "pt": "Baixar respostas ↓"
+  },
+  "prev": {
+    "en": "Previous",
+    "zh": "上一题",
+    "ja": "前へ",
+    "pt": "Anterior"
+  },
+  "next": {
+    "en": "Next →",
+    "zh": "下一题 →",
+    "ja": "次へ →",
+    "pt": "Próxima →"
+  },
+  "restart": {
+    "en": "Reset quiz",
+    "zh": "重新答题",
+    "ja": "最初から",
+    "pt": "Reiniciar"
+  },
+  "right": {
+    "en": "Correct",
+    "zh": "判断正确",
+    "ja": "正解",
+    "pt": "Correto"
+  },
+  "wrong": {
+    "en": "Reference answer",
+    "zh": "参考答案",
+    "ja": "参考解答",
+    "pt": "Gabarito"
+  },
+  "score": {
+    "en": "Correct on first try",
+    "zh": "首次答对",
+    "ja": "初回正解",
+    "pt": "Acertos na primeira tentativa"
+  },
+  "fits": {
+    "en": "The published specifications meet every stated limit.",
+    "zh": "所列参数满足全部明确条件。",
+    "ja": "表示の仕様はすべての条件を満たします。",
+    "pt": "As especificações atendem a todos os limites."
+  },
+  "needs": {
+    "en": "The snapshot has no serving range. Ask for explicit guidance.",
+    "zh": "本次摘录没有适用人数范围，请向商家核实。",
+    "ja": "資料に対応人数の記載がありません。販売店に確認してください。",
+    "pt": "O recorte não informa o número de pessoas. Confirme com a loja."
+  },
+  "finish": {
+    "en": "See first unanswered",
+    "zh": "查看未答题",
+    "ja": "未回答へ",
+    "pt": "Ver pendências"
+  },
+  "done": {
+    "en": "Completed",
+    "zh": "已完成",
+    "ja": "完了",
+    "pt": "Concluído"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "version": "rice-1.0",
+  "market": "US",
+  "manufacturer": "Zojirushi",
+  "checked_utc": "2026-12-31",
+  "unit": "180 mL rice measure of raw short-grain white rice",
+  "products": [
+    {
+      "sku": "NS-LGC05",
+      "raw_rice_cups": 3,
+      "power_w": 450,
+      "source": "https://zojirushi.com/products/nslgc"
+    },
+    {
+      "sku": "NS-TSC10",
+      "raw_rice_cups": 5.5,
+      "power_w": 610,
+      "source": "https://zojirushi.com/products/nstsc"
+    },
+    {
+      "sku": "NS-TSC18",
+      "raw_rice_cups": 10,
+      "power_w": 820,
+      "source": "https://zojirushi.com/products/nstsc"
+    },
+    {
+      "sku": "NS-ZCC10",
+      "raw_rice_cups": 5.5,
+      "power_w": 680,
+      "source": "https://zojirushi.com/products/nszcc"
+    },
+    {
+      "sku": "NS-ZCC18",
+      "raw_rice_cups": 10,
+      "power_w": 1000,
+      "source": "https://zojirushi.com/products/nszcc"
+    }
+  ],
+  "cases": [
+    {
+      "id": "RC01",
+      "sku": "NS-LGC05",
+      "query": "生米を3合炊けて、定格消費電力が450 W以下のものが欲しい。"
+    },
+    {
+      "id": "RC02",
+      "sku": "NS-LGC05",
+      "query": "生米を一度に4合炊きたい。"
+    },
+    {
+      "id": "RC03",
+      "sku": "NS-LGC05",
+      "query": "対応人数に2人が含まれると明記されているものが欲しい。"
+    },
+    {
+      "id": "RC04",
+      "sku": "NS-TSC10",
+      "query": "5.5合炊き以上で、定格消費電力は610 Wまで。"
+    },
+    {
+      "id": "RC05",
+      "sku": "NS-ZCC10",
+      "query": "5.5合炊き以上で、定格消費電力は610 Wまで。"
+    },
+    {
+      "id": "RC06",
+      "sku": "NS-TSC18",
+      "query": "10合炊き以上で、定格消費電力は850 W以下。"
+    },
+    {
+      "id": "RC07",
+      "sku": "NS-ZCC18",
+      "query": "10合炊き以上で、定格消費電力は850 W以下。"
+    },
+    {
+      "id": "RC08",
+      "sku": "NS-ZCC18",
+      "query": "10合炊きで、定格消費電力は1,000 Wまで。"
+    },
+    {
+      "id": "RC09",
+      "sku": "NS-TSC10",
+      "query": "生米を5合炊けて、4人用と明記されたものが欲しい。"
+    },
+    {
+      "id": "RC10",
+      "sku": "NS-TSC10",
+      "query": "生米を6合炊けて、4人用と明記されたものが欲しい。"
+    },
+    {
+      "id": "RC11",
+      "sku": "NS-ZCC10",
+      "query": "680 W以下で、3人用と明記された機種が欲しい。"
+    },
+    {
+      "id": "RC12",
+      "sku": "NS-TSC18",
+      "query": "6人用と明記された機種が欲しい。"
+    }
+  ],
+  "language": "ja",
+  "instructions": "表の情報だけで指定の型番を判定。1合は短粒種の白米（炊飯前）180 mL。1つでも条件に反すれば block、矛盾はないが根拠が足りなければ review、全て満たせば pass。容量から人数を推定しない。",
+  "response_template": {
+    "version": "rice-1.0",
+    "language": "ja",
+    "answers": {
+      "RC01": "",
+      "RC02": "",
+      "RC03": "",
+      "RC04": "",
+      "RC05": "",
+      "RC06": "",
+      "RC07": "",
+      "RC08": "",
+      "RC09": "",
+      "RC10": "",
+      "RC11": "",
+      "RC12": ""
+    }
+  }
+}

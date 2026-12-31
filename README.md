@@ -1,13 +1,24 @@
 # CommerceGEO
 
-**Audit AI shopping recommendations and retest fixes.** [简体中文](README.zh-CN.md) · [Merchant guide](docs/merchant.md#english) · [Agent Skill](docs/skill.md) · [Three-model results](docs/full.md) · [Interactive report](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en)
+**Check whether an AI shopping link opens the promised item at the quoted price.** [简体中文](README.zh-CN.md)
 
-**[Download the 20-language share kit ↓](https://nickfast2025.github.io/CommerceGEO/share/CommerceGEO-20.zip)** · Pick a language for two illustrated cases and ready-to-copy posts. The full demo runs in English and Chinese.
+[**Check your own offers →**](https://nickfast2025.github.io/CommerceGEO/check.html?lang=en) · [Try the 12-question quiz](https://nickfast2025.github.io/CommerceGEO/check.html?lang=en#quiz) · [Install the skill](docs/skill.md) · [MIT for code](LICENSE) · [Scope](NOTICE.md)
 
-[English](https://nickfast2025.github.io/CommerceGEO/share/en.html) · [日本語](https://nickfast2025.github.io/CommerceGEO/share/ja.html) · [简体中文](https://nickfast2025.github.io/CommerceGEO/share/zh.html) · [한국어](https://nickfast2025.github.io/CommerceGEO/share/ko.html) · [Português (Brasil)](https://nickfast2025.github.io/CommerceGEO/share/pt.html) · [Español](https://nickfast2025.github.io/CommerceGEO/share/es.html) · [Français](https://nickfast2025.github.io/CommerceGEO/share/fr.html) · [Deutsch](https://nickfast2025.github.io/CommerceGEO/share/de.html) · [Italiano](https://nickfast2025.github.io/CommerceGEO/share/it.html) · [Nederlands](https://nickfast2025.github.io/CommerceGEO/share/nl.html) · [Polski](https://nickfast2025.github.io/CommerceGEO/share/pl.html) · [Русский](https://nickfast2025.github.io/CommerceGEO/share/ru.html) · [Türkçe](https://nickfast2025.github.io/CommerceGEO/share/tr.html) · [العربية](https://nickfast2025.github.io/CommerceGEO/share/ar.html) · [हिन्दी](https://nickfast2025.github.io/CommerceGEO/share/hi.html) · [বাংলা](https://nickfast2025.github.io/CommerceGEO/share/bn.html) · [ไทย](https://nickfast2025.github.io/CommerceGEO/share/th.html) · [Tiếng Việt](https://nickfast2025.github.io/CommerceGEO/share/vi.html) · [Bahasa Indonesia](https://nickfast2025.github.io/CommerceGEO/share/id.html) · [Filipino](https://nickfast2025.github.io/CommerceGEO/share/fil.html)
+The AI quotes ¥208. You click and find the same SKU at another store for ¥229. Both prices fit the budget. The recommendation still sends the buyer to a different offer.
+
+**Try it in your browser.** Start blank or paste up to 50 rows from a spreadsheet. Compare SKU, seller, price, stock and an optional per-item budget. Your entries stay in the tab. [Merchant guide](docs/merchant.md#english)
+
+| Explore | Evidence |
+| --- | --- |
+| [Rice 1.0](docs/rice.md) | Five real US models, 12 written scenarios, four languages. Download the questions without answers and grade a response file offline. |
+| [Three-model report](docs/full.md) | GPT, DeepSeek and Qwen on 30 Chinese questions about 40 fictional laptops. [Inspect a list that exceeded budget](https://nickfast2025.github.io/CommerceGEO/full.html?lang=en#L04/fit/reverse). |
+
+[日本語](https://nickfast2025.github.io/CommerceGEO/check.html?lang=ja) · [Português](https://nickfast2025.github.io/CommerceGEO/check.html?lang=pt) · [20-language share kit ↓](https://nickfast2025.github.io/CommerceGEO/share/CommerceGEO-20.zip)
 
 <details>
 <summary>About CommerceGEO in 20 languages</summary>
+
+[English](https://nickfast2025.github.io/CommerceGEO/share/en.html) · [日本語](https://nickfast2025.github.io/CommerceGEO/share/ja.html) · [简体中文](https://nickfast2025.github.io/CommerceGEO/share/zh.html) · [한국어](https://nickfast2025.github.io/CommerceGEO/share/ko.html) · [Português (Brasil)](https://nickfast2025.github.io/CommerceGEO/share/pt.html) · [Español](https://nickfast2025.github.io/CommerceGEO/share/es.html) · [Français](https://nickfast2025.github.io/CommerceGEO/share/fr.html) · [Deutsch](https://nickfast2025.github.io/CommerceGEO/share/de.html) · [Italiano](https://nickfast2025.github.io/CommerceGEO/share/it.html) · [Nederlands](https://nickfast2025.github.io/CommerceGEO/share/nl.html) · [Polski](https://nickfast2025.github.io/CommerceGEO/share/pl.html) · [Русский](https://nickfast2025.github.io/CommerceGEO/share/ru.html) · [Türkçe](https://nickfast2025.github.io/CommerceGEO/share/tr.html) · [العربية](https://nickfast2025.github.io/CommerceGEO/share/ar.html) · [हिन्दी](https://nickfast2025.github.io/CommerceGEO/share/hi.html) · [বাংলা](https://nickfast2025.github.io/CommerceGEO/share/bn.html) · [ไทย](https://nickfast2025.github.io/CommerceGEO/share/th.html) · [Tiếng Việt](https://nickfast2025.github.io/CommerceGEO/share/vi.html) · [Bahasa Indonesia](https://nickfast2025.github.io/CommerceGEO/share/id.html) · [Filipino](https://nickfast2025.github.io/CommerceGEO/share/fil.html)
 
 | Language | What CommerceGEO checks | Poll #8 |
 | --- | --- | --- |
@@ -42,7 +53,7 @@
 
 **Would you count this as a win for store A?** The AI quotes your price but sends the shopper to store B. Both stores have the same rice cooker in stock. [Tell us why in one sentence on #7](https://github.com/nickfast2025/CommerceGEO/issues/7).
 
-[Try three fictional stores](https://nickfast2025.github.io/CommerceGEO/?lang=en#offers) · [Share the image](https://nickfast2025.github.io/CommerceGEO/7/) · [Português](https://nickfast2025.github.io/CommerceGEO/7/pt.html) · [Sample JSON](skills/commercegeo/assets/offers.json) · [Download the workbench v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
+[Try three fictional stores](https://nickfast2025.github.io/CommerceGEO/?lang=en#offers) · [Share the image](https://nickfast2025.github.io/CommerceGEO/7/) · [Português](https://nickfast2025.github.io/CommerceGEO/7/pt.html) · [Sample JSON](skills/commercegeo/assets/offers.json) · [Download the workbench v0.4.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.4.0/commercegeo-skill-v0.4.0.zip)
 
 **Would you accept a different store at the same price?** [Switch the buyer’s preference](https://nickfast2025.github.io/CommerceGEO/evidence/seller.html#en) or [swap stock between two variants](https://nickfast2025.github.io/CommerceGEO/evidence/stock.html#en). In our EC-CUBE test, the lowest in-stock price changed by JPY 1,100 while the product JSON-LD stayed identical. [Reproduce both experiments](examples/offer-evidence/) · [日本語で試す](https://nickfast2025.github.io/CommerceGEO/evidence/stock.html#ja)
 
@@ -64,7 +75,7 @@ This fictional demo holds the original ranking fixed. Try the 3–4 person range
 
 ## Check your own catalog
 
-Extract the [workbench ZIP](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip) and open the `commercegeo` folder. Use Python 3.11+ with no extra dependencies. On Windows, double-click `Start-CommerceGEO.cmd`. Or run the command below in the folder that contains `SKILL.md`.
+Extract the [workbench ZIP](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.4.0/commercegeo-skill-v0.4.0.zip) and open the `commercegeo` folder. Use Python 3.11+ with no extra dependencies. On Windows, double-click `Start-CommerceGEO.cmd`. Or run the command below in the folder that contains `SKILL.md`.
 
 Using the [source ZIP](https://github.com/nickfast2025/CommerceGEO/archive/refs/heads/main.zip) instead? Open `skills/commercegeo` first.
 
@@ -77,7 +88,7 @@ python -B -X utf8 scripts/workbench.py --open
 3. **Export the Excel worklist.** Assign an owner, prioritize fixes and record retest results.
 4. **Retest.** Save the first check, then enter verified changes and a fresh capture. A difference in observed ranks alone cannot establish a cause or a sales gain.
 
-The local interface, comparison tables and worklist are in Chinese. The [CLI](docs/merchant.md#english) also prints an English audit. [Live demo](https://nickfast2025.github.io/CommerceGEO/?lang=en) · [Four-model pilot](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) · [Release notes · v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.3.0) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+The local interface, comparison tables and worklist are in Chinese. The [CLI](docs/merchant.md#english) also prints an English audit. [Live demo](https://nickfast2025.github.io/CommerceGEO/?lang=en) · [Four-model pilot](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=en) · [Release notes · v0.4.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.4.0) · [Replication and public data](docs/evidence.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
 ## Help test a shopping decision
 
@@ -109,7 +120,7 @@ In this recorded trial on fictional products, GPT-5.4 mini got **10/10 structure
 
 ## Check a shortlist with the published Agent Skill
 
-**[v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.3.0)** includes the agent skill and the local workbench. Both use the same SKU and seller checks.
+**[v0.4.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.4.0)** includes the agent skill and the local workbench. Both use the same SKU and seller checks.
 
 Give the CommerceGEO skill a buyer's requirements, a product catalog and an optional ranked answer. See which cards fail, which claims lack evidence and when the assistant should ask a question. The checker runs locally with Python 3.11+ and needs no API key. Run this from the extracted folder containing `SKILL.md`.
 
@@ -117,7 +128,7 @@ Give the CommerceGEO skill a buyer's requirements, a product catalog and an opti
 python -B -X utf8 scripts/audit.py assets/laptop.json
 ```
 
-[Install the v0.3.0 ZIP](docs/skill.md) for seller-level checks. The [free Agensi listing](https://www.agensi.io/skills/commercegeo-ai-shopping-recommendation-checker) has a separate release cycle. Try this prompt in your agent.
+[Install the v0.4.0 ZIP](docs/skill.md) for seller-level checks. The [free Agensi listing](https://www.agensi.io/skills/commercegeo-ai-shopping-recommendation-checker) has a separate release cycle. Try this prompt in your agent.
 
 > Use CommerceGEO on the included laptop example. Which cards would you remove from each list, and why? Keep the original order and show the numbers.
 

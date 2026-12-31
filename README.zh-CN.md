@@ -1,13 +1,24 @@
 # CommerceGEO
 
-**AI 导购推荐诊断与优化**　[English](README.md) · [商家试用指南](docs/merchant.md) · [安装 Agent Skill](docs/skill.zh-CN.md) · [三模型实测](docs/full.md#中文说明) · [交互报告](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh)
+**AI 推荐的那一款，点开还是同一家店、同一个价吗？** [English](README.md)
 
-**[下载 20 种语言的推广素材包 ↓](https://nickfast2025.github.io/CommerceGEO/share/CommerceGEO-20.zip)** · 每种语言都有两张海报和两份可复制的文案。完整演示支持中文和英文。
+[**免安装，核对自己的推荐卡 →**](https://nickfast2025.github.io/CommerceGEO/check.html?lang=zh) · [试做 12 道电饭煲题](https://nickfast2025.github.io/CommerceGEO/check.html?lang=zh#quiz) · [安装 Agent Skill](docs/skill.zh-CN.md) · [代码 MIT 许可](LICENSE) · [授权范围](NOTICE.md)
 
-[English](https://nickfast2025.github.io/CommerceGEO/share/en.html) · [日本語](https://nickfast2025.github.io/CommerceGEO/share/ja.html) · [简体中文](https://nickfast2025.github.io/CommerceGEO/share/zh.html) · [한국어](https://nickfast2025.github.io/CommerceGEO/share/ko.html) · [Português (Brasil)](https://nickfast2025.github.io/CommerceGEO/share/pt.html) · [Español](https://nickfast2025.github.io/CommerceGEO/share/es.html) · [Français](https://nickfast2025.github.io/CommerceGEO/share/fr.html) · [Deutsch](https://nickfast2025.github.io/CommerceGEO/share/de.html) · [Italiano](https://nickfast2025.github.io/CommerceGEO/share/it.html) · [Nederlands](https://nickfast2025.github.io/CommerceGEO/share/nl.html) · [Polski](https://nickfast2025.github.io/CommerceGEO/share/pl.html) · [Русский](https://nickfast2025.github.io/CommerceGEO/share/ru.html) · [Türkçe](https://nickfast2025.github.io/CommerceGEO/share/tr.html) · [العربية](https://nickfast2025.github.io/CommerceGEO/share/ar.html) · [हिन्दी](https://nickfast2025.github.io/CommerceGEO/share/hi.html) · [বাংলা](https://nickfast2025.github.io/CommerceGEO/share/bn.html) · [ไทย](https://nickfast2025.github.io/CommerceGEO/share/th.html) · [Tiếng Việt](https://nickfast2025.github.io/CommerceGEO/share/vi.html) · [Bahasa Indonesia](https://nickfast2025.github.io/CommerceGEO/share/id.html) · [Filipino](https://nickfast2025.github.io/CommerceGEO/share/fil.html)
+AI 报价 208 元，点进去同款却是另一家店的 229 元。两者都在预算内，买家点开的商品报价却和推荐卡不同。
+
+**打开网页即可试用。** 清空示例后，填写或从表格粘贴最多 50 张推荐卡。核对 SKU、店铺、价格、库存和可选的单件预算。输入内容只在当前页面处理。[商家使用指南](docs/merchant.md)
+
+| 想看什么 | 用了哪些数据 |
+| --- | --- |
+| [电饭煲评测 Rice 1.0](docs/rice.md) | 5 款真实美版型号，12 道人工编写的情境题，中英日葡四语。可单独下载无答案题目并离线评分。 |
+| [三模型实测](docs/full.md) | GPT、DeepSeek 和 Qwen 在 40 款虚构笔记本上的 30 道中文题。[看一条超预算的推荐](https://nickfast2025.github.io/CommerceGEO/full.html?lang=zh#L04/fit/reverse)。 |
+
+[下载 20 种语言的推广素材包 ↓](https://nickfast2025.github.io/CommerceGEO/share/CommerceGEO-20.zip)
 
 <details>
 <summary>展开查看 20 种语言的项目简介</summary>
+
+[English](https://nickfast2025.github.io/CommerceGEO/share/en.html) · [日本語](https://nickfast2025.github.io/CommerceGEO/share/ja.html) · [简体中文](https://nickfast2025.github.io/CommerceGEO/share/zh.html) · [한국어](https://nickfast2025.github.io/CommerceGEO/share/ko.html) · [Português (Brasil)](https://nickfast2025.github.io/CommerceGEO/share/pt.html) · [Español](https://nickfast2025.github.io/CommerceGEO/share/es.html) · [Français](https://nickfast2025.github.io/CommerceGEO/share/fr.html) · [Deutsch](https://nickfast2025.github.io/CommerceGEO/share/de.html) · [Italiano](https://nickfast2025.github.io/CommerceGEO/share/it.html) · [Nederlands](https://nickfast2025.github.io/CommerceGEO/share/nl.html) · [Polski](https://nickfast2025.github.io/CommerceGEO/share/pl.html) · [Русский](https://nickfast2025.github.io/CommerceGEO/share/ru.html) · [Türkçe](https://nickfast2025.github.io/CommerceGEO/share/tr.html) · [العربية](https://nickfast2025.github.io/CommerceGEO/share/ar.html) · [हिन्दी](https://nickfast2025.github.io/CommerceGEO/share/hi.html) · [বাংলা](https://nickfast2025.github.io/CommerceGEO/share/bn.html) · [ไทย](https://nickfast2025.github.io/CommerceGEO/share/th.html) · [Tiếng Việt](https://nickfast2025.github.io/CommerceGEO/share/vi.html) · [Bahasa Indonesia](https://nickfast2025.github.io/CommerceGEO/share/id.html) · [Filipino](https://nickfast2025.github.io/CommerceGEO/share/fil.html)
 
 | 语言 | CommerceGEO 能检查什么 | 第 8 号投票 |
 | --- | --- | --- |
@@ -42,7 +53,7 @@
 
 **如果你是 A 店商家，这次推荐算你的吗？** 两家店卖同一款电饭煲，AI 报了你家的价格，却把买家带到 B 店。这是虚构案例，欢迎[在 #7 留一句看法](https://github.com/nickfast2025/CommerceGEO/issues/7)。
 
-[切换三家店试试](https://nickfast2025.github.io/CommerceGEO/?lang=zh#offers) · [分享这张图](https://nickfast2025.github.io/CommerceGEO/7/zh.html) · [查看样例数据](skills/commercegeo/assets/offers.json) · [下载商家检查台 v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)
+[切换三家店试试](https://nickfast2025.github.io/CommerceGEO/?lang=zh#offers) · [分享这张图](https://nickfast2025.github.io/CommerceGEO/7/zh.html) · [查看样例数据](skills/commercegeo/assets/offers.json) · [下载商家检查台 v0.4.0](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.4.0/commercegeo-skill-v0.4.0.zip)
 
 **两家同价，换店也能接受吗？** [切换买家要求](https://nickfast2025.github.io/CommerceGEO/evidence/seller.html#zh)，再试试[交换两个规格的库存](https://nickfast2025.github.io/CommerceGEO/evidence/stock.html#zh)。在 EC-CUBE 模拟测试中，商品结构化数据完全相同，最低有货价却相差 1,100 日元。[复现两个实验](examples/offer-evidence/) · [日本語で試す](https://nickfast2025.github.io/CommerceGEO/evidence/stock.html#ja)
 
@@ -64,7 +75,7 @@
 
 ## 用自己的商品复测
 
-解压[商家检查台](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.3.0/commercegeo-skill-v0.3.0.zip)，打开 `commercegeo` 文件夹。需要 Python 3.11 或更高版本，无需额外安装依赖。Windows 用户可以双击 `Start-CommerceGEO.cmd`。也可以在包含 `SKILL.md` 的目录中运行下面的命令。
+解压[商家检查台](https://github.com/nickfast2025/CommerceGEO/releases/download/v0.4.0/commercegeo-skill-v0.4.0.zip)，打开 `commercegeo` 文件夹。需要 Python 3.11 或更高版本，无需额外安装依赖。Windows 用户可以双击 `Start-CommerceGEO.cmd`。也可以在包含 `SKILL.md` 的目录中运行下面的命令。
 
 如果下载的是[项目源码](https://github.com/nickfast2025/CommerceGEO/archive/refs/heads/main.zip)，请先进入 `skills/commercegeo` 目录。
 
@@ -77,7 +88,7 @@ python -B -X utf8 scripts/workbench.py --open
 3. **导出整改清单 Excel**。按优先级分配问题，登记负责人和复测结果。
 4. **前后对比**。保存修改前的检查，补充新资料并录入复测回答。排名来自提供的清单，单次变化无法证明修改带来了更多推荐或订单。
 
-[中文在线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh) · [四模型试点](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [v0.3.0 发布说明](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.3.0) · [复测与公开数据](docs/evidence.zh-CN.md) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
+[中文在线演示](https://nickfast2025.github.io/CommerceGEO/?lang=zh) · [四模型试点](https://nickfast2025.github.io/CommerceGEO/pilot.html?lang=zh) · [v0.4.0 发布说明](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.4.0) · [复测与公开数据](docs/evidence.zh-CN.md) · [研究路线](ROADMAP.md) · [参与贡献](CONTRIBUTING.md)
 
 ## 你会怎么判断这三个案例？
 
@@ -109,7 +120,7 @@ python -B -X utf8 scripts/workbench.py --open
 
 ## 使用已发布的 Agent Skill
 
-**[v0.3.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.3.0)** 包含 Agent Skill 和本地商家检查台，两者共用同一套 SKU 和店铺核验规则。
+**[v0.4.0](https://github.com/nickfast2025/CommerceGEO/releases/tag/v0.4.0)** 包含 Agent Skill 和本地商家检查台，两者共用同一套 SKU 和店铺核验规则。
 
 提供买家要求和商品目录，也可以附上实际推荐清单。检查哪些商品不合格、哪些说法缺少证据，以及是否应该先向买家追问。检查器只需 Python 3.11 或更高版本，无需 API 密钥。解压后，在包含 `SKILL.md` 的目录下运行以下命令。
 
@@ -117,7 +128,7 @@ python -B -X utf8 scripts/workbench.py --open
 python -B -X utf8 scripts/audit.py assets/laptop.json --lang zh
 ```
 
-使用多店核验时，请[安装 GitHub 的 v0.3.0 版](docs/skill.zh-CN.md)。[Agensi 免费版](https://www.agensi.io/skills/commercegeo-ai-shopping-recommendation-checker)单独更新。安装后可以把下面这句话发给你的 Agent。
+使用多店核验时，请[安装 GitHub 的 v0.4.0 版](docs/skill.zh-CN.md)。[Agensi 免费版](https://www.agensi.io/skills/commercegeo-ai-shopping-recommendation-checker)单独更新。安装后可以把下面这句话发给你的 Agent。
 
 > 用 CommerceGEO 运行自带的笔记本案例。逐份清单核对，哪些商品卡应该撤下？保留原顺序，列出判断所依据的数字。
 

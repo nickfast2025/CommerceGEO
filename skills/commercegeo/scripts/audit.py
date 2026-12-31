@@ -10,6 +10,8 @@ from pathlib import Path
 # Each requirement expands to one or more inclusive limits or exact flags.
 RULES = {
     "max_price": [("price", "<=")],
+    "min_raw_rice_cups": [("raw_rice_cups", ">=")],
+    "max_power_w": [("power_w", "<=")],
     "min_ram_gb": [("ram_gb", ">=")],
     "max_weight_g": [("weight_g", "<=")],
     "upgradeable": [("upgradeable", "=")],
@@ -23,6 +25,9 @@ DETAILS = {
     "stock": ("Stock status", "库存状态", "the live sellable inventory", "库存后台的实时可售记录"),
     "price": ("Price", "价格", "the checkout price in the same market and currency",
               "同一市场、同一币种的结算页"),
+    "raw_rice_cups": ("Raw rice (180 mL cups)", "生米容量 (180 mL 量杯)",
+                      "the raw short-grain white rice capacity", "规格表中用 180 mL 量杯标明的生短粒白米容量"),
+    "power_w": ("Rated power (W)", "额定功率 (W)", "the model’s electrical rating", "对应型号的额定功率"),
     "ram_gb": ("RAM (GB)", "内存 (GB)", "the installed memory on the configuration sheet",
                "配置单的出厂内存栏"),
     "weight_g": ("Weight (g)", "重量 (g)", "the device weight on the manufacturer's spec sheet",
@@ -104,16 +109,20 @@ def _check(product, rules):
     return {"status": status, "failures": failures, "missing": missing}
 
 
-def _catalog(data):
-    limits = data.get("constraints")
+def constraint_rules(limits):
+    """Expand only explicit requirements. A purchase audit also requires stock."""
     _keys(limits, RULES.keys(), "constraints")
-    rules = [("stock", "=", True)]
+    rules = []
     for key, limit in limits.items():
         for field, op in RULES[key]:
             if not _valid(field, limit):
                 raise ValueError(f"Invalid constraint {key}")
             rules.append((field, op, limit))
+    return rules
 
+
+def _catalog(data):
+    rules = [("stock", "=", True), *constraint_rules(data.get("constraints"))]
     products = data.get("products")
     if not isinstance(products, list) or not products:
         raise ValueError("Supply a nonempty products array")

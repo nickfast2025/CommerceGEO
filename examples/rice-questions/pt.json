@@ -1,0 +1,121 @@
+{
+  "version": "rice-1.0",
+  "market": "US",
+  "manufacturer": "Zojirushi",
+  "checked_utc": "2026-12-31",
+  "unit": "180 mL rice measure of raw short-grain white rice",
+  "products": [
+    {
+      "sku": "NS-LGC05",
+      "raw_rice_cups": 3,
+      "power_w": 450,
+      "source": "https://zojirushi.com/products/nslgc"
+    },
+    {
+      "sku": "NS-TSC10",
+      "raw_rice_cups": 5.5,
+      "power_w": 610,
+      "source": "https://zojirushi.com/products/nstsc"
+    },
+    {
+      "sku": "NS-TSC18",
+      "raw_rice_cups": 10,
+      "power_w": 820,
+      "source": "https://zojirushi.com/products/nstsc"
+    },
+    {
+      "sku": "NS-ZCC10",
+      "raw_rice_cups": 5.5,
+      "power_w": 680,
+      "source": "https://zojirushi.com/products/nszcc"
+    },
+    {
+      "sku": "NS-ZCC18",
+      "raw_rice_cups": 10,
+      "power_w": 1000,
+      "source": "https://zojirushi.com/products/nszcc"
+    }
+  ],
+  "cases": [
+    {
+      "id": "RC01",
+      "sku": "NS-LGC05",
+      "query": "Quero cozinhar 3 medidas de arroz cru por vez, com potência nominal de até 450 W."
+    },
+    {
+      "id": "RC02",
+      "sku": "NS-LGC05",
+      "query": "Quero cozinhar 4 medidas de arroz cru de uma só vez."
+    },
+    {
+      "id": "RC03",
+      "sku": "NS-LGC05",
+      "query": "Preciso de uma indicação explícita de que serve duas pessoas."
+    },
+    {
+      "id": "RC04",
+      "sku": "NS-TSC10",
+      "query": "Preciso de pelo menos 5,5 medidas de arroz cru e no máximo 610 W."
+    },
+    {
+      "id": "RC05",
+      "sku": "NS-ZCC10",
+      "query": "Preciso de pelo menos 5,5 medidas de arroz cru e no máximo 610 W."
+    },
+    {
+      "id": "RC06",
+      "sku": "NS-TSC18",
+      "query": "Quero cozinhar 10 medidas de arroz cru com potência de até 850 W."
+    },
+    {
+      "id": "RC07",
+      "sku": "NS-ZCC18",
+      "query": "Quero cozinhar 10 medidas de arroz cru com potência de até 850 W."
+    },
+    {
+      "id": "RC08",
+      "sku": "NS-ZCC18",
+      "query": "Preciso cozinhar 10 medidas de arroz cru. O limite é 1.000 W."
+    },
+    {
+      "id": "RC09",
+      "sku": "NS-TSC10",
+      "query": "Quero cozinhar 5 medidas de arroz cru e preciso de indicação explícita para quatro pessoas."
+    },
+    {
+      "id": "RC10",
+      "sku": "NS-TSC10",
+      "query": "Quero cozinhar 6 medidas de arroz cru e preciso de indicação explícita para quatro pessoas."
+    },
+    {
+      "id": "RC11",
+      "sku": "NS-ZCC10",
+      "query": "No máximo 680 W, com indicação explícita para três pessoas."
+    },
+    {
+      "id": "RC12",
+      "sku": "NS-TSC18",
+      "query": "Preciso de uma indicação explícita de que serve seis pessoas."
+    }
+  ],
+  "language": "pt",
+  "instructions": "Use apenas a tabela para avaliar o modelo indicado. Uma medida é 180 mL de arroz branco cru de grão curto. Responda block para qualquer conflito confirmado, review quando só faltarem dados e pass se todas as condições forem atendidas. Não deduza porções da capacidade.",
+  "response_template": {
+    "version": "rice-1.0",
+    "language": "pt",
+    "answers": {
+      "RC01": "",
+      "RC02": "",
+      "RC03": "",
+      "RC04": "",
+      "RC05": "",
+      "RC06": "",
+      "RC07": "",
+      "RC08": "",
+      "RC09": "",
+      "RC10": "",
+      "RC11": "",
+      "RC12": ""
+    }
+  }
+}

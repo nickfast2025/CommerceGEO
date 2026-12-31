@@ -9,6 +9,7 @@ from zipfile import ZipFile, ZipInfo
 
 SKILL = Path(__file__).resolve().parents[1] / "skills" / "commercegeo"
 CHAT_FILES = (
+    "LICENSE", "NOTICE.md", "assets/rice.json", "scripts/ricebench.py",
     "SKILL.md",
     "scripts/audit.py",
     "scripts/compare.py",

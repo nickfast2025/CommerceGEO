@@ -17,7 +17,7 @@ else:
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("comparison.html", "full.html", "index.html", "pilot.html", "report.html")
+PAGES = ("check.html", "comparison.html", "full.html", "index.html", "pilot.html", "report.html")
 PRIVATE_PATH = re.compile(
     r"(?i)(?:^|/)(?:\.env(?:\.|$)|\.git/|\.venv/|runs/|_site/|__pycache__/|credentials?\.|secrets?\.)"
     r"|\.(?:(?:db|sqlite3?)(?:-wal|-shm|-journal)?|dpapi|tmp|csv|tsv|xlsx?|zip|key|pem|pfx|ps1|pyc|capture-lock)$"
@@ -85,7 +85,10 @@ def build(out):
         dest = base / "release"
         dest.mkdir()
         _zip(dest / f"CommerceGEO-{tag}.zip", {f"CommerceGEO/{k}": v for k, v in files.items()})
-        _zip(dest / f"CommerceGEO-demo-en-zh-{tag}.zip", {k: files[f"examples/{k}"] for k in PAGES})
+        _zip(dest / f"CommerceGEO-demo-en-zh-{tag}.zip", {
+            **{k: files[f"examples/{k}"] for k in PAGES},
+            "LICENSE": files["LICENSE"], "NOTICE.md": files["NOTICE.md"],
+        })
         skill = base / "skill"
         for name in package_skill.FILES:
             path = skill / name

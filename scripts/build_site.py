@@ -16,7 +16,7 @@ from commercegeo.report import render, render_page
 from commercegeo.runner import read_run, save
 from commercegeo.scoring import evaluate
 from scripts import basket_replay, seller_replay, share_kit
-from skills.commercegeo.scripts import audit, intake, workbook
+from skills.commercegeo.scripts import audit, intake, ricebench, workbook
 
 
 EXAMPLES = ROOT / "examples"
@@ -135,6 +135,20 @@ def offer_demo():
     return destinations
 
 
+def checker():
+    """Self-contained page. Ship only the built-in cases and translated labels."""
+    folder = ROOT / "site"
+    html = (folder / "check.html").read_text(encoding="utf-8")
+    copy = json.loads((folder / "check-i18n.json").read_text(encoding="utf-8"))
+    for key, labels in copy.items():
+        if set(labels) != set(ricebench.LANGS) or not all(labels.values()):
+            raise ValueError(f"Missing translation for {key}")
+    for marker, payload in [("__COPY__", copy), ("__RICE__", ricebench.replay())]:
+        html = html.replace(marker, json.dumps(payload, ensure_ascii=False).replace("<", r"\u003c"))
+    js = "\n".join((folder / name).read_text(encoding="utf-8") for name in ("offer-check.js", "check.js"))
+    return html.replace("__SCRIPT__", js)
+
+
 def assemble():
     first = EXAMPLES / "qwen25-3b.json"
     other = EXAMPLES / "qwen3-4b-L01.json"
@@ -172,6 +186,7 @@ def assemble():
     template = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     pages = {
         "index.html": render_page(template, data),
+        "check.html": checker(),
         "report.html": render(main),
         "comparison.html": render(comparison),
         "pilot.html": render(pilot),
@@ -223,8 +238,13 @@ def build(out, refresh=False):
     pages, figure = assemble()
     outputs = {EXAMPLES / name: content for name, content in pages.items()}
     outputs[ROOT / "docs" / "results.svg"] = figure
+    dataset = ricebench.replay()
+    sheets = {EXAMPLES / "rice-questions" / f"{lang}.json":
+              json.dumps(ricebench.questions(dataset, lang), ensure_ascii=False, indent=2) + "\n"
+              for lang in ricebench.LANGS}
+    outputs.update(sheets)
     for path, content in outputs.items():
-        if refresh and path.name in {"index.html", "results.svg"}:
+        if refresh and (path in sheets or path.name in {"index.html", "check.html", "results.svg"}):
             save(path, content)
         if not path.is_file() or path.read_text(encoding="utf-8") != content:
             raise ValueError(f"Outdated example: {path.name}. Rebuild the reports and refresh the demo.")
@@ -254,7 +274,7 @@ def build(out, refresh=False):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--out", type=Path, default=ROOT / "_site")
-    cli.add_argument("--refresh", action="store_true", help="Update examples/index.html and docs/results.svg")
+    cli.add_argument("--refresh", action="store_true", help="Update the walkthrough, checker, question sheets and chart")
     options = cli.parse_args()
     build(options.out, options.refresh)
     print(f"Site ready at {options.out / 'index.html'}")

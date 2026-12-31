@@ -18,11 +18,11 @@ class SiteTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.out = Path(temp.name) / "staging"
 
-    def test_five_offline_pages_are_reproducible_alongside_the_share_directory(self):
+    def test_six_offline_pages_are_reproducible_alongside_the_share_directory(self):
         build(self.out)
         build(self.out)
         self.assertEqual({p.name for p in self.out.iterdir()},
-                         {"index.html", "report.html", "comparison.html", "pilot.html", "full.html", "7", "share", "evidence"})
+                         {"index.html", "report.html", "comparison.html", "pilot.html", "full.html", "check.html", "7", "share", "evidence"})
         for p in self.out.glob("*.html"):
             self.assertEqual(p.read_bytes(), (EXAMPLES / p.name).read_bytes())
             page = p.read_text(encoding="utf-8")
@@ -194,6 +194,11 @@ class SiteTests(unittest.TestCase):
                         url = urlsplit(link)
                         self.assertTrue(url.path.startswith("/CommerceGEO/"), link)
                         page = url.path.removeprefix("/CommerceGEO/") or "index.html"
+                        if page == "check.html":
+                            self.assertIn(url.query, {"lang=en", "lang=zh", "lang=ja", "lang=pt"})
+                            self.assertIn(url.fragment, {"", "quiz", "audit"})
+                            self.assertTrue((EXAMPLES / page).is_file())
+                            continue
                         if page in ("evidence/stock.html", "evidence/seller.html"):
                             self.assertFalse(url.query)
                             self.assertIn(url.fragment, {"ja", "en", "zh", "pt"})
